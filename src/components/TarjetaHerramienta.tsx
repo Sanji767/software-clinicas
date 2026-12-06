@@ -57,7 +57,7 @@ export default function TarjetaHerramienta({
               <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
             )}
             {destacado && !insignias(h, lista).includes(destacado) && (
-              <span className="rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
+              <span className="whitespace-nowrap rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
             )}
           </div>
           <h3 className="mt-0.5 truncate text-xl font-bold text-neutral-900">
