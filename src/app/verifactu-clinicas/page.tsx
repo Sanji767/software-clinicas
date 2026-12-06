@@ -22,10 +22,21 @@ export default function VerifactuClinicas() {
           que adaptarse: no es un extra comercial, es un requisito técnico del programa.
         </p>
         <p>
-          <strong>Fechas que se manejan (sin alarmismo):</strong> la normativa publicada en el BOE fijó la
-          obligación el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos. Hacienda
-          anunció después un aplazamiento hacia octubre de 2028. Como las fechas han cambiado antes, confirma
-          siempre la vigente en la Agencia Tributaria antes de decidir una compra por este motivo.
+          <strong>Fecha en vigor (sin alarmismo):</strong> el Real Decreto-ley 43/2026, publicado en el BOE
+          el 25 de noviembre de 2026 y en vigor desde el 26, aplaza la obligación para los usuarios hasta
+          el <strong>6 de octubre de 2028</strong>, la misma fecha para sociedades y autónomos, alineándola
+          con la factura electrónica obligatoria entre empresas. Las fechas anteriores (1 de enero y 1 de
+          julio de 2027) quedaron sin efecto. Es el tercer aplazamiento y, como todo real decreto-ley,
+          está pendiente de convalidación parlamentaria: confirma siempre la fecha vigente en la Agencia
+          Tributaria antes de decidir una compra por este motivo. Ojo: la obligación de los{" "}
+          <em>fabricantes</em> de ofrecer software adaptado ya está en vigor desde 2025.
+        </p>
+        <p>
+          <strong>La declaración responsable:</strong> no existe software «homologado» por la Agencia
+          Tributaria. Lo que acredita el cumplimiento es la declaración responsable del fabricante, un
+          documento que debe estar accesible en el propio programa y en su web. Si un programa dice
+          «cumple VeriFactu» pero no encuentras su declaración responsable, pregúntalo antes de contratar:
+          en nuestras fichas recogemos lo que cada fabricante declara en su web oficial, con fecha.
         </p>
         <p>
           En el País Vasco el equivalente es TicketBAI, con sus propios requisitos. En la tabla siguiente
