@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="flex flex-wrap gap-5 text-sm font-medium text-neutral-600">
               <Link href="/software-fisioterapia" className="hover:text-primary">Fisioterapia</Link>
               <Link href="/software-clinicas" className="hover:text-primary">Clínicas</Link>
+              <Link href="/software-psicologia" className="hover:text-primary">Psicología</Link>
               <Link href="/calculadora-precio" className="hover:text-primary">Calculadora de precio</Link>
               <Link href="/verifactu-clinicas" className="hover:text-primary">VeriFactu</Link>
             </nav>
