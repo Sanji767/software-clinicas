@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
+import Migas from "@/components/Migas";
+import { jsonLdBreadcrumb } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Guías para elegir software de clínica y fisioterapia",
+  description:
+    "Guías independientes con datos verificados: cómo elegir software de fisioterapia, cuánto cuesta un programa de gestión de clínica y qué pasa con VeriFactu.",
+  alternates: { canonical: "/guias" },
+};
+
+const MIGAS = [
+  { nombre: "Inicio", ruta: "/" },
+  { nombre: "Guías", ruta: "/guias" },
+];
+
+const GUIAS = [
+  {
+    ruta: "/guias/como-elegir-software-fisioterapia",
+    titulo: "Cómo elegir software de fisioterapia en España (2026)",
+    desc: "Las funciones que de verdad importan, los modelos de cobro explicados y los errores típicos al contratar, con ejemplos de los programas comparados.",
+    foto: "/fotos/consulta-clinica.jpg",
+    alt: "Consulta en una clínica moderna con el profesional trabajando en el ordenador",
+  },
+  {
+    ruta: "/guias/cuanto-cuesta-software-clinica",
+    titulo: "¿Cuánto cuesta un software para una clínica en España?",
+    desc: "Rangos de precio de entrada por especialidad y coste real estimado para equipos de 1, 3, 5 y 10 profesionales, con precios verificados en webs oficiales.",
+    foto: "/fotos/clinica-moderna.jpg",
+    alt: "Recepción y consulta de una clínica moderna",
+  },
+  {
+    ruta: "/verifactu-clinicas",
+    titulo: "VeriFactu para clínicas: fechas, declaración responsable y qué mirar",
+    desc: "La obligación para usuarios llega el 6 de octubre de 2028 (Real Decreto-ley 43/2026). Qué debe cumplir tu programa y cómo comprobar la declaración responsable del fabricante.",
+    foto: null,
+    alt: "",
+  },
+  {
+    ruta: "/calculadora-precio",
+    titulo: "Calculadora de coste real por tamaño de equipo",
+    desc: "El precio de entrada engaña: calcula lo que pagarías con 1, 3, 5 o 10 profesionales según el modelo de cobro de cada programa.",
+    foto: null,
+    alt: "",
+  },
+];
+
+export default function Guias() {
+  return (
+    <article className="mx-auto max-w-4xl">
+      <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
+      <Migas migas={MIGAS} />
+      <h1 className="text-3xl font-bold tracking-tight text-primary">Guías para elegir bien</h1>
+      <p className="mt-3 max-w-2xl leading-relaxed text-neutral-700">
+        Antes de comparar programas, conviene entender qué estás comprando. Estas guías usan los datos
+        verificados de nuestro comparador (precios comprobados en la web oficial de cada fabricante) y
+        enlazan a las comparativas y a la calculadora para que decidas con números.
+      </p>
+      <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        {GUIAS.map((g) => (
+          <Link
+            key={g.ruta}
+            href={g.ruta}
+            className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+          >
+            {g.foto && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={g.foto} alt={g.alt} className="h-44 w-full object-cover" loading="lazy" />
+            )}
+            <span className="flex flex-1 flex-col p-6">
+              <span className="font-display text-lg font-bold leading-snug text-neutral-900 group-hover:text-primary">{g.titulo}</span>
+              <span className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">{g.desc}</span>
+              <span className="mt-4 text-sm font-semibold text-primary-text">Leer la guía →</span>
+            </span>
+          </Link>
+        ))}
+      </div>
+      <p className="mt-8 text-sm leading-relaxed text-neutral-600">
+        ¿Prefieres ir directo a los programas? Empieza por la{" "}
+        <Link href="/software-fisioterapia" className="font-medium text-primary underline">comparativa de fisioterapia</Link>{" "}
+        o por las <Link href="/software-clinicas" className="font-medium text-primary underline">clínicas multi-especialidad</Link>.
+      </p>
+    </article>
+  );
+}
