@@ -1,4 +1,42 @@
+import { z } from "zod";
 import data from "@/data/herramientas.json";
+
+const HerramientaSchema = z.object({
+  herramienta: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  empresa: z.string(),
+  sector_principal: z.string().min(1),
+  otros_sectores: z.string(),
+  precio_desde: z.number().positive().nullable(),
+  precio_texto: z.string().min(1),
+  modelo_cobro: z.string().min(1),
+  plan_gratis: z.string(),
+  prueba_gratis: z.string(),
+  verifactu: z.string(),
+  ticketbai: z.string(),
+  whatsapp: z.string(),
+  cita_online: z.string(),
+  historia_clinica: z.string(),
+  bonos: z.string(),
+  multicentro: z.string(),
+  ia: z.string(),
+  fuente_secundaria: z.string().min(1),
+  fecha_fuente: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  programa_afiliado: z.string(),
+  notas: z.string(),
+});
+
+const DatosSchema = z
+  .array(HerramientaSchema)
+  .superRefine((lista, ctx) => {
+    const slugs = new Set<string>();
+    for (const h of lista) {
+      if (slugs.has(h.slug)) {
+        ctx.addIssue({ code: "custom", message: `Slug duplicado: ${h.slug}` });
+      }
+      slugs.add(h.slug);
+    }
+  });
 
 export interface Herramienta {
   herramienta: string;
@@ -25,7 +63,7 @@ export interface Herramienta {
   notas: string;
 }
 
-export const herramientas = data as Herramienta[];
+export const herramientas: Herramienta[] = DatosSchema.parse(data);
 
 export function porSlug(slug: string): Herramienta | undefined {
   return herramientas.find((h) => h.slug === slug);
