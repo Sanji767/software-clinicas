@@ -4,7 +4,7 @@ import { herramientas } from "@/lib/herramientas";
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://software-clinicas-one.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/software-fisioterapia", "/software-clinicas", "/software-psicologia", "/software-nutricion", "/software-podologia", "/software-fisioterapia-gratis", "/calculadora-precio", "/verifactu-clinicas"];
+  const staticPages = ["", "/software-fisioterapia", "/software-clinicas", "/software-psicologia", "/software-nutricion", "/software-podologia", "/software-fisioterapia-gratis", "/calculadora-precio", "/verifactu-clinicas", "/metodologia"];
   const fichas = herramientas.map((h) => `/herramienta/${h.slug}`);
   const alternativas = herramientas.map((h) => `/alternativas/${h.slug}`);
   const comparaciones: string[] = [];
