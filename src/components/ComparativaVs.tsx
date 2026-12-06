@@ -34,9 +34,11 @@ function filasDe(a: Herramienta, b: Herramienta): Fila[] {
 
 function Celda({ valor, gana }: { valor: string; gana: boolean }) {
   return (
-    <td className={`px-4 py-3 ${gana ? "bg-fondo-suave font-semibold text-primary-text" : "text-neutral-700"}`}>
-      {valor || "—"}
-      {gana && <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">Ventaja</span>}
+    <td className="px-4 py-3.5">
+      <span className={`inline-flex flex-wrap items-center gap-x-2 gap-y-1 ${gana ? "font-semibold text-primary-text" : "text-neutral-700"}`}>
+        {valor || "—"}
+        {gana && <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">Ventaja</span>}
+      </span>
     </td>
   );
 }
@@ -55,19 +57,19 @@ export default function ComparativaVs({ a, b }: { a: Herramienta; b: Herramienta
         />
         Mostrar solo diferencias
       </label>
-      <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-3xl bg-white p-2 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <table className="w-full min-w-[480px] text-left text-sm">
-          <thead className="bg-fondo-suave">
+          <thead>
             <tr>
-              <th className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium text-neutral-500"></th>
-              <th className="px-4 py-3 font-display font-bold text-primary">{a.herramienta}</th>
-              <th className="px-4 py-3 font-display font-bold text-primary">{b.herramienta}</th>
+              <th className="sticky left-0 bg-white px-4 py-3 font-medium text-neutral-500"></th>
+              <th className="px-4 py-3 font-display text-base font-bold text-primary">{a.herramienta}</th>
+              <th className="px-4 py-3 font-display text-base font-bold text-primary">{b.herramienta}</th>
             </tr>
           </thead>
           <tbody>
-            {filas.map((f) => (
-              <tr key={f.etiqueta} className="border-t border-neutral-100">
-                <td className="sticky left-0 bg-white px-4 py-3 font-medium text-neutral-500">{f.etiqueta}</td>
+            {filas.map((f, i) => (
+              <tr key={f.etiqueta} className={i % 2 === 0 ? "bg-neutral-50/70" : ""}>
+                <td className={`sticky left-0 px-4 py-3.5 font-medium text-neutral-500 ${i % 2 === 0 ? "bg-neutral-50" : "bg-white"}`}>{f.etiqueta}</td>
                 <Celda valor={f.va} gana={f.ganaA} />
                 <Celda valor={f.vb} gana={f.ganaB} />
               </tr>
