@@ -19,7 +19,7 @@ export default function SoftwareFisioterapia() {
         En España hay 19.931 centros autorizados con fisioterapia (REGCESS) y más de 66.000 fisioterapeutas
         colegiados. El precio de entrada engaña: unos programas cobran por profesional, otros por clínica y
         otros por plan. Esta tabla ordena las opciones de fisioterapia por precio de entrada; usa la{" "}
-        <a href="/calculadora-precio" className="font-medium text-emerald-700 hover:underline">
+        <a href="/calculadora-precio" className="font-medium text-primary hover:underline">
           calculadora
         </a>{" "}
         para ver el coste con tu equipo.
