@@ -14,7 +14,7 @@ export default function SoftwareClinicas() {
       titulo="Mejor software para clínicas pequeñas y multi-especialidad"
       intro="Si tu clínica combina fisioterapia, psicología, nutrición, podología o logopedia, necesitas agendas por profesional y especialidad sin pagar un sistema hospitalario. Comparamos las opciones multi-especialidad por precio de entrada verificado y funciones clave."
       lista={herramientas.filter((h) => h.sector_principal === "Multi-especialidad")}
-      ruta=\"/software-clinicas"
+      ruta="/software-clinicas"
       sector="Clínicas multi-especialidad"
     />
   );
