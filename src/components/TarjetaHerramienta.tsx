@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { colorSector, esSi, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { colorSector, esSi, idealPara, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 function Icono({ positivo }: { positivo: boolean }) {
   return positivo ? (
@@ -83,7 +83,10 @@ export default function TarjetaHerramienta({
           <Spec etiqueta="Cita online" valor={h.cita_online} />
           <Spec etiqueta="Prueba" valor={h.prueba_gratis} />
         </div>
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-600">{h.precio_texto}</p>
+        <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+          <strong className="text-neutral-900">Ideal para:</strong> {idealPara(h)}.
+        </p>
+        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-neutral-600">{h.precio_texto}</p>
         <div className="mt-auto flex gap-2 pt-4">
           <Link href={`/herramienta/${h.slug}`} className="flex-1 rounded-full bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
             Ver ficha completa
