@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AVISO_PRECIOS, costeEquipo, herramientas, porSlug, precioFmt, type Herramienta } from "@/lib/herramientas";
+import ComparativaVs from "@/components/ComparativaVs";
+import { AVISO_PRECIOS, herramientas, porSlug, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 function parsePair(pair: string): [Herramienta, Herramienta] | null {
   const [a, b] = pair.split("-vs-");
@@ -32,8 +33,18 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   };
 }
 
-function Celda({ valor }: { valor: string }) {
-  return <td className="px-4 py-3 text-neutral-700">{valor || "—"}</td>;
+function Cabecera({ h }: { h: Herramienta }) {
+  return (
+    <div className="flex-1 rounded-2xl border border-borde bg-white p-5 text-center shadow-sm">
+      <h2 className="font-display text-xl font-bold text-primary">{h.herramienta}</h2>
+      <p className="mt-1 text-xs font-medium uppercase tracking-wide text-neutral-500">{h.sector_principal}</p>
+      <p className="mt-3 font-display text-2xl font-bold text-neutral-900">{precioFmt(h.precio_desde)}</p>
+      <p className="text-xs text-neutral-500">{h.modelo_cobro}</p>
+      <Link href={`/herramienta/${h.slug}`} className="mt-4 inline-block rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-mid">
+        Ver ficha
+      </Link>
+    </div>
+  );
 }
 
 export default async function Comparar({ params }: { params: Promise<{ pair: string }> }) {
@@ -41,53 +52,44 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
   const parsed = parsePair(pair);
   if (!parsed) notFound();
   const [a, b] = parsed;
-  const filas: [string, string, string][] = [
-    ["Precio de entrada", precioFmt(a.precio_desde), precioFmt(b.precio_desde)],
-    ["Coste estimado · 3 profesionales", precioFmt(costeEquipo(a, 3)), precioFmt(costeEquipo(b, 3))],
-    ["Modelo de cobro", a.modelo_cobro, b.modelo_cobro],
-    ["Plan gratis", a.plan_gratis, b.plan_gratis],
-    ["Prueba gratuita", a.prueba_gratis, b.prueba_gratis],
-    ["VeriFactu", a.verifactu, b.verifactu],
-    ["TicketBAI", a.ticketbai, b.ticketbai],
-    ["WhatsApp", a.whatsapp, b.whatsapp],
-    ["Cita online", a.cita_online, b.cita_online],
-    ["Historia clínica", a.historia_clinica, b.historia_clinica],
-    ["Bonos", a.bonos, b.bonos],
-    ["Multicentro", a.multicentro, b.multicentro],
-    ["IA", a.ia, b.ia],
-  ];
+  const relacionadas = herramientas
+    .filter((o) => o.slug !== a.slug && o.slug !== b.slug && o.sector_principal === a.sector_principal)
+    .slice(0, 4);
   return (
     <article>
-      <h1 className="text-3xl font-bold tracking-tight text-neutral-900">
-        {a.herramienta} vs {b.herramienta}
+      <h1 className="text-3xl font-bold tracking-tight text-primary">
+        {a.herramienta} vs {b.herramienta}: ¿cuál encaja con tu clínica?
       </h1>
-      <p className="mt-3 max-w-3xl text-neutral-600">
-        Comparación independiente, sin que ningún fabricante pague por salir mejor. Revisa también las fichas
-        completas de{" "}
-        <Link href={`/herramienta/${a.slug}`} className="font-medium text-primary hover:underline">{a.herramienta}</Link>{" "}
-        y{" "}
-        <Link href={`/herramienta/${b.slug}`} className="font-medium text-primary hover:underline">{b.herramienta}</Link>.
+      <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">
+        Comparación independiente con precios verificados en la web oficial de cada fabricante el 6 de
+        diciembre de 2026. Ningún fabricante paga por salir mejor en esta página.
       </p>
-      <div className="mt-6 overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
-        <table className="w-full min-w-[560px] text-left text-sm">
-          <thead className="bg-neutral-50">
-            <tr>
-              <th className="px-4 py-3 font-medium text-neutral-500"></th>
-              <th className="px-4 py-3 font-semibold text-neutral-900">{a.herramienta}</th>
-              <th className="px-4 py-3 font-semibold text-neutral-900">{b.herramienta}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filas.map(([etiqueta, va, vb]) => (
-              <tr key={etiqueta} className="border-t border-neutral-100">
-                <td className="px-4 py-3 font-medium text-neutral-500">{etiqueta}</td>
-                <Celda valor={va} />
-                <Celda valor={vb} />
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+        <Cabecera h={a} />
+        <div className="flex items-center justify-center font-display text-lg font-bold text-neutral-400">VS</div>
+        <Cabecera h={b} />
       </div>
+      <div className="mt-6">
+        <ComparativaVs a={a} b={b} />
+      </div>
+      {relacionadas.length > 0 && (
+        <div className="mt-8">
+          <h2 className="text-xl font-bold text-primary">Comparaciones relacionadas</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {relacionadas.map((o) => {
+              const ordered =
+                herramientas.findIndex((x) => x.slug === a.slug) < herramientas.findIndex((x) => x.slug === o.slug)
+                  ? `${a.slug}-vs-${o.slug}`
+                  : `${o.slug}-vs-${a.slug}`;
+              return (
+                <Link key={o.slug} href={`/comparar/${ordered}`} className="rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary">
+                  {a.herramienta} vs {o.herramienta}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
     </article>
   );
