@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import TarjetaHerramienta from "@/components/TarjetaHerramienta";
-import { esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { esSi, numFunciones, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 type Filtro = "todas" | "precio" | "gratis" | "verifactu" | "baratas";
 
@@ -15,18 +15,31 @@ const FILTROS: { id: Filtro; etiqueta: string; aplica: (h: Herramienta) => boole
   { id: "baratas", etiqueta: "Menos de 30 €/mes", aplica: (h) => h.precio_desde !== null && h.precio_desde < 30 },
 ];
 
+type Prioridad = "precio" | "funciones" | "verifactu" | "gratis";
+
+const PRIORIDADES: { id: Prioridad; etiqueta: string }[] = [
+  { id: "precio", etiqueta: "Precio más bajo" },
+  { id: "funciones", etiqueta: "Más funciones" },
+  { id: "verifactu", etiqueta: "VeriFactu primero" },
+  { id: "gratis", etiqueta: "Plan gratis primero" },
+];
+
 export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
   const [filtro, setFiltro] = useState<Filtro>("todas");
   const [orden, setOrden] = useState<"precio" | "nombre">("precio");
+  const [prioridad, setPrioridad] = useState<Prioridad>("precio");
   const visibles = useMemo(() => {
     const f = FILTROS.find((x) => x.id === filtro) ?? FILTROS[0];
     const filtradas = lista.filter(f.aplica);
-    return [...filtradas].sort((a, b) =>
-      orden === "precio"
-        ? (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity)
-        : a.herramienta.localeCompare(b.herramienta, "es")
-    );
-  }, [lista, filtro, orden]);
+    const porPrecio = (a: Herramienta, b: Herramienta) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity);
+    return [...filtradas].sort((a, b) => {
+      if (orden === "nombre") return a.herramienta.localeCompare(b.herramienta, "es");
+      if (prioridad === "funciones") return numFunciones(b) - numFunciones(a) || porPrecio(a, b);
+      if (prioridad === "verifactu") return Number(esSi(b.verifactu)) - Number(esSi(a.verifactu)) || porPrecio(a, b);
+      if (prioridad === "gratis") return Number(esSi(b.plan_gratis)) - Number(esSi(a.plan_gratis)) || porPrecio(a, b);
+      return porPrecio(a, b);
+    });
+  }, [lista, filtro, orden, prioridad]);
 
   return (
     <div>
@@ -54,9 +67,30 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
           className="ml-auto rounded-full border border-borde bg-white px-3 py-2 text-sm font-medium text-neutral-700"
           aria-label="Ordenar"
         >
-          <option value="precio">Precio: menor a mayor</option>
+          <option value="precio">Por prioridad</option>
           <option value="nombre">Nombre A-Z</option>
         </select>
+      </div>
+      <div className="mb-5 flex flex-wrap items-center gap-2">
+        <span className="text-sm font-semibold text-neutral-700">¿Qué te importa más?</span>
+        {PRIORIDADES.map((p) => (
+          <button
+            key={p.id}
+            aria-pressed={prioridad === p.id}
+            onClick={() => {
+              setPrioridad(p.id);
+              setOrden("precio");
+            }}
+            className={
+              prioridad === p.id && orden === "precio"
+                ? "rounded-full bg-acento px-4 py-1.5 text-sm font-semibold text-white"
+                : "rounded-full border border-acento/40 bg-acento-suave px-4 py-1.5 text-sm font-medium text-amber-800 hover:border-acento"
+            }
+          >
+            {p.etiqueta}
+          </button>
+        ))}
+        <span className="text-xs text-neutral-400">Orden transparente, sin puntuaciones inventadas</span>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
