@@ -14,6 +14,7 @@ body {
   background: #ffffff;
   color: #14201a;
   font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
 }
 
 h1,
