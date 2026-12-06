@@ -37,7 +37,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         {h.empresa ? ` · ${h.empresa}` : ""}
         {h.otros_sectores ? ` · También: ${h.otros_sectores}` : ""}
       </p>
-      <div className="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+      <div className="mt-6 rounded-xl border border-borde bg-white p-6 shadow-sm">
         <p className="text-sm font-medium text-neutral-500">Precio de entrada</p>
         <p className="mt-1 text-3xl font-bold text-neutral-900">{precioFmt(h.precio_desde)}</p>
         <p className="mt-2 text-sm text-neutral-600">{h.precio_texto}</p>
@@ -48,7 +48,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         </div>
         <p className="mt-2 text-xs text-neutral-500">Estimación según modelo de cobro ({h.modelo_cobro}).</p>
       </div>
-      <div className="mt-6 rounded-2xl border border-neutral-200 bg-white px-6 py-2 shadow-sm">
+      <div className="mt-6 rounded-xl border border-borde bg-white px-6 py-2 shadow-sm">
         <Fila etiqueta="Plan gratis" valor={h.plan_gratis} />
         <Fila etiqueta="Prueba gratuita" valor={h.prueba_gratis} />
         <Fila etiqueta="VeriFactu" valor={h.verifactu} />
