@@ -7,7 +7,7 @@ export default function Podio({ lista }: { lista: Herramienta[] }) {
     .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0));
   const top = conPrecio.slice(0, 3);
   if (top.length < 3) return null;
-  const etiquetas = ["Precio más bajo", "Segunda opción", "Tercera opción"];
+  const etiquetas = ["Precio más bajo", "2ª opción", "3ª opción"];
   return (
     <section className="mb-10">
       <div className="mb-4 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-5 text-white shadow-sm">
