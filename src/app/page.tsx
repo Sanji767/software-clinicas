@@ -36,7 +36,7 @@ const FAQ = [
   },
   {
     q: "¿Qué es VeriFactu y lo necesito?",
-    a: "VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen registros verificables. Si tu clínica factura con software, el programa tendrá que adaptarse. Las fechas publicadas en el BOE fueron 2027 (sociedades y autónomos), con un aplazamiento anunciado hacia octubre de 2028: confirma siempre la vigente en la Agencia Tributaria.",
+    a: "VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen registros verificables. Si tu clínica factura con software, el programa tendrá que adaptarse. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026) fijó la obligación para los usuarios el 6 de octubre de 2028, sustituyendo las fechas de 2027; está pendiente de convalidación parlamentaria, así que confirma siempre la vigente en la Agencia Tributaria.",
   },
   {
     q: "¿Hay programas gratuitos para fisioterapia?",
