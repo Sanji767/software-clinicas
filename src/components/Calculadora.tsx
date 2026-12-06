@@ -1,0 +1,68 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { costeEquipo, herramientas, precioFmt } from "@/lib/herramientas";
+
+export default function Calculadora() {
+  const [profesionales, setProfesionales] = useState(3);
+  const filas = useMemo(
+    () =>
+      herramientas
+        .map((h) => ({ h, coste: costeEquipo(h, profesionales) }))
+        .filter((f) => f.coste !== null)
+        .sort((a, b) => (a.coste ?? 0) - (b.coste ?? 0)),
+    [profesionales]
+  );
+  return (
+    <div>
+      <div className="mb-6 flex flex-wrap items-center gap-3">
+        <span className="text-sm font-medium text-neutral-700">Profesionales en tu equipo:</span>
+        {[1, 3, 5].map((n) => (
+          <button
+            key={n}
+            onClick={() => setProfesionales(n)}
+            className={
+              profesionales === n
+                ? "rounded-full bg-emerald-700 px-5 py-2 text-sm font-semibold text-white"
+                : "rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-emerald-600"
+            }
+          >
+            {n} {n === 1 ? "profesional" : "profesionales"}
+          </button>
+        ))}
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+        <table className="w-full min-w-[560px] text-left text-sm">
+          <thead className="bg-neutral-50 text-neutral-500">
+            <tr>
+              <th className="px-4 py-3 font-medium">Herramienta</th>
+              <th className="px-4 py-3 font-medium">Modelo de cobro</th>
+              <th className="px-4 py-3 font-medium">Coste estimado / mes</th>
+              <th className="px-4 py-3 font-medium">Coste estimado / año</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map(({ h, coste }) => (
+              <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
+                <td className="px-4 py-3">
+                  <Link href={`/herramienta/${h.slug}`} className="font-semibold text-neutral-900 hover:underline">
+                    {h.herramienta}
+                  </Link>
+                </td>
+                <td className="px-4 py-3 text-neutral-600">{h.modelo_cobro}</td>
+                <td className="px-4 py-3 font-semibold text-neutral-900">{precioFmt(coste)}</td>
+                <td className="px-4 py-3 text-neutral-600">{coste !== null ? precioFmt(coste * 12).replace("/mes", "/año") : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 text-xs leading-relaxed text-neutral-500">
+        Estimación orientativa: en los modelos «por profesional» multiplicamos el precio de entrada por el
+        número de profesionales; en modelos por plan o por clínica mantenemos el precio de entrada. Los
+        planes superiores, extras (WhatsApp, SMS, IA) e IVA pueden cambiar el coste real.
+      </p>
+    </div>
+  );
+}
