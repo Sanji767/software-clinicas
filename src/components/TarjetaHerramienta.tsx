@@ -25,7 +25,7 @@ export default function TarjetaHerramienta({
   return (
     <article className="flex flex-col rounded-2xl border border-borde bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           {puesto !== undefined && (
             <span className="mb-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
           )}
@@ -37,10 +37,10 @@ export default function TarjetaHerramienta({
           </h3>
           <p className="text-xs font-medium uppercase tracking-wide text-neutral-500">Mejor para: {mejorPara(h)}</p>
         </div>
-        <div className="shrink-0 rounded-xl border border-borde px-3 py-2 text-right">
+        <div className="max-w-[130px] shrink-0 rounded-xl border border-borde px-3 py-2 text-right">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Desde</p>
           <p className="font-display text-lg font-bold leading-tight text-primary">{precioFmt(h.precio_desde)}</p>
-          <p className="text-[11px] text-neutral-500">{h.modelo_cobro}</p>
+          <p className="text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5">
@@ -55,7 +55,7 @@ export default function TarjetaHerramienta({
         <Spec etiqueta="Prueba" valor={h.prueba_gratis} />
       </div>
       <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-600">{h.precio_texto}</p>
-      <div className="mt-4 flex gap-2 pt-1 mt-auto">
+      <div className="mt-auto flex gap-2 pt-4">
         <Link href={`/herramienta/${h.slug}`} className="flex-1 rounded-full bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-primary-mid">
           Ver ficha completa
         </Link>
