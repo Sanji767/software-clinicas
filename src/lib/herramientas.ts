@@ -112,15 +112,22 @@ export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
   return badges.slice(0, 3);
 }
 
-export const COLOR_SECTOR: Record<string, { barra: string; chip: string }> = {
-  Fisioterapia: { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-  "Multi-especialidad": { barra: "bg-teal-500", chip: "bg-teal-50 text-teal-700 border-teal-200" },
-  "Psicología": { barra: "bg-violet-500", chip: "bg-violet-50 text-violet-700 border-violet-200" },
-  Dental: { barra: "bg-sky-500", chip: "bg-sky-50 text-sky-700 border-sky-200" },
-  "Estética": { barra: "bg-rose-400", chip: "bg-rose-50 text-rose-700 border-rose-200" },
-  Bienestar: { barra: "bg-lime-500", chip: "bg-lime-50 text-lime-700 border-lime-200" },
-  "Marketplace captación": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200" },
+export const COLOR_SECTOR: Record<string, { barra: string; chip: string; avatar: string }> = {
+  Fisioterapia: { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200", avatar: "bg-emerald-500" },
+  "Multi-especialidad": { barra: "bg-teal-500", chip: "bg-teal-50 text-teal-700 border-teal-200", avatar: "bg-teal-500" },
+  "Psicología": { barra: "bg-violet-500", chip: "bg-violet-50 text-violet-700 border-violet-200", avatar: "bg-violet-500" },
+  Dental: { barra: "bg-sky-500", chip: "bg-sky-50 text-sky-700 border-sky-200", avatar: "bg-sky-500" },
+  "Estética": { barra: "bg-rose-400", chip: "bg-rose-50 text-rose-700 border-rose-200", avatar: "bg-rose-400" },
+  Bienestar: { barra: "bg-lime-500", chip: "bg-lime-50 text-lime-700 border-lime-200", avatar: "bg-lime-600" },
+  "Marketplace captación": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200", avatar: "bg-amber-500" },
 };
+
+export function iniciales(nombre: string): string {
+  const limpio = nombre.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9 ]/g, " ").trim();
+  const palabras = limpio.split(/\s+/).filter(Boolean);
+  if (palabras.length >= 2) return (palabras[0][0] + palabras[1][0]).toUpperCase();
+  return limpio.slice(0, 2).toUpperCase();
+}
 
 export function colorSector(sector: string) {
   return COLOR_SECTOR[sector] ?? COLOR_SECTOR["Multi-especialidad"];
