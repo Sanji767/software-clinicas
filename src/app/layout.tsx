@@ -29,6 +29,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={spaceGrotesk.variable}>
       <body>
+        <a
+          href="#contenido"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Saltar al contenido
+        </a>
         <header className="sticky top-0 z-20 border-b border-borde bg-white/95 shadow-sm backdrop-blur">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 md:py-4">
             <Link href="/" className="font-display text-lg font-bold tracking-tight text-primary">
@@ -43,7 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-10 pb-24 md:pb-10">{children}</main>
+        <main id="contenido" className="mx-auto max-w-6xl px-4 py-10 pb-24 md:pb-10">{children}</main>
         <div className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-white/95 px-4 py-2 backdrop-blur md:hidden">
           <div className="mx-auto flex max-w-md gap-2">
             <Link href="/software-fisioterapia" className="flex-1 rounded-full bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white">
