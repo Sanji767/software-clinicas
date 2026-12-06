@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "Comparador independiente de software para clínicas y fisioterapia en España",
@@ -10,29 +13,32 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es" className={spaceGrotesk.variable}>
       <body>
-        <header className="border-b border-neutral-200 bg-white">
+        <header className="border-b border-borde bg-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
-            <Link href="/" className="text-lg font-bold tracking-tight text-neutral-900">
-              Software<span className="text-emerald-700">Clínicas</span>
+            <Link href="/" className="font-display text-lg font-bold tracking-tight text-primary">
+              Software<span className="text-primary-mid">Clínicas</span>
             </Link>
-            <nav className="flex flex-wrap gap-4 text-sm font-medium text-neutral-600">
-              <Link href="/software-fisioterapia" className="hover:text-emerald-700">Fisioterapia</Link>
-              <Link href="/software-clinicas" className="hover:text-emerald-700">Clínicas</Link>
-              <Link href="/calculadora-precio" className="hover:text-emerald-700">Calculadora de precio</Link>
-              <Link href="/verifactu-clinicas" className="hover:text-emerald-700">VeriFactu</Link>
+            <nav className="flex flex-wrap gap-5 text-sm font-medium text-neutral-600">
+              <Link href="/software-fisioterapia" className="hover:text-primary">Fisioterapia</Link>
+              <Link href="/software-clinicas" className="hover:text-primary">Clínicas</Link>
+              <Link href="/calculadora-precio" className="hover:text-primary">Calculadora de precio</Link>
+              <Link href="/verifactu-clinicas" className="hover:text-primary">VeriFactu</Link>
             </nav>
           </div>
         </header>
         <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
-        <footer className="border-t border-neutral-200 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-8 text-sm leading-relaxed text-neutral-500">
-            <p className="font-semibold text-neutral-700">Comparador independiente</p>
-            <p>
+        <footer className="bg-primary">
+          <div className="mx-auto max-w-6xl px-4 py-10 text-sm leading-relaxed text-primary-light">
+            <p className="font-display text-base font-bold text-white">Comparador independiente</p>
+            <p className="mt-2 max-w-2xl">
               No vendemos software ni aceptamos pago por mejorar posiciones en las comparativas. Si en el
               futuro incluimos enlaces de afiliado, estarán señalados como tales. Verifica siempre precios
               y condiciones en la web oficial de cada fabricante.
+            </p>
+            <p className="mt-4 text-xs">
+              Precios verificados en webs oficiales el 6 de diciembre de 2026.
             </p>
           </div>
         </footer>
