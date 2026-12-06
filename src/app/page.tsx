@@ -137,7 +137,7 @@ export default function Home() {
               <Link key={h.slug} href={`/herramienta/${h.slug}`} className="group flex items-center gap-2" title={h.herramienta}>
                 {logo && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={logo} alt="" className="h-7 w-7 object-contain opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                  <img src={logo} alt="" width={28} height={28} className="h-7 w-7 object-contain opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" decoding="async" />
                 )}
                 <span className="text-sm font-semibold text-neutral-500 transition group-hover:text-primary">{h.herramienta}</span>
               </Link>
