@@ -63,11 +63,31 @@ export default function PaginaEspecialidad({
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
         Última verificación de precios: 6 de diciembre de 2026 · {lista.length} programas
       </p>
+      <nav aria-label="Índice de esta página" className="mt-5 flex flex-wrap gap-2">
+        {[
+          { href: "#respuesta-corta", texto: "Respuesta corta" },
+          { href: "#comparativa", texto: "Comparativa completa" },
+          { href: "#como-elegir", texto: "Cómo elegir" },
+          { href: "#faq", texto: "Preguntas frecuentes" },
+        ].map((x) => (
+          <a
+            key={x.href}
+            href={x.href}
+            className="rounded-full bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm ring-1 ring-neutral-200 transition hover:ring-primary"
+          >
+            {x.texto}
+          </a>
+        ))}
+      </nav>
       <div className="mt-6">
-        <Podio lista={lista} />
-        <ListaComparativa lista={lista} />
+        <div id="respuesta-corta" className="scroll-mt-28">
+          <Podio lista={lista} />
+        </div>
+        <div id="comparativa" className="scroll-mt-28">
+          <ListaComparativa lista={lista} />
+        </div>
       </div>
-      <section className="mt-10 rounded-2xl border border-borde bg-fondo-suave p-6">
+      <section id="como-elegir" className="mt-10 scroll-mt-28 rounded-3xl bg-fondo-suave p-6 ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Cómo elegir software para {sector.toLowerCase()}</h2>
         <div className="mt-3 grid gap-4 text-sm leading-relaxed text-neutral-700 md:grid-cols-3">
           <p>
@@ -86,18 +106,36 @@ export default function PaginaEspecialidad({
             la cita online con tus propios pacientes antes de decidir.
           </p>
         </div>
-        <p className="mt-4 text-sm">
-          Guías relacionadas:{" "}
-          <Link href="/guias/como-elegir-software-fisioterapia" className="font-semibold text-primary underline">
-            Cómo elegir software de fisioterapia
-          </Link>{" "}
-          ·{" "}
-          <Link href="/guias/cuanto-cuesta-software-clinica" className="font-semibold text-primary underline">
-            ¿Cuánto cuesta un software para una clínica?
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/guias/como-elegir-software-fisioterapia"
+            className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/consulta-clinica.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-400">Guía</span>
+              <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
+                Cómo elegir software de fisioterapia
+              </span>
+            </span>
           </Link>
-        </p>
+          <Link
+            href="/guias/cuanto-cuesta-software-clinica"
+            className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/clinica-moderna.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-400">Guía</span>
+              <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
+                ¿Cuánto cuesta un software para una clínica?
+              </span>
+            </span>
+          </Link>
+        </div>
       </section>
-      <section className="mt-8">
+      <section id="faq" className="mt-8 scroll-mt-28">
         <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-2">
           {faqs.map((f) => (
