@@ -60,6 +60,35 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <Fila etiqueta="Multicentro" valor={h.multicentro} />
         <Fila etiqueta="IA" valor={h.ia} />
       </div>
+      <div className="mt-8">
+        <h2 className="text-xl font-bold text-primary">Comparar {h.herramienta} con…</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {herramientas
+            .filter((o) => o.slug !== h.slug && o.sector_principal === h.sector_principal)
+            .slice(0, 6)
+            .map((o) => {
+              const ordered =
+                herramientas.findIndex((x) => x.slug === h.slug) < herramientas.findIndex((x) => x.slug === o.slug)
+                  ? `${h.slug}-vs-${o.slug}`
+                  : `${o.slug}-vs-${h.slug}`;
+              return (
+                <a
+                  key={o.slug}
+                  href={`/comparar/${ordered}`}
+                  className="rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary"
+                >
+                  vs {o.herramienta}
+                </a>
+              );
+            })}
+          <a
+            href={`/alternativas/${h.slug}`}
+            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid"
+          >
+            Ver alternativas
+          </a>
+        </div>
+      </div>
       {h.notas && <p className="mt-6 text-sm leading-relaxed text-neutral-600">{h.notas}</p>}
       <p className="mt-6 text-xs leading-relaxed text-neutral-500">
         Fuente de esta ficha: {h.fuente_secundaria} ({h.fecha_fuente}). {AVISO_PRECIOS}
