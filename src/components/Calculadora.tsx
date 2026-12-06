@@ -18,7 +18,7 @@ export default function Calculadora() {
     <div>
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <span className="text-sm font-medium text-neutral-700">Profesionales en tu equipo:</span>
-        {[1, 3, 5].map((n) => (
+        {[1, 3, 5, 10].map((n) => (
           <button
             key={n}
             onClick={() => setProfesionales(n)}
