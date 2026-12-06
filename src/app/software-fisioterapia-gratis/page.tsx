@@ -15,7 +15,7 @@ export default function SoftwareFisioGratis() {
       titulo="Software de fisioterapia gratis: planes gratuitos reales"
       intro="Solo dos programas de nuestra comparativa tienen plan gratuito permanente verificado en su web oficial: Serenna (gratis con 10 reservas al mes) y Qclinicas Cloud (Free para siempre con 1 profesional y 500 pacientes). El resto ofrece pruebas gratuitas de 7 a 30 días, que no es lo mismo que gratis para siempre. Aquí están los planes gratuitos reales, con sus límites."
       lista={lista}
-      ruta=\"/software-fisioterapia-gratis"
+      ruta="/software-fisioterapia-gratis"
       sector="Fisioterapia gratis"
     />
   );
