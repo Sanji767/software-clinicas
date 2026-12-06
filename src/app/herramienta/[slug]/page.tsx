@@ -125,7 +125,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           </ul>
         </div>
       </div>
-      <div className="mt-6 rounded-2xl border border-borde bg-white px-6 py-2 shadow-sm">
+      <div className="mt-6 rounded-3xl bg-white px-6 py-3 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <Fila etiqueta="Plan gratis" valor={h.plan_gratis} />
         <Fila etiqueta="Prueba gratuita" valor={h.prueba_gratis} />
         <Fila etiqueta="VeriFactu" valor={h.verifactu} />
