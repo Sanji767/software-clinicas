@@ -35,12 +35,12 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
 
 function Cabecera({ h }: { h: Herramienta }) {
   return (
-    <div className="flex-1 rounded-2xl border border-borde bg-white p-5 text-center shadow-sm">
-      <h2 className="font-display text-xl font-bold text-primary">{h.herramienta}</h2>
-      <p className="mt-1 text-xs font-medium uppercase tracking-wide text-neutral-500">{h.sector_principal}</p>
-      <p className="mt-3 font-display text-2xl font-bold text-neutral-900">{precioFmt(h.precio_desde)}</p>
-      <p className="text-xs text-neutral-500">{h.modelo_cobro}</p>
-      <Link href={`/herramienta/${h.slug}`} className="mt-4 inline-block rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-mid">
+    <div className="rounded-2xl border border-borde bg-white p-4 text-center shadow-sm sm:p-5">
+      <h2 className="font-display text-base font-bold text-primary sm:text-xl">{h.herramienta}</h2>
+      <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-neutral-500 sm:text-xs">{h.sector_principal}</p>
+      <p className="mt-3 font-display text-lg font-bold text-neutral-900 sm:text-2xl">{precioFmt(h.precio_desde)}</p>
+      <p className="text-[11px] text-neutral-500 sm:text-xs">{h.modelo_cobro}</p>
+      <Link href={`/herramienta/${h.slug}`} className="mt-4 inline-block rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid sm:px-5">
         Ver ficha
       </Link>
     </div>
@@ -64,10 +64,12 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
         Comparación independiente con precios verificados en la web oficial de cada fabricante el 6 de
         diciembre de 2026. Ningún fabricante paga por salir mejor en esta página.
       </p>
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row">
+      <div className="relative mt-6 grid grid-cols-2 gap-3 sm:gap-4">
         <Cabecera h={a} />
-        <div className="flex items-center justify-center font-display text-lg font-bold text-neutral-400">VS</div>
         <Cabecera h={b} />
+        <div className="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary font-display text-xs font-bold text-white shadow">
+          VS
+        </div>
       </div>
       <div className="mt-6">
         <ComparativaVs a={a} b={b} />
