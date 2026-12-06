@@ -32,6 +32,13 @@ const GUIAS = [
     alt: "Recepción y consulta de una clínica moderna",
   },
   {
+    ruta: "/guias/software-fisioterapia-gratis",
+    titulo: "Software de fisioterapia gratis: planes gratuitos reales y pruebas (2026)",
+    desc: "Qué programas son gratis de verdad: planes permanentes verificados, pruebas de 14 a 30 días y los límites que hay que mirar antes de empezar.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/guias/verifactu-para-clinicas",
     titulo: "VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software",
     desc: "La obligación para usuarios llega el 6 de octubre de 2028 (Real Decreto-ley 43/2026). Modalidades, cómo comprobar la declaración responsable, TicketBAI y qué declaran los programas comparados.",
