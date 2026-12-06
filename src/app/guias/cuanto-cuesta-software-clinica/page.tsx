@@ -83,6 +83,11 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         Precios verificados en webs oficiales el {FECHA_VERIFICACION} · {herramientas.length} programas
         analizados
       </p>
+      <figure className="mt-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="w-full rounded-3xl object-cover" loading="lazy" />
+        <figcaption className="mt-2 text-xs text-neutral-400">El coste del software depende del tamaño de tu equipo, no solo del precio de entrada. Foto: StockSnap (CC0).</figcaption>
+      </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
           La respuesta corta: entre los {conPrecio.length} programas con precio público verificado en la
