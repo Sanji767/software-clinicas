@@ -66,6 +66,11 @@ export default function GuiaElegirSoftwareFisioterapia() {
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
         Guía independiente · Precios verificados el {FECHA_VERIFICACION}
       </p>
+      <figure className="mt-5">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna con el profesional trabajando en el ordenador" className="w-full rounded-3xl object-cover" loading="lazy" />
+        <figcaption className="mt-2 text-xs text-neutral-400">Una clínica moderna: agenda, historia clínica y facturación en el mismo programa. Foto: StockSnap (CC0).</figcaption>
+      </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
           En España hay 19.931 centros autorizados con fisioterapia (REGCESS) y más de 66.000
