@@ -46,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/software-psicologia" className="hover:text-primary">Psicología</Link>
               <Link href="/calculadora-precio" className="hover:text-primary">Calculadora de precio</Link>
               <Link href="/verifactu-clinicas" className="hover:text-primary">VeriFactu</Link>
+              <Link href="/guias" className="hover:text-primary">Guías</Link>
             </nav>
           </div>
         </header>
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/verifactu-clinicas" className="hover:text-white">Software con VeriFactu</Link></li>
                   <li><Link href="/metodologia" className="hover:text-white">Cómo comparamos</Link></li>
                   <li><Link href="/comparar/serenna-vs-tufisio" className="hover:text-white">Serenna vs TUFISIO</Link></li>
+                  <li><Link href="/guias" className="hover:text-white">Todas las guías</Link></li>
                   <li><Link href="/guias/como-elegir-software-fisioterapia" className="hover:text-white">Guía: cómo elegir software de fisio</Link></li>
                   <li><Link href="/guias/cuanto-cuesta-software-clinica" className="hover:text-white">Guía: cuánto cuesta un software de clínica</Link></li>
                 </ul>
