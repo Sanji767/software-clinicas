@@ -10,9 +10,9 @@ export default function Podio({ lista }: { lista: Herramienta[] }) {
   const etiquetas = ["Precio más bajo", "Segunda opción", "Tercera opción"];
   return (
     <section className="mb-10">
-      <div className="mb-4 rounded-2xl border border-primary/20 bg-fondo-suave p-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-primary-text">Respuesta corta</p>
-        <p className="mt-1 leading-relaxed text-neutral-700">
+      <div className="mb-4 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-5 text-white shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wide text-primary-light">Respuesta corta</p>
+        <p className="mt-1 leading-relaxed text-white/95">
           Por precio de entrada verificado, las tres opciones más baratas son{" "}
           <strong>{top[0].herramienta}</strong>, <strong>{top[1].herramienta}</strong> y{" "}
           <strong>{top[2].herramienta}</strong>. El coste real depende de tu equipo: usa la calculadora para
