@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ComparativaVs from "@/components/ComparativaVs";
+import JsonLd from "@/components/JsonLd";
+import Migas from "@/components/Migas";
 import { AVISO_PRECIOS, herramientas, porSlug, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { jsonLdBreadcrumb } from "@/lib/seo";
 
 function parsePair(pair: string): [Herramienta, Herramienta] | null {
   const [a, b] = pair.split("-vs-");
@@ -30,6 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
   return {
     title: `${a.herramienta} vs ${b.herramienta}: precio y funciones comparadas`,
     description: `Comparación independiente ${a.herramienta} vs ${b.herramienta} para clínicas en España: coste por equipo, VeriFactu, WhatsApp y cita online.`,
+    alternates: { canonical: `/comparar/${pair}` },
   };
 }
 
@@ -55,8 +59,15 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
   const relacionadas = herramientas
     .filter((o) => o.slug !== a.slug && o.slug !== b.slug && o.sector_principal === a.sector_principal)
     .slice(0, 4);
+  const migas = [
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: "Comparaciones", ruta: "/software-fisioterapia" },
+    { nombre: `${a.herramienta} vs ${b.herramienta}`, ruta: `/comparar/${pair}` },
+  ];
   return (
     <article>
+      <JsonLd datos={jsonLdBreadcrumb(migas)} />
+      <Migas migas={migas} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         {a.herramienta} vs {b.herramienta}: ¿cuál encaja con tu clínica?
       </h1>
