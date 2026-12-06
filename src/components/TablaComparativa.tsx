@@ -2,7 +2,7 @@ import Link from "next/link";
 import { esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 function Marca({ valor }: { valor: string }) {
-  if (esSi(valor)) return <span className="font-medium text-emerald-700">{valor}</span>;
+  if (esSi(valor)) return <span className="font-medium text-primary">{valor}</span>;
   return <span className="text-neutral-500">{valor || "—"}</span>;
 }
 
@@ -11,7 +11,7 @@ export default function TablaComparativa({ lista }: { lista: Herramienta[] }) {
     (a, b) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity)
   );
   return (
-    <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
       <table className="w-full min-w-[760px] text-left text-sm">
         <thead className="bg-neutral-50 text-neutral-500">
           <tr>
