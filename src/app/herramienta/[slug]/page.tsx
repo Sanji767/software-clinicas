@@ -84,19 +84,13 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           <p className="mt-1 font-display text-4xl font-bold">{precioFmt(h.precio_desde)}</p>
           <p className="mt-2 text-sm text-white/90">{h.precio_texto}</p>
         </div>
-        <div className="grid gap-2 p-6 text-sm text-neutral-700 sm:grid-cols-3">
-          <div className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
-            <p className="text-xs uppercase tracking-wide text-neutral-500">1 profesional</p>
-            <p className="font-display text-lg font-bold text-primary">{precioFmt(costeEquipo(h, 1))}</p>
-          </div>
-          <div className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
-            <p className="text-xs uppercase tracking-wide text-neutral-500">3 profesionales</p>
-            <p className="font-display text-lg font-bold text-primary">{precioFmt(costeEquipo(h, 3))}</p>
-          </div>
-          <div className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
-            <p className="text-xs uppercase tracking-wide text-neutral-500">5 profesionales</p>
-            <p className="font-display text-lg font-bold text-primary">{precioFmt(costeEquipo(h, 5))}</p>
-          </div>
+        <div className="grid grid-cols-2 gap-2 p-6 text-sm text-neutral-700 sm:grid-cols-4">
+          {[1, 3, 5, 10].map((n) => (
+            <div key={n} className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
+              <p className="text-xs uppercase tracking-wide text-neutral-500">{n} {n === 1 ? "profesional" : "profesionales"}</p>
+              <p className="font-display text-lg font-bold text-primary">{precioFmt(costeEquipo(h, n))}</p>
+            </div>
+          ))}
         </div>
         <p className="px-6 pb-5 text-xs text-neutral-500">Estimación según modelo de cobro ({h.modelo_cobro}).</p>
         <div className="px-6 pb-6">
