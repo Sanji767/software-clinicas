@@ -62,5 +62,27 @@ export function costeEquipo(h: Herramienta, profesionales: number): number | nul
   return h.precio_desde;
 }
 
+export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
+  const badges: string[] = [];
+  const precios = lista.map((x) => x.precio_desde).filter((p): p is number => p !== null);
+  if (h.precio_desde !== null && precios.length && h.precio_desde === Math.min(...precios)) badges.push("Precio más bajo");
+  if (esSi(h.plan_gratis)) badges.push("Plan gratis");
+  if (h.precio_desde !== null) badges.push("Precio publicado");
+  if (esSi(h.verifactu)) badges.push("VeriFactu");
+  if (h.modelo_cobro.toLowerCase().includes("clínica") || h.modelo_cobro.toLowerCase().includes("clinica")) badges.push("Por clínica");
+  if (h.prueba_gratis.includes("30 días")) badges.push("Prueba 30 días");
+  return badges.slice(0, 3);
+}
+
+export function mejorPara(h: Herramienta): string {
+  if (h.sector_principal === "Fisioterapia") return "Clínicas de fisioterapia";
+  if (h.sector_principal === "Psicología") return "Consultas de psicología";
+  if (h.sector_principal === "Dental") return "Clínicas dentales";
+  if (h.sector_principal === "Estética") return "Centros de estética";
+  if (h.sector_principal === "Bienestar") return "Fisio, pilates y bienestar";
+  if (h.sector_principal === "Marketplace captación") return "Captar pacientes";
+  return "Clínicas multi-especialidad";
+}
+
 export const AVISO_PRECIOS =
   "Precios orientativos recopilados de fuentes públicas entre octubre y noviembre de 2026, sin IVA salvo indicación. Verifica siempre el precio y las condiciones actuales en la web oficial de cada fabricante antes de contratar.";
