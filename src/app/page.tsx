@@ -47,11 +47,11 @@ export default function Home() {
             const anual = (h.precio_desde ?? 0) * 12;
             return (
               <div key={h.slug} className="flex items-center gap-3 text-sm">
-                <span className="w-36 shrink-0 truncate font-medium text-neutral-700">{h.herramienta}</span>
+                <span className="w-24 shrink-0 truncate font-medium text-neutral-700 sm:w-36">{h.herramienta}</span>
                 <div className="h-4 flex-1 rounded-full bg-fondo-suave">
                   <div className="h-4 rounded-full bg-primary-mid" style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }} />
                 </div>
-                <span className="w-24 shrink-0 text-right font-semibold text-primary">{anual.toLocaleString("es-ES", { maximumFractionDigits: 0 })} €/año</span>
+                <span className="w-20 shrink-0 text-right font-semibold text-primary sm:w-24">{anual.toLocaleString("es-ES", { maximumFractionDigits: 0 })} €/año</span>
               </div>
             );
           })}
