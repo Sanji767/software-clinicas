@@ -81,7 +81,19 @@ export default function GuiaElegirSoftwareFisioterapia() {
           de cada fabricante.
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">1. Las funciones que de verdad importan</h2>
+                <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+          <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
+            <li><a href="#1-las-funciones-que-de-verdad-importan" className="hover:text-primary hover:underline">1. Las funciones que de verdad importan</a></li>
+            <li><a href="#2-entiende-el-modelo-de-cobro-antes-que-el-precio" className="hover:text-primary hover:underline">2. Entiende el modelo de cobro antes que el precio</a></li>
+            <li><a href="#3-errores-comunes-al-elegir" className="hover:text-primary hover:underline">3. Errores comunes al elegir</a></li>
+            <li><a href="#4-checklist-para-tu-prueba-gratuita" className="hover:text-primary hover:underline">4. Checklist para tu prueba gratuita</a></li>
+            <li><a href="#5-por-donde-empezar" className="hover:text-primary hover:underline">5. Por dónde empezar</a></li>
+            <li><a href="#preguntas-frecuentes" className="hover:text-primary hover:underline">Preguntas frecuentes</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="1-las-funciones-que-de-verdad-importan" className="pt-2 text-xl font-bold text-primary">1. Las funciones que de verdad importan</h2>
         <p>
           Casi todos los programas prometen lo mismo. Estas son las funciones que separan a unos de otros
           en el día a día de una clínica de fisioterapia, y cuántos de los programas comparados las
@@ -130,7 +142,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           </li>
         </ul>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">2. Entiende el modelo de cobro antes que el precio</h2>
+        <h2 id="2-entiende-el-modelo-de-cobro-antes-que-el-precio" className="pt-2 text-xl font-bold text-primary">2. Entiende el modelo de cobro antes que el precio</h2>
         <p>
           El precio de entrada engaña: dos programas de {precioFmt(precioMin)} pueden costar el doble uno
           que otro según cómo cobren. Estos son los tres modelos habituales, con ejemplos reales de
@@ -172,7 +184,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           .
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">3. Errores comunes al elegir</h2>
+        <h2 id="3-errores-comunes-al-elegir" className="pt-2 text-xl font-bold text-primary">3. Errores comunes al elegir</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Comparar solo el precio de entrada.</strong> Un programa «barato» por profesional puede
@@ -201,7 +213,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           </li>
         </ul>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">4. Checklist para tu prueba gratuita</h2>
+        <h2 id="4-checklist-para-tu-prueba-gratuita" className="pt-2 text-xl font-bold text-primary">4. Checklist para tu prueba gratuita</h2>
         <p>
           La mayoría de fabricantes ofrece entre 7 y 30 días de prueba, a menudo sin tarjeta. No la uses
           para «mirar pantallas»: úsala para trabajar. Esto es lo mínimo que deberías completar antes de
@@ -225,7 +237,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           </li>
         </ol>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">5. Por dónde empezar</h2>
+        <h2 id="5-por-donde-empezar" className="pt-2 text-xl font-bold text-primary">5. Por dónde empezar</h2>
         <p>
           Empieza por la{" "}
           <Link href="/software-fisioterapia" className="font-medium text-primary hover:underline">
@@ -247,7 +259,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           — y enfréntalos en las comparaciones por pares antes de pedir la prueba.
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
+        <h2 id="preguntas-frecuentes" className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-4">
           {faq.map((f) => (
             <div key={f.q}>
