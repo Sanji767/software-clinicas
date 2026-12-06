@@ -54,7 +54,7 @@ export default function TarjetaHerramienta({
         {LOGOS[h.slug] ? (
           <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={LOGOS[h.slug]} alt={`Logo de ${h.herramienta}`} className="h-10 w-10 object-contain" loading="lazy" />
+            <img src={LOGOS[h.slug]} alt={`Logo de ${h.herramienta}`} width={40} height={40} className="h-10 w-10 object-contain" loading="lazy" decoding="async" />
           </span>
         ) : (
           <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
