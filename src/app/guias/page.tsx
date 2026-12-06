@@ -32,9 +32,16 @@ const GUIAS = [
     alt: "Recepción y consulta de una clínica moderna",
   },
   {
+    ruta: "/guias/verifactu-para-clinicas",
+    titulo: "VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software",
+    desc: "La obligación para usuarios llega el 6 de octubre de 2028 (Real Decreto-ley 43/2026). Modalidades, cómo comprobar la declaración responsable, TicketBAI y qué declaran los programas comparados.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/verifactu-clinicas",
-    titulo: "VeriFactu para clínicas: fechas, declaración responsable y qué mirar",
-    desc: "La obligación para usuarios llega el 6 de octubre de 2028 (Real Decreto-ley 43/2026). Qué debe cumplir tu programa y cómo comprobar la declaración responsable del fabricante.",
+    titulo: "Software con VeriFactu para clínicas: la lista verificada",
+    desc: "Qué programas declaran VeriFactu en su web oficial, con fecha de verificación y enlace a cada ficha completa.",
     foto: null,
     alt: "",
   },
