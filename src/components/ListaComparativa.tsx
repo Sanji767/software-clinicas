@@ -36,6 +36,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
           return (
             <button
               key={f.id}
+              aria-pressed={filtro === f.id}
               onClick={() => setFiltro(f.id)}
               className={
                 filtro === f.id
