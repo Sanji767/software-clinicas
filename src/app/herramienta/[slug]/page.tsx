@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
+import Migas from "@/components/Migas";
 import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, herramientas, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import { jsonLdBreadcrumb, jsonLdFicha } from "@/lib/seo";
 
 export function generateStaticParams() {
   return herramientas.map((h) => ({ slug: h.slug }));
@@ -14,6 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${h.herramienta}: precio, funciones y opiniones para clínicas en España`,
     description: `Ficha independiente de ${h.herramienta}: ${h.precio_texto}. VeriFactu: ${h.verifactu}. WhatsApp: ${h.whatsapp}.`,
+    alternates: { canonical: `/herramienta/${h.slug}` },
   };
 }
 
@@ -51,8 +55,16 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
   if (esSi(h.multicentro)) aFavor.push("Gestión multicentro");
   if (h.prueba_gratis && !h.prueba_gratis.toLowerCase().startsWith("no")) aFavor.push(`Prueba gratuita: ${h.prueba_gratis}`);
   if (h.modelo_cobro.toLowerCase().includes("profesional")) aVigilar.push("Cobra por profesional: el coste crece con tu equipo");
+  const migas = [
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: h.sector_principal, ruta: "/" },
+    { nombre: h.herramienta, ruta: `/herramienta/${h.slug}` },
+  ];
   return (
     <article className="mx-auto max-w-3xl">
+      <JsonLd datos={jsonLdFicha(h)} />
+      <JsonLd datos={jsonLdBreadcrumb(migas)} />
+      <Migas migas={migas} />
       <div className={`h-1.5 rounded-full ${color.barra}`} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900">{h.herramienta}</h1>
       <p className="mt-2 text-neutral-600">
