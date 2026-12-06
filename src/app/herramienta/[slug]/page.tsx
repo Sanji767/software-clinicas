@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, herramientas, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
-import { jsonLdBreadcrumb, jsonLdFicha } from "@/lib/seo";
+import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
 export function generateStaticParams() {
   return herramientas.map((h) => ({ slug: h.slug }));
@@ -60,10 +60,37 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
     { nombre: h.sector_principal, ruta: "/" },
     { nombre: h.herramienta, ruta: `/herramienta/${h.slug}` },
   ];
+  const coste3 = costeEquipo(h, 3);
+  const faqs = [
+    {
+      q: `¿Cuánto cuesta ${h.herramienta}?`,
+      a:
+        h.precio_desde !== null
+          ? `El precio de entrada verificado en su web oficial el ${h.fecha_fuente} es desde ${precioFmt(h.precio_desde)} (${h.modelo_cobro.toLowerCase()}). ${h.precio_texto}${coste3 !== null ? ` Con 3 profesionales, el coste estimado sería ${precioFmt(coste3)} al mes según su modelo de cobro.` : ""}`
+          : `${h.herramienta} no publica su precio en su web oficial (verificado el ${h.fecha_fuente}): hay que pedir presupuesto o una demo. No mostramos estimaciones de terceros.`,
+    },
+    {
+      q: `¿${h.herramienta} tiene plan gratuito o prueba?`,
+      a: esSi(h.plan_gratis)
+        ? `Sí: ${h.plan_gratis}. Además, la prueba gratuita declarada es: ${h.prueba_gratis || "sin confirmar"}.`
+        : `No tiene plan gratuito permanente según su web oficial. La prueba gratuita declarada es: ${h.prueba_gratis || "sin confirmar"}.`,
+    },
+    {
+      q: `¿${h.herramienta} cumple VeriFactu?`,
+      a: esSi(h.verifactu)
+        ? `Su web oficial declara compatibilidad con VeriFactu (verificado el ${h.fecha_fuente}). Recuerda que lo que acredita el cumplimiento es la declaración responsable del fabricante: pídela antes de contratar. La obligación para los usuarios llega el 6 de octubre de 2028.`
+        : `Según su web oficial verificada el ${h.fecha_fuente}: ${h.verifactu || "no consta"}. Si facturas con el programa, pregúntalo por escrito antes de contratar; la obligación para los usuarios llega el 6 de octubre de 2028.`,
+    },
+    {
+      q: `¿Para quién es ${h.herramienta}?`,
+      a: `Su sector principal es ${h.sector_principal.toLowerCase()}${h.otros_sectores ? `, y también cubre ${h.otros_sectores.toLowerCase()}` : ""}. Cobra ${h.modelo_cobro.toLowerCase()}, así que encaja mejor si ese modelo se adapta al tamaño de tu equipo. Compara el coste con 1, 3, 5 y 10 profesionales en la calculadora antes de decidir.`,
+    },
+  ];
   return (
     <article className="mx-auto max-w-3xl">
       <JsonLd datos={jsonLdFicha(h)} />
       <JsonLd datos={jsonLdBreadcrumb(migas)} />
+      <JsonLd datos={jsonLdFaq(faqs)} />
       <Migas migas={migas} />
       <div className={`h-1.5 rounded-full ${color.barra}`} />
       <h1 className="mt-4 text-3xl font-bold tracking-tight text-neutral-900">{h.herramienta}</h1>
@@ -137,6 +164,17 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <Fila etiqueta="Multicentro" valor={h.multicentro} />
         <Fila etiqueta="IA" valor={h.ia} />
       </div>
+      <section className="mt-8">
+        <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes sobre {h.herramienta}</h2>
+        <div className="space-y-2">
+          {faqs.map((f) => (
+            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <div className="mt-8">
         <h2 className="text-xl font-bold text-primary">Comparar {h.herramienta} con…</h2>
         <div className="mt-3 flex flex-wrap gap-2">
