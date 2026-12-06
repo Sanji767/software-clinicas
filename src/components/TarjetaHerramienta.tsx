@@ -1,5 +1,8 @@
 import Link from "next/link";
+import logos from "@/data/logos.json";
 import { colorSector, esSi, idealPara, iniciales, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
+
+const LOGOS = logos as Record<string, string>;
 
 function Icono({ positivo }: { positivo: boolean }) {
   return positivo ? (
@@ -48,9 +51,16 @@ export default function TarjetaHerramienta({
   return (
     <article className="flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]">
       <div className="flex items-start gap-3.5">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
-          {iniciales(h.herramienta)}
-        </span>
+        {LOGOS[h.slug] ? (
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-100">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGOS[h.slug]} alt={`Logo de ${h.herramienta}`} className="h-10 w-10 object-contain" loading="lazy" />
+          </span>
+        ) : (
+          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
+            {iniciales(h.herramienta)}
+          </span>
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             {puesto !== undefined && (
