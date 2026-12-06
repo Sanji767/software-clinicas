@@ -16,7 +16,7 @@ export default function Podio({ lista }: { lista: Herramienta[] }) {
           Por precio de entrada verificado, las tres opciones más baratas son{" "}
           <strong>{top[0].herramienta}</strong>, <strong>{top[1].herramienta}</strong> y{" "}
           <strong>{top[2].herramienta}</strong>. El coste real depende de tu equipo: usa la calculadora para
-          comparar 1, 3 o 5 profesionales antes de decidir.
+          comparar 1, 3, 5 o 10 profesionales antes de decidir.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
