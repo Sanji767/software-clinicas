@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { herramientas } from "@/lib/herramientas";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://software-clinicas.vercel.app";
+const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://software-clinicas-one.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = ["", "/software-fisioterapia", "/software-clinicas", "/calculadora-precio", "/verifactu-clinicas"];
