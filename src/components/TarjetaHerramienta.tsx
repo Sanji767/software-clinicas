@@ -20,7 +20,7 @@ function Spec({ etiqueta, valor }: { etiqueta: string; valor: string }) {
       <Icono positivo={positivo} />
       <div className="min-w-0">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{etiqueta}</p>
-        <p className={`truncate text-sm font-medium ${positivo ? "text-primary-text" : "text-neutral-500"}`}>{valor || "—"}</p>
+        <p className={`line-clamp-2 text-[13px] font-medium leading-tight ${positivo ? "text-primary-text" : "text-neutral-500"}`}>{valor || "—"}</p>
       </div>
     </div>
   );
@@ -56,7 +56,7 @@ export default function TarjetaHerramienta({
             {puesto !== undefined && (
               <span className="mb-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
             )}
-            {destacado && (
+            {destacado && !insignias(h, lista).includes(destacado) && (
               <span className="mb-1 ml-1 inline-block rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
             )}
             <h3 className="text-lg font-bold text-neutral-900">
