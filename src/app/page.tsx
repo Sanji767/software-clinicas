@@ -1,7 +1,9 @@
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Podio from "@/components/Podio";
 import { AVISO_PRECIOS, colorSector, herramientas, porSector } from "@/lib/herramientas";
+import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
 
 const ESPECIALIDADES = [
   { nombre: "Fisioterapia", href: "/software-fisioterapia", sector: "Fisioterapia", desc: "Agenda, bonos e historia clínica para fisios" },
@@ -57,6 +59,8 @@ export default function Home() {
   const conVerifactu = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si")).length;
   return (
     <div>
+      <JsonLd datos={jsonLdWebsite()} />
+      <JsonLd datos={jsonLdFaq(FAQ)} />
       <section className="relative mb-10 overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-6 py-12 text-center text-white shadow-md">
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/20" />
