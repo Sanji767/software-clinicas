@@ -1,0 +1,83 @@
+"use client";
+
+import { useState } from "react";
+import { costeEquipo, esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+
+interface Fila {
+  etiqueta: string;
+  va: string;
+  vb: string;
+  ganaA: boolean;
+  ganaB: boolean;
+}
+
+function filasDe(a: Herramienta, b: Herramienta): Fila[] {
+  const precio = (x: Herramienta, y: Herramienta) =>
+    x.precio_desde !== null && y.precio_desde !== null && x.precio_desde < y.precio_desde;
+  const si = (x: string, y: string) => esSi(x) && !esSi(y);
+  return [
+    { etiqueta: "Precio de entrada", va: precioFmt(a.precio_desde), vb: precioFmt(b.precio_desde), ganaA: precio(a, b), ganaB: precio(b, a) },
+    { etiqueta: "Coste estimado · 3 profesionales", va: precioFmt(costeEquipo(a, 3)), vb: precioFmt(costeEquipo(b, 3)), ganaA: (costeEquipo(a, 3) ?? Infinity) < (costeEquipo(b, 3) ?? Infinity), ganaB: (costeEquipo(b, 3) ?? Infinity) < (costeEquipo(a, 3) ?? Infinity) },
+    { etiqueta: "Modelo de cobro", va: a.modelo_cobro, vb: b.modelo_cobro, ganaA: false, ganaB: false },
+    { etiqueta: "Plan gratis", va: a.plan_gratis, vb: b.plan_gratis, ganaA: si(a.plan_gratis, b.plan_gratis), ganaB: si(b.plan_gratis, a.plan_gratis) },
+    { etiqueta: "Prueba gratuita", va: a.prueba_gratis, vb: b.prueba_gratis, ganaA: false, ganaB: false },
+    { etiqueta: "VeriFactu", va: a.verifactu, vb: b.verifactu, ganaA: si(a.verifactu, b.verifactu), ganaB: si(b.verifactu, a.verifactu) },
+    { etiqueta: "TicketBAI", va: a.ticketbai, vb: b.ticketbai, ganaA: si(a.ticketbai, b.ticketbai), ganaB: si(b.ticketbai, a.ticketbai) },
+    { etiqueta: "WhatsApp", va: a.whatsapp, vb: b.whatsapp, ganaA: si(a.whatsapp, b.whatsapp), ganaB: si(b.whatsapp, a.whatsapp) },
+    { etiqueta: "Cita online", va: a.cita_online, vb: b.cita_online, ganaA: si(a.cita_online, b.cita_online), ganaB: si(b.cita_online, a.cita_online) },
+    { etiqueta: "Historia clínica", va: a.historia_clinica, vb: b.historia_clinica, ganaA: si(a.historia_clinica, b.historia_clinica), ganaB: si(b.historia_clinica, a.historia_clinica) },
+    { etiqueta: "Bonos", va: a.bonos, vb: b.bonos, ganaA: si(a.bonos, b.bonos), ganaB: si(b.bonos, a.bonos) },
+    { etiqueta: "Multicentro", va: a.multicentro, vb: b.multicentro, ganaA: si(a.multicentro, b.multicentro), ganaB: si(b.multicentro, a.multicentro) },
+    { etiqueta: "IA", va: a.ia, vb: b.ia, ganaA: si(a.ia, b.ia), ganaB: si(b.ia, a.ia) },
+  ];
+}
+
+function Celda({ valor, gana }: { valor: string; gana: boolean }) {
+  return (
+    <td className={`px-4 py-3 ${gana ? "bg-fondo-suave font-semibold text-primary-text" : "text-neutral-700"}`}>
+      {valor || "—"}
+      {gana && <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold text-white">Ventaja</span>}
+    </td>
+  );
+}
+
+export default function ComparativaVs({ a, b }: { a: Herramienta; b: Herramienta }) {
+  const [soloDiferencias, setSoloDiferencias] = useState(true);
+  const filas = filasDe(a, b).filter((f) => !soloDiferencias || f.va !== f.vb);
+  return (
+    <div>
+      <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm font-medium text-neutral-700">
+        <input
+          type="checkbox"
+          checked={soloDiferencias}
+          onChange={(e) => setSoloDiferencias(e.target.checked)}
+          className="h-4 w-4 accent-[#163300]"
+        />
+        Mostrar solo diferencias
+      </label>
+      <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+        <table className="w-full min-w-[480px] text-left text-sm">
+          <thead className="bg-fondo-suave">
+            <tr>
+              <th className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium text-neutral-500"></th>
+              <th className="px-4 py-3 font-display font-bold text-primary">{a.herramienta}</th>
+              <th className="px-4 py-3 font-display font-bold text-primary">{b.herramienta}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {filas.map((f) => (
+              <tr key={f.etiqueta} className="border-t border-neutral-100">
+                <td className="sticky left-0 bg-white px-4 py-3 font-medium text-neutral-500">{f.etiqueta}</td>
+                <Celda valor={f.va} gana={f.ganaA} />
+                <Celda valor={f.vb} gana={f.ganaB} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {filas.length === 0 && (
+        <p className="mt-3 text-sm text-neutral-600">Sin diferencias en los datos verificados: desactiva el filtro para ver la tabla completa.</p>
+      )}
+    </div>
+  );
+}
