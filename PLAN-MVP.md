@@ -52,11 +52,10 @@ Primeras 30 páginas (orden):
 - Nunca vender posiciones en rankings. Patrocinado = señalado. Sin enlaces de afiliado hasta tener acuerdo (como en FinanzasEU).
 
 ## GitHub (instrucción de Mohamed 6 Dec 2026: "Trabaja desde mi github")
-- Cuenta: Sanji767. Repo actual accesible: Sanji767/blog-proyect (FinanzasEU) — token fine-grained "Muse finanzaseu" SOLO para ese repo, Contents R/W, caduca 2027-11-18. Acceso verificado 6 Dec 2026 (status 200, push true).
-- Ese token NO puede crear ni escribir en un repo nuevo. Para el sitio nuevo hace falta:
-  1. Crear repo nuevo en GitHub (propuesta: `Sanji767/software-clinicas` o `Sanji767/comparador-clinicas-fisio`).
-  2. Crear/editar un fine-grained PAT con Contents Read/Write SOLO en ese repo nuevo.
-  3. Registrarlo por el flujo seguro (nunca pegar el token en el chat).
+- Cuenta: Sanji767. Repo creado 6 Dec 2026: `Sanji767/software-clinicas` (público).
+- Token fine-grained "Muse finanzaseu" editado 6 Dec 2026 por navegador (sin regenerar, valor intacto): ahora incluye `Sanji767/blog-proyect` y `Sanji767/software-clinicas`, Contents Read and Write. Escritura verificada 6 Dec 2026 con los primeros commits; acceso a blog-proyect reverificado (200, push true).
+- Ojo caducidad: el navegador vio "Expires on Fri, Dec 18 2026" en la lista de tokens, distinto a lo registrado en Nov (2027-11-18). Verificar en GitHub y ampliar si se confirma el 18 Dic 2026, porque afectaría a FinanzasEU y a este repo.
+- En la lista de tokens solo se vio UN token con ese nombre el 6 Dec 2026 (el duplicado sin usar de Nov ya no aparece).
 - Stack propuesto: Next.js + TypeScript + Tailwind en Vercel, igual que FinanzasEU. Dominio a decidir por Mohamed (no comprar sin su ok).
 - Regla del helper: pasar TODOS los archivos editados en UN solo commit y verificar con get-file/git show (el helper hace reset --hard tras cada commit).
 
