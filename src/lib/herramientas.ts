@@ -74,6 +74,20 @@ export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
   return badges.slice(0, 3);
 }
 
+export const COLOR_SECTOR: Record<string, { barra: string; chip: string }> = {
+  Fisioterapia: { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+  "Multi-especialidad": { barra: "bg-teal-500", chip: "bg-teal-50 text-teal-700 border-teal-200" },
+  "Psicología": { barra: "bg-violet-500", chip: "bg-violet-50 text-violet-700 border-violet-200" },
+  Dental: { barra: "bg-sky-500", chip: "bg-sky-50 text-sky-700 border-sky-200" },
+  "Estética": { barra: "bg-rose-400", chip: "bg-rose-50 text-rose-700 border-rose-200" },
+  Bienestar: { barra: "bg-lime-500", chip: "bg-lime-50 text-lime-700 border-lime-200" },
+  "Marketplace captación": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200" },
+};
+
+export function colorSector(sector: string) {
+  return COLOR_SECTOR[sector] ?? COLOR_SECTOR["Multi-especialidad"];
+}
+
 export function mejorPara(h: Herramienta): string {
   if (h.sector_principal === "Fisioterapia") return "Clínicas de fisioterapia";
   if (h.sector_principal === "Psicología") return "Consultas de psicología";
