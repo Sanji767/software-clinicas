@@ -136,5 +136,19 @@ export function mejorPara(h: Herramienta): string {
   return "Clínicas multi-especialidad";
 }
 
+export function idealPara(h: Herramienta): string {
+  const modelo = h.modelo_cobro.toLowerCase();
+  if (esSi(h.plan_gratis)) return "Autónomos que empiezan y quieren probar sin pagar";
+  if (modelo.includes("clínica") || modelo.includes("clinica")) return "Clínicas con equipo: el precio no sube por profesional";
+  if (h.sector_principal === "Marketplace captación") return "Clínicas que buscan captar pacientes nuevos";
+  if (modelo.includes("profesional")) return "Consultas de 1–3 profesionales que pagan solo por quien usa agenda";
+  if (esSi(h.multicentro)) return "Clínicas con varios centros o varias especialidades";
+  return `Consultas de ${h.sector_principal.toLowerCase()} que buscan un precio de entrada claro`;
+}
+
+export function numFunciones(h: Herramienta): number {
+  return [h.verifactu, h.ticketbai, h.whatsapp, h.cita_online, h.historia_clinica, h.bonos, h.multicentro, h.ia].filter((v) => esSi(v)).length;
+}
+
 export const AVISO_PRECIOS =
   "Precios orientativos recopilados de fuentes públicas entre octubre y noviembre de 2026, sin IVA salvo indicación. Verifica siempre el precio y las condiciones actuales en la web oficial de cada fabricante antes de contratar.";
