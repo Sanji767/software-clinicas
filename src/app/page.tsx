@@ -159,7 +159,48 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mb-10 rounded-2xl border border-borde bg-white p-6 shadow-sm">
+      <section className="mb-10">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+          <h2 className="text-2xl font-bold text-primary">Últimas guías</h2>
+          <Link href="/guias" className="text-sm font-semibold text-primary-text hover:underline">
+            Ver todas las guías →
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Link
+            href="/guias/como-elegir-software-fisioterapia"
+            className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna" className="h-44 w-full object-cover" loading="lazy" />
+            <span className="block p-6">
+              <span className="font-display text-lg font-bold leading-snug text-neutral-900 group-hover:text-primary">
+                Cómo elegir software de fisioterapia en España (2026)
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-neutral-600">
+                Las funciones que importan, los modelos de cobro y los errores típicos al contratar.
+              </span>
+            </span>
+          </Link>
+          <Link
+            href="/guias/cuanto-cuesta-software-clinica"
+            className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="h-44 w-full object-cover" loading="lazy" />
+            <span className="block p-6">
+              <span className="font-display text-lg font-bold leading-snug text-neutral-900 group-hover:text-primary">
+                ¿Cuánto cuesta un software para una clínica en España?
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-neutral-600">
+                Rangos por especialidad y coste real para equipos de 1, 3, 5 y 10 profesionales.
+              </span>
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="mb-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
         <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el 6 de diciembre de 2026.</p>
         <div className="mt-4 space-y-2">
