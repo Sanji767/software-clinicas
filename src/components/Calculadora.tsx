@@ -33,24 +33,24 @@ export default function Calculadora() {
         ))}
       </div>
       <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
-        <table className="w-full min-w-[560px] text-left text-sm">
+        <table className="w-full min-w-[400px] text-left text-sm">
           <thead className="bg-neutral-50 text-neutral-500">
             <tr>
-              <th className="px-4 py-3 font-medium">Herramienta</th>
-              <th className="px-4 py-3 font-medium">Modelo de cobro</th>
-              <th className="px-4 py-3 font-medium">Coste estimado / mes</th>
-              <th className="px-4 py-3 font-medium">Coste estimado / año</th>
+              <th className="sticky left-0 bg-neutral-50 px-4 py-3 font-medium">Herramienta</th>
+              <th className="hidden px-4 py-3 font-medium sm:table-cell">Modelo de cobro</th>
+              <th className="px-4 py-3 font-medium">Coste / mes</th>
+              <th className="px-4 py-3 font-medium">Coste / año</th>
             </tr>
           </thead>
           <tbody>
             {filas.map(({ h, coste }) => (
               <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
-                <td className="px-4 py-3">
+                <td className="sticky left-0 bg-white px-4 py-3">
                   <Link href={`/herramienta/${h.slug}`} className="font-semibold text-neutral-900 hover:underline">
                     {h.herramienta}
                   </Link>
                 </td>
-                <td className="px-4 py-3 text-neutral-600">{h.modelo_cobro}</td>
+                <td className="hidden px-4 py-3 text-neutral-600 sm:table-cell">{h.modelo_cobro}</td>
                 <td className="px-4 py-3 font-semibold text-neutral-900">{precioFmt(coste)}</td>
                 <td className="px-4 py-3 text-neutral-600">{coste !== null ? precioFmt(coste * 12).replace("/mes", "/año") : "—"}</td>
               </tr>
