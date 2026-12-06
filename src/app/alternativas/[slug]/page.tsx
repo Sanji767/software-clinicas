@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import TablaComparativa from "@/components/TablaComparativa";
+import ListaComparativa from "@/components/ListaComparativa";
 import { AVISO_PRECIOS, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
 
 export function generateStaticParams() {
@@ -37,7 +37,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
         desde su ficha.
       </p>
       <div className="mt-6">
-        <TablaComparativa lista={lista} />
+        <ListaComparativa lista={lista} />
       </div>
       <div className="mt-6 flex flex-wrap gap-2">
         {lista.slice(0, 6).map((o) => {
