@@ -1,7 +1,50 @@
 import Link from "next/link";
 import ListaComparativa from "@/components/ListaComparativa";
 import Podio from "@/components/Podio";
-import { AVISO_PRECIOS, herramientas, porSector } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, herramientas, porSector } from "@/lib/herramientas";
+
+const ESPECIALIDADES = [
+  { nombre: "Fisioterapia", href: "/software-fisioterapia", sector: "Fisioterapia", desc: "Agenda, bonos e historia clínica para fisios" },
+  { nombre: "Clínicas multi-especialidad", href: "/software-clinicas", sector: "Multi-especialidad", desc: "Fisio, psicología, nutrición y más en un solo programa" },
+  { nombre: "Psicología", href: "/software-psicologia", sector: "Psicología", desc: "Consultas y centros de psicología" },
+  { nombre: "Nutrición", href: "/software-nutricion", sector: "Nutrición", desc: "Dietistas y consultas de nutrición" },
+  { nombre: "Podología", href: "/software-podologia", sector: "Podología", desc: "Clínicas y consultas de podología" },
+  { nombre: "Fisioterapia gratis", href: "/software-fisioterapia-gratis", sector: "Fisioterapia", desc: "Planes gratuitos y pruebas sin tarjeta" },
+];
+
+const PASOS = [
+  {
+    titulo: "1. Compara por tu especialidad",
+    texto: "Filtra por sector y funciones reales: VeriFactu, WhatsApp, cita online, bonos o multicentro. Todo verificado en la web oficial de cada fabricante.",
+  },
+  {
+    titulo: "2. Calcula tu coste real",
+    texto: "El precio de entrada engaña. Nuestra calculadora estima lo que pagarías con 1, 3 o 5 profesionales según el modelo de cobro de cada programa.",
+  },
+  {
+    titulo: "3. Enfrenta tus dos finalistas",
+    texto: "276 comparaciones por pares con las diferencias destacadas: precio, coste por equipo y funciones, sin que nadie pague por salir mejor.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "¿Cuánto cuesta un software de gestión para una clínica pequeña?",
+    a: "Los precios de entrada verificados van desde 9,99 €/mes hasta más de 80 €/mes, pero el coste real depende del modelo de cobro: por profesional, por plan o por clínica. Con 3 profesionales, un programa «por profesional» de 19 € cuesta unos 57 €/mes. Usa la calculadora para ver tu caso.",
+  },
+  {
+    q: "¿Qué es VeriFactu y lo necesito?",
+    a: "VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen registros verificables. Si tu clínica factura con software, el programa tendrá que adaptarse. Las fechas publicadas en el BOE fueron 2027 (sociedades y autónomos), con un aplazamiento anunciado hacia octubre de 2028: confirma siempre la vigente en la Agencia Tributaria.",
+  },
+  {
+    q: "¿Hay programas gratuitos para fisioterapia?",
+    a: "Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el 6 de diciembre de 2026. La mayoría ofrece pruebas gratuitas de 14 a 30 días.",
+  },
+  {
+    q: "¿Por qué confiar en este comparador y no en el del fabricante?",
+    a: "Porque no vendemos software ni aceptamos pago por posiciones. Cada precio se verificó en la web oficial del fabricante con fecha, y cuando un precio no es público lo decimos en lugar de inventarlo. Los comparadores de los fabricantes se ponen primeros a sí mismos.",
+  },
+];
 
 export default function Home() {
   const fisio = porSector("Fisioterapia");
@@ -10,31 +53,66 @@ export default function Home() {
     .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
     .slice(0, 8);
   const maxAnual = Math.max(...escalera.map((h) => (h.precio_desde ?? 0) * 12));
+  const conPrecio = herramientas.filter((h) => h.precio_desde !== null).length;
+  const conVerifactu = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si")).length;
   return (
     <div>
-      <section className="mb-10 rounded-3xl bg-fondo-suave px-6 py-12 text-center">
-        <p className="mx-auto mb-4 inline-block rounded-full border border-primary/20 bg-white px-4 py-1 text-xs font-semibold uppercase tracking-wide text-primary-text">
+      <section className="relative mb-10 overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-6 py-12 text-center text-white shadow-md">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/20" />
+        <p className="relative mx-auto mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-primary-light">
           Independiente · Precios verificados el 6 de diciembre de 2026
         </p>
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-primary sm:text-5xl">
+        <h1 className="relative mx-auto max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
           El comparador independiente de software para clínicas y fisioterapia
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-neutral-600">
+        <p className="relative mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
           Los fabricantes se ponen primeros en sus propias comparativas. Aquí comparamos {herramientas.length}{" "}
           programas con el coste real según el tamaño de tu equipo, VeriFactu verificado en la web oficial de
           cada uno y sin vender posiciones.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/software-fisioterapia" className="rounded-full bg-primary px-7 py-3 font-semibold text-white hover:bg-primary-mid">
+        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+          <Link href="/software-fisioterapia" className="rounded-full bg-acento px-7 py-3 font-semibold text-white shadow transition hover:brightness-110">
             Comparar software de fisioterapia
           </Link>
-          <Link href="/calculadora-precio" className="rounded-full border border-primary/30 bg-white px-7 py-3 font-semibold text-primary hover:border-primary">
+          <Link href="/calculadora-precio" className="rounded-full border border-white/40 bg-white/10 px-7 py-3 font-semibold text-white transition hover:bg-white/20">
             Calcular mi coste real
           </Link>
         </div>
-        <p className="mt-6 text-sm text-neutral-500">
-          19.931 centros autorizados con fisioterapia en España · {herramientas.length} programas comparados · 276 comparaciones por pares
-        </p>
+        <div className="relative mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center">
+          <div className="rounded-2xl bg-white/10 px-2 py-3">
+            <p className="font-display text-2xl font-bold">{herramientas.length}</p>
+            <p className="text-[11px] uppercase tracking-wide text-primary-light">programas comparados</p>
+          </div>
+          <div className="rounded-2xl bg-white/10 px-2 py-3">
+            <p className="font-display text-2xl font-bold">{conPrecio}</p>
+            <p className="text-[11px] uppercase tracking-wide text-primary-light">precios públicos verificados</p>
+          </div>
+          <div className="rounded-2xl bg-white/10 px-2 py-3">
+            <p className="font-display text-2xl font-bold">{conVerifactu}</p>
+            <p className="text-[11px] uppercase tracking-wide text-primary-light">declaran VeriFactu</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mb-10">
+        <h2 className="mb-4 text-2xl font-bold text-primary">Busca por tu especialidad</h2>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {ESPECIALIDADES.map((e) => {
+            const n = porSector(e.sector).length;
+            const color = colorSector(e.sector);
+            return (
+              <Link key={e.href} href={e.href} className="group overflow-hidden rounded-2xl border border-borde bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <div className={`h-1.5 ${color.barra}`} />
+                <div className="p-5">
+                  <p className="font-display text-lg font-bold text-neutral-900 group-hover:text-primary">{e.nombre}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-neutral-600">{e.desc}</p>
+                  <p className="mt-3 text-sm font-semibold text-primary-text">{n} programas comparados →</p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
       <Podio lista={fisio} />
@@ -49,7 +127,7 @@ export default function Home() {
               <div key={h.slug} className="flex items-center gap-3 text-sm">
                 <span className="w-24 shrink-0 truncate font-medium text-neutral-700 sm:w-36">{h.herramienta}</span>
                 <div className="h-4 flex-1 rounded-full bg-fondo-suave">
-                  <div className="h-4 rounded-full bg-primary-mid" style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }} />
+                  <div className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento" style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }} />
                 </div>
                 <span className="w-20 shrink-0 text-right font-semibold text-primary sm:w-24">{anual.toLocaleString("es-ES", { maximumFractionDigits: 0 })} €/año</span>
               </div>
@@ -64,7 +142,31 @@ export default function Home() {
         <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
       </section>
 
-      <section className="mt-10 rounded-2xl bg-primary p-6 text-primary-light">
+      <section className="mt-10">
+        <h2 className="mb-4 text-2xl font-bold text-primary">Cómo elegir sin pagar de más</h2>
+        <div className="grid gap-3 md:grid-cols-3">
+          {PASOS.map((p) => (
+            <div key={p.titulo} className="rounded-2xl border border-borde bg-fondo-suave p-5">
+              <p className="font-display text-base font-bold text-primary">{p.titulo}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.texto}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="mb-4 text-2xl font-bold text-primary">Preguntas frecuentes</h2>
+        <div className="space-y-2">
+          {FAQ.map((f) => (
+            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-10 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-6 text-primary-light">
         <h2 className="text-xl font-bold text-white">Cómo comparamos</h2>
         <p className="mt-2 max-w-2xl leading-relaxed">
           Precios verificados en la web oficial de cada fabricante, sin posiciones pagadas y con la fecha de
