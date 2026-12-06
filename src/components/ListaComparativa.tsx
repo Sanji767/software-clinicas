@@ -28,9 +28,11 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
   const [filtro, setFiltro] = useState<Filtro>("todas");
   const [orden, setOrden] = useState<"precio" | "nombre">("precio");
   const [prioridad, setPrioridad] = useState<Prioridad>("precio");
+  const [busqueda, setBusqueda] = useState("");
   const visibles = useMemo(() => {
     const f = FILTROS.find((x) => x.id === filtro) ?? FILTROS[0];
-    const filtradas = lista.filter(f.aplica);
+    const q = busqueda.trim().toLowerCase();
+    const filtradas = lista.filter(f.aplica).filter((h) => !q || h.herramienta.toLowerCase().includes(q));
     const porPrecio = (a: Herramienta, b: Herramienta) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity);
     return [...filtradas].sort((a, b) => {
       if (orden === "nombre") return a.herramienta.localeCompare(b.herramienta, "es");
@@ -39,10 +41,29 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
       if (prioridad === "gratis") return Number(esSi(b.plan_gratis)) - Number(esSi(a.plan_gratis)) || porPrecio(a, b);
       return porPrecio(a, b);
     });
-  }, [lista, filtro, orden, prioridad]);
+  }, [lista, filtro, orden, prioridad, busqueda]);
+
+  const conPrecio = visibles.filter((h) => h.precio_desde !== null);
+  const maxAnual = Math.max(1, ...conPrecio.map((h) => (h.precio_desde ?? 0) * 12));
 
   return (
     <div>
+      <div className="mb-5">
+        <label className="sr-only" htmlFor="buscar-herramienta">Buscar un programa por nombre</label>
+        <input
+          id="buscar-herramienta"
+          type="search"
+          value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)}
+          placeholder="Busca un programa por nombre…"
+          className="w-full rounded-full border border-borde bg-white px-5 py-3 text-sm text-neutral-800 shadow-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-md"
+        />
+        {busqueda.trim() && (
+          <p className="mt-2 text-xs text-neutral-500">
+            {visibles.length} resultado{visibles.length === 1 ? "" : "s"} para «{busqueda.trim()}»
+          </p>
+        )}
+      </div>
       <div className="mb-5 flex flex-wrap items-center gap-2">
         {FILTROS.map((f) => {
           const n = lista.filter(f.aplica).length;
@@ -104,34 +125,37 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
         </p>
       )}
 
-      <h2 className="mb-3 mt-10 text-xl font-bold text-primary">Comparación rápida</h2>
-      <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
-        <table className="w-full min-w-[520px] text-left text-sm">
-          <thead className="bg-fondo-suave text-neutral-500">
-            <tr>
-              <th className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium">Herramienta</th>
-              <th className="px-4 py-3 font-medium">Desde</th>
-              <th className="px-4 py-3 font-medium">VeriFactu</th>
-              <th className="px-4 py-3 font-medium">WhatsApp</th>
-              <th className="px-4 py-3 font-medium">Cita online</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visibles.map((h) => (
-              <tr key={h.slug} className="border-t border-neutral-100">
-                <td className="sticky left-0 bg-white px-4 py-3 font-semibold text-neutral-900">
-                  <Link href={`/herramienta/${h.slug}`} className="hover:underline">{h.herramienta}</Link>
-                </td>
-                <td className="px-4 py-3 font-medium text-primary">{precioFmt(h.precio_desde)}</td>
-                <td className="px-4 py-3 text-neutral-600">{h.verifactu}</td>
-                <td className="px-4 py-3 text-neutral-600">{h.whatsapp}</td>
-                <td className="px-4 py-3 text-neutral-600">{h.cita_online}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-2 text-xs text-neutral-500">Precios de entrada verificados en la web oficial de cada fabricante el 6 de diciembre de 2026.</p>
+      {conPrecio.length > 1 && (
+        <section className="mt-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+          <h2 className="text-xl font-bold text-primary">Coste anual de entrada, de un vistazo</h2>
+          <p className="mt-1 text-sm text-neutral-500">
+            Precio de entrada × 12 meses, sin IVA salvo indicación en la ficha. Verificado el 6 de diciembre de 2026.
+          </p>
+          <div className="mt-5 space-y-3">
+            {[...conPrecio]
+              .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
+              .map((h) => {
+                const anual = (h.precio_desde ?? 0) * 12;
+                return (
+                  <div key={h.slug} className="flex items-center gap-3 text-sm">
+                    <Link href={`/herramienta/${h.slug}`} className="w-28 shrink-0 truncate font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
+                      {h.herramienta}
+                    </Link>
+                    <div className="h-4 flex-1 rounded-full bg-fondo-suave">
+                      <div
+                        className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento"
+                        style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }}
+                      />
+                    </div>
+                    <span className="w-24 shrink-0 text-right font-semibold text-primary">
+                      {anual.toLocaleString("es-ES", { maximumFractionDigits: 0 })} €/año
+                    </span>
+                  </div>
+                );
+              })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
