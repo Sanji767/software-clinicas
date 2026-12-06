@@ -84,7 +84,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/guias" className="hover:text-white">Todas las guías</Link></li>
                   <li><Link href="/guias/como-elegir-software-fisioterapia" className="hover:text-white">Cómo elegir software de fisio</Link></li>
                   <li><Link href="/guias/cuanto-cuesta-software-clinica" className="hover:text-white">Cuánto cuesta un software de clínica</Link></li>
-                  <li><Link href="/verifactu-clinicas" className="hover:text-white">VeriFactu para clínicas</Link></li>
+                  <li><Link href="/guias/verifactu-para-clinicas" className="hover:text-white">VeriFactu para clínicas</Link></li>
+                  <li><Link href="/verifactu-clinicas" className="hover:text-white">Software con VeriFactu</Link></li>
                 </ul>
               </div>
               <div>
