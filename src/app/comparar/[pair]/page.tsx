@@ -64,11 +64,11 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
       <p className="mt-3 max-w-3xl text-neutral-600">
         Comparación independiente, sin que ningún fabricante pague por salir mejor. Revisa también las fichas
         completas de{" "}
-        <Link href={`/herramienta/${a.slug}`} className="font-medium text-emerald-700 hover:underline">{a.herramienta}</Link>{" "}
+        <Link href={`/herramienta/${a.slug}`} className="font-medium text-primary hover:underline">{a.herramienta}</Link>{" "}
         y{" "}
-        <Link href={`/herramienta/${b.slug}`} className="font-medium text-emerald-700 hover:underline">{b.herramienta}</Link>.
+        <Link href={`/herramienta/${b.slug}`} className="font-medium text-primary hover:underline">{b.herramienta}</Link>.
       </p>
-      <div className="mt-6 overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+      <div className="mt-6 overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="bg-neutral-50">
             <tr>
