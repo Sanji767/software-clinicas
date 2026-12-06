@@ -14,6 +14,8 @@ export default function SoftwareFisioterapia() {
       titulo="Mejor software de fisioterapia en España"
       intro="En España hay 19.931 centros autorizados con fisioterapia (REGCESS) y más de 66.000 fisioterapeutas colegiados. El precio de entrada engaña: unos programas cobran por profesional, otros por clínica y otros por plan. Aquí ordenamos las opciones por precio de entrada verificado; usa la calculadora para ver el coste con tu equipo."
       lista={porSector("Fisioterapia")}
+      ruta=\"/software-fisioterapia"
+      sector="Fisioterapia"
     />
   );
 }
