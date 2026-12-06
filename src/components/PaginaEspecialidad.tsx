@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
@@ -85,6 +86,16 @@ export default function PaginaEspecialidad({
             la cita online con tus propios pacientes antes de decidir.
           </p>
         </div>
+        <p className="mt-4 text-sm">
+          Guías relacionadas:{" "}
+          <Link href="/guias/como-elegir-software-fisioterapia" className="font-semibold text-primary underline">
+            Cómo elegir software de fisioterapia
+          </Link>{" "}
+          ·{" "}
+          <Link href="/guias/cuanto-cuesta-software-clinica" className="font-semibold text-primary underline">
+            ¿Cuánto cuesta un software para una clínica?
+          </Link>
+        </p>
       </section>
       <section className="mt-8">
         <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes</h2>
