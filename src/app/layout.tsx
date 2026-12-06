@@ -6,9 +6,23 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "Comparador independiente de software para clínicas y fisioterapia en España",
+  metadataBase: new URL("https://software-clinicas-one.vercel.app"),
+  title: {
+    default: "Comparador independiente de software para clínicas y fisioterapia en España",
+    template: "%s | SoftwareClínicas",
+  },
   description:
     "Compara precios reales por tamaño de equipo, VeriFactu, WhatsApp y cita online de los principales programas de gestión para clínicas y fisioterapia en España.",
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "SoftwareClínicas",
+    title: "Comparador independiente de software para clínicas y fisioterapia en España",
+    description:
+      "Precios verificados en la web oficial de cada fabricante, coste real por equipo y comparaciones X vs Y sin posiciones pagadas.",
+  },
+  twitter: { card: "summary" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
