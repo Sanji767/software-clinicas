@@ -98,7 +98,19 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           los datos reales de nuestro comparador.
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Rangos de precio de entrada por especialidad</h2>
+                <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+          <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
+            <li><a href="#rangos-de-precio-de-entrada-por-especialidad" className="hover:text-primary hover:underline">Rangos de precio de entrada por especialidad</a></li>
+            <li><a href="#el-coste-real-segun-tu-equipo-1-3-o-5-profesionales" className="hover:text-primary hover:underline">El coste real según tu equipo: 1, 3 o 5 profesionales</a></li>
+            <li><a href="#que-encarece-la-factura" className="hover:text-primary hover:underline">Qué encarece la factura</a></li>
+            <li><a href="#todos-los-precios-publicados-ordenados" className="hover:text-primary hover:underline">Todos los precios publicados, ordenados</a></li>
+            <li><a href="#como-ahorrar-sin-perder-lo-importante" className="hover:text-primary hover:underline">Cómo ahorrar sin perder lo importante</a></li>
+            <li><a href="#preguntas-frecuentes" className="hover:text-primary hover:underline">Preguntas frecuentes</a></li>
+          </ol>
+        </nav>
+
+        <h2 id="rangos-de-precio-de-entrada-por-especialidad" className="pt-2 text-xl font-bold text-primary">Rangos de precio de entrada por especialidad</h2>
         <p>
           Estos son los rangos de precio de entrada publicado según el sector principal de cada programa.
           Ten en cuenta que el número de programas por sector es pequeño y que el precio de entrada no
@@ -127,7 +139,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           </table>
         </div>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">El coste real según tu equipo: 1, 3 o 5 profesionales</h2>
+        <h2 id="el-coste-real-segun-tu-equipo-1-3-o-5-profesionales" className="pt-2 text-xl font-bold text-primary">El coste real según tu equipo: 1, 3 o 5 profesionales</h2>
         <p>
           Aquí está la diferencia que importa. Tres ejemplos reales, uno por modelo de cobro, con la
           estimación de coste mensual según el tamaño del equipo:
@@ -167,7 +179,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           .
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Qué encarece la factura</h2>
+        <h2 id="que-encarece-la-factura" className="pt-2 text-xl font-bold text-primary">Qué encarece la factura</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>El modelo por profesional o por usuario con agenda.</strong> Cada contratación suma.
@@ -195,7 +207,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           </li>
         </ul>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Todos los precios publicados, ordenados</h2>
+        <h2 id="todos-los-precios-publicados-ordenados" className="pt-2 text-xl font-bold text-primary">Todos los precios publicados, ordenados</h2>
         <p>
           Resumen de los {conPrecio.length} programas con precio público verificado, de menor a mayor
           precio de entrada, con la estimación para un equipo de 3 profesionales:
@@ -233,7 +245,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           pedir presupuesto.
         </p>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Cómo ahorrar sin perder lo importante</h2>
+        <h2 id="como-ahorrar-sin-perder-lo-importante" className="pt-2 text-xl font-bold text-primary">Cómo ahorrar sin perder lo importante</h2>
         <ul className="list-disc space-y-2 pl-5">
           <li>
             <strong>Empieza por el plan gratuito si encaja.</strong>{" "}
@@ -270,7 +282,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           </li>
         </ul>
 
-        <h2 className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
+        <h2 id="preguntas-frecuentes" className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-4">
           {faq.map((f) => (
             <div key={f.q}>
