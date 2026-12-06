@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import TablaComparativa from "@/components/TablaComparativa";
+import ListaComparativa from "@/components/ListaComparativa";
 import { AVISO_PRECIOS, herramientas } from "@/lib/herramientas";
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function VerifactuClinicas() {
         </p>
       </div>
       <div className="mt-6">
-        <TablaComparativa lista={lista} />
+        <ListaComparativa lista={lista} />
       </div>
       <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
     </article>
