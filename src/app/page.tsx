@@ -21,7 +21,7 @@ const PASOS = [
   },
   {
     titulo: "2. Calcula tu coste real",
-    texto: "El precio de entrada engaña. Nuestra calculadora estima lo que pagarías con 1, 3 o 5 profesionales según el modelo de cobro de cada programa.",
+    texto: "El precio de entrada engaña. Nuestra calculadora estima lo que pagarías con 1, 3, 5 o 10 profesionales según el modelo de cobro de cada programa.",
   },
   {
     titulo: "3. Enfrenta tus dos finalistas",
@@ -57,6 +57,22 @@ export default function Home() {
   const maxAnual = Math.max(...escalera.map((h) => (h.precio_desde ?? 0) * 12));
   const conPrecio = herramientas.filter((h) => h.precio_desde !== null).length;
   const conVerifactu = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si")).length;
+  const fisioTop = [...fisio]
+    .filter((h) => h.precio_desde !== null)
+    .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
+    .slice(0, 5);
+  const paresDestacados: { a: (typeof fisioTop)[number]; b: (typeof fisioTop)[number]; ruta: string }[] = [];
+  for (let i = 0; i < fisioTop.length && paresDestacados.length < 6; i++) {
+    for (let j = i + 1; j < fisioTop.length && paresDestacados.length < 6; j++) {
+      const a = fisioTop[i];
+      const b = fisioTop[j];
+      const ruta =
+        herramientas.findIndex((x) => x.slug === a.slug) < herramientas.findIndex((x) => x.slug === b.slug)
+          ? `${a.slug}-vs-${b.slug}`
+          : `${b.slug}-vs-${a.slug}`;
+      paresDestacados.push({ a, b, ruta });
+    }
+  }
   return (
     <div>
       <JsonLd datos={jsonLdWebsite()} />
@@ -120,6 +136,28 @@ export default function Home() {
       </section>
 
       <Podio lista={fisio} />
+
+      <section className="mb-10">
+        <h2 className="mb-2 text-2xl font-bold text-primary">Comparativas destacadas</h2>
+        <p className="mb-4 max-w-2xl text-sm leading-relaxed text-neutral-600">
+          Los enfrentamientos más buscados entre los programas de fisioterapia más baratos, con las
+          diferencias y el coste por equipo destacados.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {paresDestacados.map((p) => (
+            <Link
+              key={p.ruta}
+              href={`/comparar/${p.ruta}`}
+              className="group flex items-center justify-between gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+            >
+              <span className="font-display font-bold text-neutral-900 group-hover:text-primary">
+                {p.a.herramienta} <span className="text-neutral-400">vs</span> {p.b.herramienta}
+              </span>
+              <span className="shrink-0 text-sm font-semibold text-primary-text">Ver →</span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="mb-10 rounded-2xl border border-borde bg-white p-6 shadow-sm">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
