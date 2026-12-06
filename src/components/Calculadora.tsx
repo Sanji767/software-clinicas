@@ -24,15 +24,15 @@ export default function Calculadora() {
             onClick={() => setProfesionales(n)}
             className={
               profesionales === n
-                ? "rounded-full bg-emerald-700 px-5 py-2 text-sm font-semibold text-white"
-                : "rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-emerald-600"
+                ? "rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white"
+                : "rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-primary-mid"
             }
           >
             {n} {n === 1 ? "profesional" : "profesionales"}
           </button>
         ))}
       </div>
-      <div className="overflow-x-auto rounded-2xl border border-neutral-200 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="bg-neutral-50 text-neutral-500">
             <tr>
