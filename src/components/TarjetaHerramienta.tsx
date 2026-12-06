@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { colorSector, esSi, idealPara, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { colorSector, esSi, idealPara, iniciales, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 function Icono({ positivo }: { positivo: boolean }) {
   return positivo ? (
@@ -13,16 +13,14 @@ function Icono({ positivo }: { positivo: boolean }) {
   );
 }
 
-function Spec({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+function Fila({ etiqueta, valor }: { etiqueta: string; valor: string }) {
   const positivo = esSi(valor);
   return (
-    <div className={`flex items-center gap-2 rounded-lg px-3 py-2 ${positivo ? "bg-fondo-suave" : "bg-neutral-50"}`}>
-      <Icono positivo={positivo} />
-      <div className="min-w-0">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">{etiqueta}</p>
-        <p className={`line-clamp-2 text-[13px] font-medium leading-tight ${positivo ? "text-primary-text" : "text-neutral-500"}`}>{valor || "—"}</p>
-      </div>
-    </div>
+    <li className="flex items-baseline gap-2 py-1.5">
+      <span className="translate-y-0.5"><Icono positivo={positivo} /></span>
+      <span className="text-sm text-neutral-500">{etiqueta}:</span>
+      <span className={`text-sm ${positivo ? "font-medium text-neutral-800" : "text-neutral-500"}`}>{valor || "—"}</span>
+    </li>
   );
 }
 
@@ -48,55 +46,61 @@ export default function TarjetaHerramienta({
 }) {
   const color = colorSector(h.sector_principal);
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-borde bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className={`h-1.5 ${color.barra}`} />
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
+    <article className="flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]">
+      <div className="flex items-start gap-3.5">
+        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
+          {iniciales(h.herramienta)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-1.5">
             {puesto !== undefined && (
-              <span className="mb-1 inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
+              <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
             )}
             {destacado && !insignias(h, lista).includes(destacado) && (
-              <span className="mb-1 ml-1 inline-block rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
+              <span className="rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
             )}
-            <h3 className="text-lg font-bold text-neutral-900">
-              <Link href={`/herramienta/${h.slug}`} className="hover:underline">{h.herramienta}</Link>
-            </h3>
-            <span className={`mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${color.chip}`}>
-              {mejorPara(h)}
-            </span>
           </div>
-          <div className="max-w-[130px] shrink-0 rounded-xl border border-borde bg-fondo-suave px-3 py-2 text-right">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Desde</p>
-            <p className="font-display text-lg font-bold leading-tight text-primary">{precioFmt(h.precio_desde)}</p>
-            <p className="text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
-          </div>
+          <h3 className="mt-0.5 truncate text-xl font-bold text-neutral-900">
+            <Link href={`/herramienta/${h.slug}`} className="hover:underline">{h.herramienta}</Link>
+          </h3>
+          <span className={`mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${color.chip}`}>
+            {mejorPara(h)}
+          </span>
         </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {insignias(h, lista).map((b) => (
-            <span key={b} className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${ESTILO_BADGE[b] ?? "border-primary/25 bg-white text-primary-text"}`}>{b}</span>
-          ))}
+        <div className="shrink-0 text-right">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">Desde</p>
+          <p className="font-display text-2xl font-bold leading-none text-primary">{precioFmt(h.precio_desde)}</p>
+          <p className="mt-1 text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <Spec etiqueta="VeriFactu" valor={h.verifactu} />
-          <Spec etiqueta="WhatsApp" valor={h.whatsapp} />
-          <Spec etiqueta="Cita online" valor={h.cita_online} />
-          <Spec etiqueta="Prueba" valor={h.prueba_gratis} />
-        </div>
-        <p className="mt-3 text-sm leading-relaxed text-neutral-700">
-          <strong className="text-neutral-900">Ideal para:</strong> {idealPara(h)}.
-        </p>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-neutral-600">{h.precio_texto}</p>
-        <div className="mt-auto flex gap-2 pt-4">
-          <Link href={`/herramienta/${h.slug}`} className="flex-1 rounded-full bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
-            Ver ficha completa
-          </Link>
-          <Link href={`/alternativas/${h.slug}`} className="rounded-full border border-borde px-4 py-2.5 text-sm font-medium text-primary transition hover:border-primary">
-            Comparar
-          </Link>
-        </div>
-        <p className="mt-3 text-[11px] text-neutral-400">Precio verificado en web oficial · {h.fecha_fuente}</p>
       </div>
+
+      <div className="mt-4 flex flex-wrap gap-1.5">
+        {insignias(h, lista).map((b) => (
+          <span key={b} className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${ESTILO_BADGE[b] ?? "border-primary/25 bg-white text-primary-text"}`}>{b}</span>
+        ))}
+      </div>
+
+      <ul className="mt-3 divide-y divide-neutral-100">
+        <Fila etiqueta="VeriFactu" valor={h.verifactu} />
+        <Fila etiqueta="WhatsApp" valor={h.whatsapp} />
+        <Fila etiqueta="Cita online" valor={h.cita_online} />
+        <Fila etiqueta="Prueba" valor={h.prueba_gratis} />
+      </ul>
+
+      <p className="mt-3 rounded-2xl bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-700">
+        <strong className="text-primary-text">Ideal para:</strong> {idealPara(h)}.
+      </p>
+      <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-500">{h.precio_texto}</p>
+
+      <div className="mt-auto flex gap-2 pt-5">
+        <Link href={`/herramienta/${h.slug}`} className="flex-1 rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
+          Ver ficha completa
+        </Link>
+        <Link href={`/alternativas/${h.slug}`} className="rounded-full px-4 py-3 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
+          Comparar
+        </Link>
+      </div>
+      <p className="mt-3 text-[11px] text-neutral-400">Precio verificado en web oficial · {h.fecha_fuente}</p>
     </article>
   );
 }
