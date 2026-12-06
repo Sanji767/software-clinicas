@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const fechaMax = herramientas.reduce((max, h) => (h.fecha_fuente > max ? h.fecha_fuente : max), "2026-12-06");
-  const staticPages = ["", "/software-fisioterapia", "/software-clinicas", "/software-psicologia", "/software-nutricion", "/software-podologia", "/software-fisioterapia-gratis", "/calculadora-precio", "/verifactu-clinicas", "/metodologia", "/guias", "/guias/como-elegir-software-fisioterapia", "/guias/cuanto-cuesta-software-clinica"];
+  const staticPages = ["", "/software-fisioterapia", "/software-clinicas", "/software-psicologia", "/software-nutricion", "/software-podologia", "/software-fisioterapia-gratis", "/calculadora-precio", "/verifactu-clinicas", "/metodologia", "/guias", "/guias/como-elegir-software-fisioterapia", "/guias/cuanto-cuesta-software-clinica", "/guias/verifactu-para-clinicas"];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(fechaMax),
