@@ -99,6 +99,19 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           </div>
         </div>
         <p className="px-6 pb-5 text-xs text-neutral-500">Estimación según modelo de cobro ({h.modelo_cobro}).</p>
+        <div className="px-6 pb-6">
+          <a
+            href={`/go/${h.slug}`}
+            target="_blank"
+            rel="noopener"
+            className="inline-block rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+          >
+            Visitar la web oficial de {h.herramienta}
+          </a>
+          <p className="mt-2 text-[11px] text-neutral-400">
+            Enlace directo a la web oficial, sin afiliación: no ganamos nada si contratas.
+          </p>
+        </div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
