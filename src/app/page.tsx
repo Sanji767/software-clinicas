@@ -1,4 +1,5 @@
 import Link from "next/link";
+import logos from "@/data/logos.json";
 import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Podio from "@/components/Podio";
@@ -77,9 +78,19 @@ export default function Home() {
     <div>
       <JsonLd datos={jsonLdWebsite()} />
       <JsonLd datos={jsonLdFaq(FAQ)} />
-      <section className="relative mb-10 overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-6 py-12 text-center text-white shadow-md">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/20" />
+      <section className="relative mb-10 overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-6 py-14 text-center text-white shadow-lg">
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)",
+            backgroundSize: "44px 44px",
+            maskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%)",
+          }}
+        />
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/25 blur-2xl" />
         <p className="relative mx-auto mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-primary-light">
           Independiente · Precios verificados el 6 de diciembre de 2026
         </p>
@@ -112,6 +123,26 @@ export default function Home() {
             <p className="font-display text-2xl font-bold">{conVerifactu}</p>
             <p className="text-[11px] uppercase tracking-wide text-primary-light">declaran VeriFactu</p>
           </div>
+        </div>
+      </section>
+
+      <section aria-label="Programas incluidos en la comparativa" className="mb-10">
+        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-neutral-400">
+          Comparamos los programas que usan las clínicas en España
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
+          {herramientas.slice(0, 12).map((h) => {
+            const logo = (logos as Record<string, string>)[h.slug];
+            return (
+              <Link key={h.slug} href={`/herramienta/${h.slug}`} className="group flex items-center gap-2" title={h.herramienta}>
+                {logo && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={logo} alt="" className="h-7 w-7 object-contain opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" />
+                )}
+                <span className="text-sm font-semibold text-neutral-500 transition group-hover:text-primary">{h.herramienta}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
