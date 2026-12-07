@@ -67,7 +67,7 @@ export default function TarjetaHerramienta({
               <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-bold text-white">#{puesto}</span>
             )}
             {destacado && !insignias(h, lista).includes(destacado) && (
-              <span className="whitespace-nowrap rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-white">{destacado}</span>
+              <span className="whitespace-nowrap rounded-full bg-acento px-2.5 py-0.5 text-xs font-bold text-primary">{destacado}</span>
             )}
           </div>
           <h3 className="mt-0.5 truncate text-xl font-bold text-neutral-900">
@@ -78,7 +78,7 @@ export default function TarjetaHerramienta({
           </span>
         </div>
         <div className="shrink-0 text-right">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">Desde</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Desde</p>
           <p className="font-display text-2xl font-bold leading-none text-primary">{precioFmt(h.precio_desde)}</p>
           <p className="mt-1 text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
         </div>
@@ -103,14 +103,14 @@ export default function TarjetaHerramienta({
       <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-500">{h.precio_texto}</p>
 
       <div className="mt-auto flex gap-2 pt-5">
-        <Link href={`/herramienta/${h.slug}`} className="flex-1 rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
+        <Link href={`/herramienta/${h.slug}`} aria-label={`Ver ficha completa de ${h.herramienta}`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
           Ver ficha completa
         </Link>
-        <Link href={`/alternativas/${h.slug}`} className="rounded-full px-4 py-3 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
+        <Link href={`/alternativas/${h.slug}`} aria-label={`Comparar ${h.herramienta} con sus alternativas`} className="flex min-h-11 items-center rounded-full px-4 py-3 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
           Comparar
         </Link>
       </div>
-      <p className="mt-3 text-[11px] text-neutral-400">Precio verificado en web oficial · {h.fecha_fuente}</p>
+      <p className="mt-3 text-[11px] text-neutral-500">Precio verificado en web oficial · {h.fecha_fuente}</p>
     </article>
   );
 }

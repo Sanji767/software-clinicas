@@ -26,7 +26,7 @@ const PASOS = [
   },
   {
     titulo: "3. Enfrenta tus dos finalistas",
-    texto: "276 comparaciones por pares con las diferencias destacadas: precio, coste por equipo y funciones, sin que nadie pague por salir mejor.",
+    texto: "Comparaciones por pares con las diferencias destacadas y análisis propio: precio, coste por equipo y funciones, sin que nadie pague por salir mejor.",
   },
 ];
 
@@ -103,7 +103,7 @@ export default function Home() {
           cada uno y sin vender posiciones.
         </p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/software-fisioterapia" className="rounded-full bg-acento px-7 py-3 font-semibold text-white shadow transition hover:brightness-110">
+          <Link href="/software-fisioterapia" className="inline-flex min-h-11 items-center rounded-full bg-acento px-7 py-3 font-semibold text-primary shadow transition hover:brightness-110">
             Comparar software de fisioterapia
           </Link>
           <Link href="/calculadora-precio" className="rounded-full border border-white/40 bg-white/10 px-7 py-3 font-semibold text-white transition hover:bg-white/20">
@@ -127,7 +127,7 @@ export default function Home() {
       </section>
 
       <section aria-label="Programas incluidos en la comparativa" className="mb-10">
-        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-neutral-400">
+        <p className="mb-4 text-center text-xs font-semibold uppercase tracking-widest text-neutral-500">
           Comparamos los programas que usan las clínicas en España
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
@@ -182,7 +182,7 @@ export default function Home() {
               className="group flex items-center justify-between gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
             >
               <span className="font-display font-bold text-neutral-900 group-hover:text-primary">
-                {p.a.herramienta} <span className="text-neutral-400">vs</span> {p.b.herramienta}
+                {p.a.herramienta} <span className="text-neutral-500">vs</span> {p.b.herramienta}
               </span>
               <span className="shrink-0 text-sm font-semibold text-primary-text">Ver →</span>
             </Link>
@@ -273,7 +273,7 @@ export default function Home() {
         <div className="space-y-2">
           {FAQ.map((f) => (
             <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
-              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
           ))}
@@ -286,7 +286,7 @@ export default function Home() {
           Precios verificados en la web oficial de cada fabricante, sin posiciones pagadas y con la fecha de
           verificación en cada ficha. Si un fabricante no publica su precio, lo decimos en lugar de inventarlo.
         </p>
-        <Link href="/metodologia" className="mt-4 inline-block rounded-full bg-white px-5 py-2 text-sm font-semibold text-primary">
+        <Link href="/metodologia" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-primary">
           Ver metodología y fuentes
         </Link>
       </section>

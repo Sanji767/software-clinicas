@@ -32,18 +32,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#contenido"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-primary focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
         >
           Saltar al contenido
         </a>
         <Header />
-        <main id="contenido" className="mx-auto max-w-6xl px-4 py-10 pb-24 md:pb-10">{children}</main>
+        <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 pb-24 focus:outline-none md:pb-10">{children}</main>
         <div className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-white/95 px-4 py-2 backdrop-blur md:hidden">
           <div className="mx-auto flex max-w-md gap-2">
-            <Link href="/software-fisioterapia" className="flex-1 rounded-full bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white">
+            <Link href="/software-fisioterapia" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white">
               Comparar fisio
             </Link>
-            <Link href="/calculadora-precio" className="flex-1 rounded-full border border-primary/30 px-3 py-2.5 text-center text-sm font-semibold text-primary">
+            <Link href="/calculadora-precio" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-primary/30 px-3 py-2.5 text-center text-sm font-semibold text-primary">
               Calculadora
             </Link>
           </div>
@@ -70,36 +70,43 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <p className="font-display font-bold text-white">Por especialidad</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/software-fisioterapia" className="hover:text-white">Fisioterapia</Link></li>
-                  <li><Link href="/software-clinicas" className="hover:text-white">Clínicas multi-especialidad</Link></li>
-                  <li><Link href="/software-psicologia" className="hover:text-white">Psicología</Link></li>
-                  <li><Link href="/software-nutricion" className="hover:text-white">Nutrición</Link></li>
-                  <li><Link href="/software-podologia" className="hover:text-white">Podología</Link></li>
-                  <li><Link href="/software-fisioterapia-gratis" className="hover:text-white">Fisioterapia gratis</Link></li>
+                  <li><Link href="/software-fisioterapia" className="inline-block py-1 hover:text-white">Fisioterapia</Link></li>
+                  <li><Link href="/software-clinicas" className="inline-block py-1 hover:text-white">Clínicas multi-especialidad</Link></li>
+                  <li><Link href="/software-psicologia" className="inline-block py-1 hover:text-white">Psicología</Link></li>
+                  <li><Link href="/software-nutricion" className="inline-block py-1 hover:text-white">Nutrición</Link></li>
+                  <li><Link href="/software-podologia" className="inline-block py-1 hover:text-white">Podología</Link></li>
+                  <li><Link href="/software-fisioterapia-gratis" className="inline-block py-1 hover:text-white">Fisioterapia gratis</Link></li>
                 </ul>
               </div>
               <div>
                 <p className="font-display font-bold text-white">Guías</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/guias" className="hover:text-white">Todas las guías</Link></li>
-                  <li><Link href="/guias/como-elegir-software-fisioterapia" className="hover:text-white">Cómo elegir software de fisio</Link></li>
-                  <li><Link href="/guias/cuanto-cuesta-software-clinica" className="hover:text-white">Cuánto cuesta un software de clínica</Link></li>
-                  <li><Link href="/guias/verifactu-para-clinicas" className="hover:text-white">VeriFactu para clínicas</Link></li>
-                  <li><Link href="/verifactu-clinicas" className="hover:text-white">Software con VeriFactu</Link></li>
+                  <li><Link href="/guias" className="inline-block py-1 hover:text-white">Todas las guías</Link></li>
+                  <li><Link href="/guias/como-elegir-software-fisioterapia" className="inline-block py-1 hover:text-white">Cómo elegir software de fisio</Link></li>
+                  <li><Link href="/guias/cuanto-cuesta-software-clinica" className="inline-block py-1 hover:text-white">Cuánto cuesta un software de clínica</Link></li>
+                  <li><Link href="/guias/verifactu-para-clinicas" className="inline-block py-1 hover:text-white">VeriFactu para clínicas</Link></li>
+                  <li><Link href="/verifactu-clinicas" className="inline-block py-1 hover:text-white">Software con VeriFactu</Link></li>
                 </ul>
               </div>
               <div>
                 <p className="font-display font-bold text-white">Herramientas</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/calculadora-precio" className="hover:text-white">Calculadora de coste real</Link></li>
-                  <li><Link href="/comparar/serenna-vs-tufisio" className="hover:text-white">Serenna vs TUFISIO</Link></li>
-                  <li><Link href="/metodologia" className="hover:text-white">Cómo comparamos</Link></li>
+                  <li><Link href="/calculadora-precio" className="inline-block py-1 hover:text-white">Calculadora de coste real</Link></li>
+                  <li><Link href="/webs-para-clinicas" className="inline-block py-1 hover:text-white">Webs para clínicas</Link></li>
+                  <li><Link href="/comparar/serenna-vs-tufisio" className="inline-block py-1 hover:text-white">Serenna vs TUFISIO</Link></li>
+                  <li><Link href="/metodologia" className="inline-block py-1 hover:text-white">Cómo comparamos</Link></li>
                 </ul>
               </div>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs">
               <p>Precios verificados en webs oficiales el 6 de diciembre de 2026.</p>
-              <p>24 programas · 276 comparaciones · Sin posiciones pagadas</p>
+              <nav className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Legal">
+                <Link href="/quienes-somos" className="inline-block py-1 hover:text-white">Quiénes somos</Link>
+                <Link href="/contacto" className="inline-block py-1 hover:text-white">Contacto</Link>
+                <Link href="/aviso-legal" className="inline-block py-1 hover:text-white">Aviso legal</Link>
+                <Link href="/privacidad" className="inline-block py-1 hover:text-white">Privacidad</Link>
+              </nav>
+              <p>28 programas · Comparaciones con análisis propio · Sin posiciones pagadas</p>
             </div>
           </div>
         </footer>

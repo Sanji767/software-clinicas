@@ -13,26 +13,27 @@ export default function TablaComparativa({ lista }: { lista: Herramienta[] }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
       <table className="w-full min-w-[760px] text-left text-sm">
-        <thead className="bg-neutral-50 text-neutral-500">
+        <caption className="sr-only">Tabla comparativa de programas, ordenada por precio de entrada</caption>
+        <thead className="bg-neutral-50 text-neutral-600">
           <tr>
-            <th className="px-4 py-3 font-medium">Herramienta</th>
-            <th className="px-4 py-3 font-medium">Desde</th>
-            <th className="px-4 py-3 font-medium">Modelo</th>
-            <th className="px-4 py-3 font-medium">VeriFactu</th>
-            <th className="px-4 py-3 font-medium">WhatsApp</th>
-            <th className="px-4 py-3 font-medium">Cita online</th>
-            <th className="px-4 py-3 font-medium">Prueba</th>
+            <th scope="col" className="px-4 py-3 font-medium">Herramienta</th>
+            <th scope="col" className="px-4 py-3 font-medium">Desde</th>
+            <th scope="col" className="px-4 py-3 font-medium">Modelo</th>
+            <th scope="col" className="px-4 py-3 font-medium">VeriFactu</th>
+            <th scope="col" className="px-4 py-3 font-medium">WhatsApp</th>
+            <th scope="col" className="px-4 py-3 font-medium">Cita online</th>
+            <th scope="col" className="px-4 py-3 font-medium">Prueba</th>
           </tr>
         </thead>
         <tbody>
           {ordenada.map((h) => (
             <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
-              <td className="px-4 py-3">
-                <Link href={`/herramienta/${h.slug}`} className="font-semibold text-neutral-900 hover:underline">
+              <th scope="row" className="px-4 py-3 font-normal">
+                <Link href={`/herramienta/${h.slug}`} className="inline-block py-1 font-semibold text-neutral-900 hover:underline">
                   {h.herramienta}
                 </Link>
                 <span className="block text-xs text-neutral-500">{h.sector_principal}</span>
-              </td>
+              </th>
               <td className="px-4 py-3 font-medium text-neutral-900">{precioFmt(h.precio_desde)}</td>
               <td className="px-4 py-3 text-neutral-600">{h.modelo_cobro}</td>
               <td className="px-4 py-3"><Marca valor={h.verifactu} /></td>

@@ -63,7 +63,7 @@ export default function GuiaVerifactuParaClinicas() {
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software
       </h1>
-      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
+      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
         Guía independiente · Datos de programas verificados el {FECHA_VERIFICACION}
       </p>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
@@ -189,7 +189,7 @@ export default function GuiaVerifactuParaClinicas() {
         <div className="space-y-2">
           {faq.map((f) => (
             <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
-              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
           ))}

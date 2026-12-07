@@ -60,7 +60,7 @@ export default function PaginaEspecialidad({
       <Migas migas={migas} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">{titulo}</h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">{intro}</p>
-      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
+      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
         Última verificación de precios: 6 de diciembre de 2026 · {lista.length} programas
       </p>
       <nav aria-label="Índice de esta página" className="mt-5 flex flex-wrap gap-2">
@@ -73,7 +73,7 @@ export default function PaginaEspecialidad({
           <a
             key={x.href}
             href={x.href}
-            className="rounded-full bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm ring-1 ring-neutral-200 transition hover:ring-primary"
+            className="inline-flex min-h-11 items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-primary shadow-sm ring-1 ring-neutral-200 transition hover:ring-primary"
           >
             {x.texto}
           </a>
@@ -114,7 +114,7 @@ export default function PaginaEspecialidad({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/fotos/consulta-clinica.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
             <span>
-              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-400">Guía</span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-500">Guía</span>
               <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
                 Cómo elegir software de fisioterapia
               </span>
@@ -127,7 +127,7 @@ export default function PaginaEspecialidad({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/fotos/clinica-moderna.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
             <span>
-              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-400">Guía</span>
+              <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-500">Guía</span>
               <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
                 ¿Cuánto cuesta un software para una clínica?
               </span>
@@ -140,7 +140,7 @@ export default function PaginaEspecialidad({
         <div className="space-y-2">
           {faqs.map((f) => (
             <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
-              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
           ))}

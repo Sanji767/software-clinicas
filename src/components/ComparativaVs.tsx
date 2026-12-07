@@ -48,28 +48,34 @@ export default function ComparativaVs({ a, b }: { a: Herramienta; b: Herramienta
   const filas = filasDe(a, b).filter((f) => !soloDiferencias || f.va !== f.vb);
   return (
     <div>
-      <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm font-medium text-neutral-700">
+      <label className="mb-4 flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-medium text-neutral-700">
         <input
           type="checkbox"
           checked={soloDiferencias}
           onChange={(e) => setSoloDiferencias(e.target.checked)}
-          className="h-4 w-4 accent-[#163300]"
+          className="h-5 w-5 shrink-0 accent-[#163300]"
         />
         Mostrar solo diferencias
       </label>
       <div className="overflow-x-auto rounded-3xl bg-white p-2 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <table className="w-full min-w-[480px] text-left text-sm">
+          <caption className="sr-only">
+            Comparación entre {a.herramienta} y {b.herramienta}
+            {soloDiferencias ? ", mostrando solo las diferencias" : ""}
+          </caption>
           <thead>
             <tr>
-              <th className="sticky left-0 bg-white px-4 py-3 font-medium text-neutral-500"></th>
-              <th className="px-4 py-3 font-display text-base font-bold text-primary">{a.herramienta}</th>
-              <th className="px-4 py-3 font-display text-base font-bold text-primary">{b.herramienta}</th>
+              <th scope="col" className="sticky left-0 bg-white px-4 py-3 font-medium text-neutral-600">
+                <span className="sr-only">Característica</span>
+              </th>
+              <th scope="col" className="px-4 py-3 font-display text-base font-bold text-primary">{a.herramienta}</th>
+              <th scope="col" className="px-4 py-3 font-display text-base font-bold text-primary">{b.herramienta}</th>
             </tr>
           </thead>
           <tbody>
             {filas.map((f, i) => (
               <tr key={f.etiqueta} className={i % 2 === 0 ? "bg-neutral-50/70" : ""}>
-                <td className={`sticky left-0 px-4 py-3.5 font-medium text-neutral-500 ${i % 2 === 0 ? "bg-neutral-50" : "bg-white"}`}>{f.etiqueta}</td>
+                <th scope="row" className={`sticky left-0 px-4 py-3.5 text-left font-medium text-neutral-600 ${i % 2 === 0 ? "bg-neutral-50" : "bg-white"}`}>{f.etiqueta}</th>
                 <Celda valor={f.va} gana={f.ganaA} />
                 <Celda valor={f.vb} gana={f.ganaB} />
               </tr>

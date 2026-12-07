@@ -56,26 +56,27 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Busca un programa por nombre…"
-          className="w-full rounded-full border border-borde bg-white px-5 py-3 text-sm text-neutral-800 shadow-sm outline-none placeholder:text-neutral-400 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-md"
+          className="min-h-11 w-full rounded-full border border-borde bg-white px-5 py-3 text-base text-neutral-800 shadow-sm outline-none placeholder:text-neutral-500 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-md sm:text-sm"
         />
         {busqueda.trim() && (
-          <p className="mt-2 text-xs text-neutral-500">
+          <p className="mt-2 text-xs text-neutral-500" aria-live="polite">
             {visibles.length} resultado{visibles.length === 1 ? "" : "s"} para «{busqueda.trim()}»
           </p>
         )}
       </div>
-      <div className="mb-5 flex flex-wrap items-center gap-2">
+      <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar programas">
         {FILTROS.map((f) => {
           const n = lista.filter(f.aplica).length;
           return (
             <button
               key={f.id}
+              type="button"
               aria-pressed={filtro === f.id}
               onClick={() => setFiltro(f.id)}
               className={
                 filtro === f.id
-                  ? "rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white"
-                  : "rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-primary"
+                  ? "min-h-11 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white"
+                  : "min-h-11 rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-primary"
               }
             >
               {f.etiqueta} · {n}
@@ -85,18 +86,19 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
         <select
           value={orden}
           onChange={(e) => setOrden(e.target.value as "precio" | "nombre")}
-          className="ml-auto rounded-full border border-borde bg-white px-3 py-2 text-sm font-medium text-neutral-700"
+          className="ml-auto min-h-11 rounded-full border border-borde bg-white px-3 py-2 text-base font-medium text-neutral-700 sm:text-sm"
           aria-label="Ordenar"
         >
           <option value="precio">Por prioridad</option>
           <option value="nombre">Nombre A-Z</option>
         </select>
       </div>
-      <div className="mb-5 flex flex-wrap items-center gap-2">
+      <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Priorizar el orden por">
         <span className="text-sm font-semibold text-neutral-700">¿Qué te importa más?</span>
         {PRIORIDADES.map((p) => (
           <button
             key={p.id}
+            type="button"
             aria-pressed={prioridad === p.id}
             onClick={() => {
               setPrioridad(p.id);
@@ -104,16 +106,20 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
             }}
             className={
               prioridad === p.id && orden === "precio"
-                ? "rounded-full bg-acento px-4 py-1.5 text-sm font-semibold text-white"
-                : "rounded-full border border-acento/40 bg-acento-suave px-4 py-1.5 text-sm font-medium text-amber-800 hover:border-acento"
+                ? "min-h-11 rounded-full bg-acento px-4 py-1.5 text-sm font-semibold text-primary"
+                : "min-h-11 rounded-full border border-acento/40 bg-acento-suave px-4 py-1.5 text-sm font-medium text-amber-800 hover:border-acento"
             }
           >
             {p.etiqueta}
           </button>
         ))}
-        <span className="text-xs text-neutral-400">Orden transparente, sin puntuaciones inventadas</span>
+        <span className="text-xs text-neutral-500">Orden transparente, sin puntuaciones inventadas</span>
       </div>
 
+      <h2 className="sr-only">Comparativa completa</h2>
+      <p className="sr-only" aria-live="polite">
+        {visibles.length} programa{visibles.length === 1 ? "" : "s"} en la comparativa
+      </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visibles.map((h, i) => (
           <TarjetaHerramienta key={h.slug} h={h} lista={lista} puesto={orden === "precio" ? i + 1 : undefined} />
@@ -138,10 +144,10 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
                 const anual = (h.precio_desde ?? 0) * 12;
                 return (
                   <div key={h.slug} className="flex items-center gap-3 text-sm">
-                    <Link href={`/herramienta/${h.slug}`} className="w-28 shrink-0 truncate font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
+                    <Link href={`/herramienta/${h.slug}`} className="inline-block w-28 shrink-0 truncate py-2 font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
                       {h.herramienta}
                     </Link>
-                    <div className="h-4 flex-1 rounded-full bg-fondo-suave">
+                    <div className="h-4 flex-1 rounded-full bg-fondo-suave" aria-hidden>
                       <div
                         className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento"
                         style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }}

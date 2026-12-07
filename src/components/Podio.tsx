@@ -10,6 +10,7 @@ export default function Podio({ lista }: { lista: Herramienta[] }) {
   const etiquetas = ["Precio más bajo", "2ª opción", "3ª opción"];
   return (
     <section className="mb-10">
+      <h2 className="sr-only">Respuesta corta: las tres opciones más baratas por precio de entrada</h2>
       <div className="mb-4 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-5 text-white shadow-sm">
         <p className="text-xs font-bold uppercase tracking-wide text-primary-light">Respuesta corta</p>
         <p className="mt-1 leading-relaxed text-white/95">

@@ -1,5 +1,8 @@
 import { z } from "zod";
 import data from "@/data/herramientas.json";
+import { costeEquipo as costeEquipoPuro } from "@/lib/coste";
+
+export { costeEquipoPuro as costeEquipo };
 
 const HerramientaSchema = z.object({
   herramienta: z.string().min(1),
@@ -20,8 +23,16 @@ const HerramientaSchema = z.object({
   bonos: z.string(),
   multicentro: z.string(),
   ia: z.string(),
-  fuente_secundaria: z.string().min(1),
-  fecha_fuente: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  // La fuente debe identificar la web oficial consultada (dominio incluido).
+  fuente_secundaria: z
+    .string()
+    .min(1)
+    .regex(/\.[a-z]{2,}/i, "La fuente debe incluir el dominio oficial consultado"),
+  fecha_fuente: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de fuente inválida")
+    .refine((f) => f <= new Date().toISOString().slice(0, 10), "La fecha de fuente no puede ser futura"),
   programa_afiliado: z.string(),
   notas: z.string(),
 });
@@ -86,19 +97,8 @@ export function precioFmt(precio: number | null): string {
   return `${precio.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €/mes`;
 }
 
-/**
- * Estimación orientativa del coste mensual según tamaño de equipo.
- * Modelo "por profesional": precio_desde × profesionales.
- * Otros modelos: precio_desde (plan/clínica) sin multiplicar.
- * Siempre etiquetar como estimación y verificar en la web oficial.
- */
-export function costeEquipo(h: Herramienta, profesionales: number): number | null {
-  if (h.precio_desde === null) return null;
-  if (h.modelo_cobro.toLowerCase().includes("profesional")) {
-    return h.precio_desde * profesionales;
-  }
-  return h.precio_desde;
-}
+// costeEquipo vive en @/lib/coste (función pura con pruebas, J36) y se
+// re-exporta arriba para no romper los imports existentes.
 
 export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
   const badges: string[] = [];
@@ -113,13 +113,13 @@ export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
 }
 
 export const COLOR_SECTOR: Record<string, { barra: string; chip: string; avatar: string }> = {
-  Fisioterapia: { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200", avatar: "bg-emerald-500" },
-  "Multi-especialidad": { barra: "bg-teal-500", chip: "bg-teal-50 text-teal-700 border-teal-200", avatar: "bg-teal-500" },
-  "Psicología": { barra: "bg-violet-500", chip: "bg-violet-50 text-violet-700 border-violet-200", avatar: "bg-violet-500" },
-  Dental: { barra: "bg-sky-500", chip: "bg-sky-50 text-sky-700 border-sky-200", avatar: "bg-sky-500" },
-  "Estética": { barra: "bg-rose-400", chip: "bg-rose-50 text-rose-700 border-rose-200", avatar: "bg-rose-400" },
-  Bienestar: { barra: "bg-lime-500", chip: "bg-lime-50 text-lime-700 border-lime-200", avatar: "bg-lime-600" },
-  "Marketplace captación": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200", avatar: "bg-amber-500" },
+  Fisioterapia: { barra: "bg-emerald-500", chip: "bg-emerald-50 text-emerald-700 border-emerald-200", avatar: "bg-emerald-700" },
+  "Multi-especialidad": { barra: "bg-teal-500", chip: "bg-teal-50 text-teal-700 border-teal-200", avatar: "bg-teal-700" },
+  "Psicología": { barra: "bg-violet-500", chip: "bg-violet-50 text-violet-700 border-violet-200", avatar: "bg-violet-700" },
+  Dental: { barra: "bg-sky-500", chip: "bg-sky-50 text-sky-700 border-sky-200", avatar: "bg-sky-700" },
+  "Estética": { barra: "bg-rose-400", chip: "bg-rose-50 text-rose-700 border-rose-200", avatar: "bg-rose-700" },
+  Bienestar: { barra: "bg-lime-500", chip: "bg-lime-50 text-lime-700 border-lime-200", avatar: "bg-lime-700" },
+  "Marketplace captación": { barra: "bg-amber-500", chip: "bg-amber-50 text-amber-700 border-amber-200", avatar: "bg-amber-700" },
 };
 
 export function iniciales(nombre: string): string {

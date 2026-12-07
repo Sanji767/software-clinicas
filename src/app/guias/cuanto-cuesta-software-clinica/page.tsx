@@ -79,14 +79,14 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         ¿Cuánto cuesta un software para una clínica en España?
       </h1>
-      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
+      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
         Precios verificados en webs oficiales el {FECHA_VERIFICACION} · {herramientas.length} programas
         analizados
       </p>
       <figure className="mt-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="w-full rounded-3xl object-cover" loading="lazy" />
-        <figcaption className="mt-2 text-xs text-neutral-400">El coste del software depende del tamaño de tu equipo, no solo del precio de entrada. Foto: StockSnap (CC0).</figcaption>
+        <figcaption className="mt-2 text-xs text-neutral-500">El coste del software depende del tamaño de tu equipo, no solo del precio de entrada. Foto: StockSnap (CC0).</figcaption>
       </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
@@ -118,11 +118,11 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         </p>
         <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[420px] text-left text-sm">
-            <thead className="bg-fondo-suave text-neutral-500">
+            <thead className="bg-fondo-suave text-neutral-600">
               <tr>
-                <th className="px-4 py-3 font-medium">Sector</th>
-                <th className="px-4 py-3 font-medium">Programas con precio</th>
-                <th className="px-4 py-3 font-medium">Precio de entrada</th>
+                <th scope="col" className="px-4 py-3 font-medium">Sector</th>
+                <th scope="col" className="px-4 py-3 font-medium">Programas con precio</th>
+                <th scope="col" className="px-4 py-3 font-medium">Precio de entrada</th>
               </tr>
             </thead>
             <tbody>
@@ -146,13 +146,13 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         </p>
         <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="bg-fondo-suave text-neutral-500">
+            <thead className="bg-fondo-suave text-neutral-600">
               <tr>
-                <th className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium">Programa</th>
-                <th className="px-4 py-3 font-medium">Modelo de cobro</th>
-                <th className="px-4 py-3 font-medium">1 profesional</th>
-                <th className="px-4 py-3 font-medium">3 profesionales</th>
-                <th className="px-4 py-3 font-medium">5 profesionales</th>
+                <th scope="col" className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium">Programa</th>
+                <th scope="col" className="px-4 py-3 font-medium">Modelo de cobro</th>
+                <th scope="col" className="px-4 py-3 font-medium">1 profesional</th>
+                <th scope="col" className="px-4 py-3 font-medium">3 profesionales</th>
+                <th scope="col" className="px-4 py-3 font-medium">5 profesionales</th>
               </tr>
             </thead>
             <tbody>
@@ -214,13 +214,13 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         </p>
         <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="bg-fondo-suave text-neutral-500">
+            <thead className="bg-fondo-suave text-neutral-600">
               <tr>
-                <th className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium">Programa</th>
-                <th className="px-4 py-3 font-medium">Sector</th>
-                <th className="px-4 py-3 font-medium">Desde</th>
-                <th className="px-4 py-3 font-medium">Modelo</th>
-                <th className="px-4 py-3 font-medium">Est. 3 profesionales</th>
+                <th scope="col" className="sticky left-0 bg-fondo-suave px-4 py-3 font-medium">Programa</th>
+                <th scope="col" className="px-4 py-3 font-medium">Sector</th>
+                <th scope="col" className="px-4 py-3 font-medium">Desde</th>
+                <th scope="col" className="px-4 py-3 font-medium">Modelo</th>
+                <th scope="col" className="px-4 py-3 font-medium">Est. 3 profesionales</th>
               </tr>
             </thead>
             <tbody>

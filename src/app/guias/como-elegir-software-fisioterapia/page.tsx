@@ -63,13 +63,13 @@ export default function GuiaElegirSoftwareFisioterapia() {
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         Cómo elegir software de fisioterapia en España (2026)
       </h1>
-      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-400">
+      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
         Guía independiente · Precios verificados el {FECHA_VERIFICACION}
       </p>
       <figure className="mt-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna con el profesional trabajando en el ordenador" className="w-full rounded-3xl object-cover" loading="lazy" />
-        <figcaption className="mt-2 text-xs text-neutral-400">Una clínica moderna: agenda, historia clínica y facturación en el mismo programa. Foto: StockSnap (CC0).</figcaption>
+        <figcaption className="mt-2 text-xs text-neutral-500">Una clínica moderna: agenda, historia clínica y facturación en el mismo programa. Foto: StockSnap (CC0).</figcaption>
       </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>

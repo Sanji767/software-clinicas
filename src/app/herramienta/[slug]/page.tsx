@@ -125,11 +125,11 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
             href={`/go/${h.slug}`}
             target="_blank"
             rel="noopener"
-            className="inline-block rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
+            className="inline-flex min-h-11 items-center rounded-full bg-acento px-6 py-2.5 text-sm font-semibold text-primary transition hover:brightness-110"
           >
             Visitar la web oficial de {h.herramienta}
           </a>
-          <p className="mt-2 text-[11px] text-neutral-400">
+          <p className="mt-2 text-xs text-neutral-500">
             Enlace directo a la web oficial, sin afiliación: no ganamos nada si contratas.
           </p>
         </div>
@@ -139,7 +139,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           <h2 className="font-display font-bold text-emerald-800">A favor, según su web oficial</h2>
           <ul className="mt-2 space-y-1.5 text-sm text-neutral-700">
             {aFavor.map((x) => (
-              <li key={x} className="flex gap-2"><span className="text-primary-mid">✓</span>{x}</li>
+              <li key={x} className="flex gap-2"><span className="text-primary-mid" aria-hidden>✓</span>{x}</li>
             ))}
           </ul>
         </div>
@@ -147,7 +147,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           <h2 className="font-display font-bold text-amber-800">A vigilar</h2>
           <ul className="mt-2 space-y-1.5 text-sm text-neutral-700">
             {aVigilar.length ? aVigilar.map((x) => (
-              <li key={x} className="flex gap-2"><span className="text-acento">!</span>{x}</li>
+              <li key={x} className="flex gap-2"><span className="font-bold text-amber-700" aria-hidden>!</span>{x}</li>
             )) : <li>Sin alertas en los datos verificados.</li>}
           </ul>
         </div>
@@ -169,7 +169,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <div className="space-y-2">
           {faqs.map((f) => (
             <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
-              <summary className="cursor-pointer font-display font-bold text-neutral-900">{f.q}</summary>
+              <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
           ))}
@@ -190,7 +190,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
                 <Link
                   key={o.slug}
                   href={`/comparar/${ordered}`}
-                  className="rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+                  className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
                 >
                   vs {o.herramienta}
                 </Link>
@@ -198,7 +198,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
             })}
           <Link
             href={`/alternativas/${h.slug}`}
-            className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-mid"
+            className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-mid"
           >
             Ver alternativas
           </Link>

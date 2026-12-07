@@ -14,6 +14,7 @@
 
 html {
   overflow-x: clip;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -31,9 +32,14 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary-mid);
+  outline: 3px solid var(--color-primary-mid);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Sobre el pie oscuro el verde medio no contrasta: foco en verde claro. */
+footer :focus-visible {
+  outline-color: var(--color-primary-light);
 }
 
 @media (prefers-reduced-motion: reduce) {

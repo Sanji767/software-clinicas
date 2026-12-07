@@ -50,7 +50,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
             <Link
               key={o.slug}
               href={`/comparar/${ordered}`}
-              className="rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary"
+              className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary"
             >
               {h.herramienta} vs {o.herramienta}
             </Link>

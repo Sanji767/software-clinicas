@@ -16,16 +16,18 @@ export default function Calculadora() {
   );
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center gap-3">
+      <div className="mb-6 flex flex-wrap items-center gap-3" role="group" aria-label="Profesionales en tu equipo">
         <span className="text-sm font-medium text-neutral-700">Profesionales en tu equipo:</span>
         {[1, 3, 5, 10].map((n) => (
           <button
             key={n}
+            type="button"
+            aria-pressed={profesionales === n}
             onClick={() => setProfesionales(n)}
             className={
               profesionales === n
-                ? "rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white"
-                : "rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-primary-mid"
+                ? "min-h-11 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white"
+                : "min-h-11 rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-primary-mid"
             }
           >
             {n} {n === 1 ? "profesional" : "profesionales"}
@@ -34,22 +36,26 @@ export default function Calculadora() {
       </div>
       <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
         <table className="w-full min-w-[400px] text-left text-sm">
-          <thead className="bg-neutral-50 text-neutral-500">
+          <caption className="sr-only">
+            Coste estimado por programa para {profesionales} {profesionales === 1 ? "profesional" : "profesionales"},
+            ordenado de menor a mayor coste mensual
+          </caption>
+          <thead className="bg-neutral-50 text-neutral-600">
             <tr>
-              <th className="sticky left-0 bg-neutral-50 px-4 py-3 font-medium">Herramienta</th>
-              <th className="hidden px-4 py-3 font-medium sm:table-cell">Modelo de cobro</th>
-              <th className="px-4 py-3 font-medium">Coste / mes</th>
-              <th className="px-4 py-3 font-medium">Coste / año</th>
+              <th scope="col" className="sticky left-0 bg-neutral-50 px-4 py-3 font-medium">Herramienta</th>
+              <th scope="col" className="hidden px-4 py-3 font-medium sm:table-cell">Modelo de cobro</th>
+              <th scope="col" className="px-4 py-3 font-medium">Coste / mes</th>
+              <th scope="col" className="px-4 py-3 font-medium">Coste / año</th>
             </tr>
           </thead>
           <tbody>
             {filas.map(({ h, coste }) => (
               <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
-                <td className="sticky left-0 bg-white px-4 py-3">
-                  <Link href={`/herramienta/${h.slug}`} className="font-semibold text-neutral-900 hover:underline">
+                <th scope="row" className="sticky left-0 bg-white px-4 py-3 font-normal">
+                  <Link href={`/herramienta/${h.slug}`} className="inline-block py-1.5 font-semibold text-neutral-900 hover:underline">
                     {h.herramienta}
                   </Link>
-                </td>
+                </th>
                 <td className="hidden px-4 py-3 text-neutral-600 sm:table-cell">{h.modelo_cobro}</td>
                 <td className="px-4 py-3 font-semibold text-neutral-900">{precioFmt(coste)}</td>
                 <td className="px-4 py-3 text-neutral-600">{coste !== null ? precioFmt(coste * 12).replace("/mes", "/año") : "—"}</td>
