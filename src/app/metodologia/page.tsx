@@ -1,48 +1,121 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import Migas from "@/components/Migas";
+import JsonLd from "@/components/JsonLd";
+import webs from "@/data/webs.json";
 import { herramientas } from "@/lib/herramientas";
+import { jsonLdBreadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Cómo comparamos: metodología y fuentes verificadas",
   description:
     "Metodología del comparador independiente: precios verificados en la web oficial de cada fabricante, sin posiciones pagadas y con fecha de verificación en cada ficha.",
+  alternates: { canonical: "/metodologia" },
 };
 
+const MIGAS = [
+  { nombre: "Inicio", ruta: "/" },
+  { nombre: "Cómo comparamos", ruta: "/metodologia" },
+];
+
+const PASOS = [
+  {
+    titulo: "1. Solo la web oficial del fabricante",
+    texto:
+      "Cada precio y cada función salen de la página oficial de precios o funcionalidades del fabricante. Nunca de comparadores, reseñas ni cifras de terceros. Si el fabricante no publica un dato, en la ficha pone «No publicado»: no lo estimamos ni lo deducimos.",
+  },
+  {
+    titulo: "2. Fuente y fecha en cada ficha",
+    texto:
+      "Cada programa lleva la fuente consultada y la fecha de verificación. Los datos se guardan en archivos versionados: cualquier cambio de precio queda registrado con su fecha, y la compilación de la web falla si un dato no tiene fuente o fecha.",
+  },
+  {
+    titulo: "3. Re-verificación mensual y detección de cambios",
+    texto:
+      "Una vez al mes volvemos a comprobar los precios en las webs oficiales. Además, un script revisa las páginas de precios y nos avisa de posibles cambios; la decisión de actualizar un dato es siempre humana, tras verificar la fuente.",
+  },
+  {
+    titulo: "4. Orden sin posiciones pagadas",
+    texto:
+      "El orden por defecto es el precio de entrada verificado, y puedes reordenar por lo que te importe: precio, funciones, VeriFactu o plan gratis. Ningún fabricante paga por salir mejor. Si en el futuro hay enlaces de afiliado o inclusiones patrocinadas, irán señalados y nunca cambiarán el orden.",
+  },
+  {
+    titulo: "5. Comparaciones con análisis propio",
+    texto:
+      "Solo publicamos comparaciones entre programas del mismo sector, y solo se indexan las que tienen análisis editorial propio («cuándo gana cada uno» y veredicto). El resto no se presenta como contenido para buscadores.",
+  },
+];
+
 export default function Metodologia() {
+  const websMap = webs as Record<string, string>;
   return (
     <article className="mx-auto max-w-3xl">
+      <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
+      <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Cómo comparamos</h1>
-      <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
+      <p className="mt-4 leading-relaxed text-neutral-700">
+        Somos un comparador independiente: no vendemos software y ningún fabricante paga por mejorar
+        su posición en nuestras comparativas. Este es, paso a paso, el proceso con el que verificamos
+        cada dato que ves en la web.
+      </p>
+
+      <div className="mt-6 space-y-3">
+        {PASOS.map((p) => (
+          <section key={p.titulo} className="rounded-2xl border border-borde bg-white p-5">
+            <h2 className="font-display text-lg font-bold text-primary">{p.titulo}</h2>
+            <p className="mt-2 leading-relaxed text-neutral-700">{p.texto}</p>
+          </section>
+        ))}
+      </div>
+
+      <h2 className="mt-8 text-xl font-bold text-primary">Cómo calculamos el coste real</h2>
+      <div className="mt-3 space-y-4 leading-relaxed text-neutral-700">
         <p>
-          Somos un comparador independiente: no vendemos software y ningún fabricante paga por mejorar su
-          posición en nuestras comparativas. Si en el futuro incluimos enlaces de afiliado o inclusiones
-          patrocinadas, irán señalados como tales y nunca cambiarán el orden, que es por precio de entrada
-          verificado salvo que indiques otro criterio.
+          El precio de entrada no es el coste de tu clínica. En los modelos por profesional
+          multiplicamos el precio de entrada por el número de profesionales; en modelos por plan o
+          por clínica lo mantenemos. Ejemplo: un programa de 19 €/mes por profesional cuesta
+          19 € con 1 profesional, 57 € con 3 y 95 € con 5; uno de 45 €/mes por clínica cuesta
+          45 € tengas el equipo que tengas. Puedes hacer el cálculo con tu equipo en la{" "}
+          <Link href="/calculadora-precio" className="font-semibold text-primary underline">
+            calculadora de coste real
+          </Link>
+          .
         </p>
-        <h2 className="pt-2 text-xl font-bold text-primary">De dónde salen los datos</h2>
         <p>
-          Cada precio y función de esta web se verificó en la página oficial de precios o funcionalidades de
-          cada fabricante el 6 de diciembre de 2026. En cada ficha indicamos la fuente y la fecha. Cuando un
-          fabricante no publica su precio, lo decimos tal cual («no publicado») en lugar de mostrar una
-          estimación de terceros.
-        </p>
-        <h2 className="pt-2 text-xl font-bold text-primary">Cómo calculamos el coste real</h2>
-        <p>
-          El precio de entrada no es el coste de tu clínica. En los modelos por profesional multiplicamos el
-          precio de entrada por el número de profesionales; en modelos por plan o por clínica lo mantenemos.
-          Es una estimación orientativa: los planes superiores, extras como WhatsApp o IA y el IVA pueden
-          cambiar el coste final. Confirma siempre el precio en la web oficial antes de contratar.
-        </p>
-        <h2 className="pt-2 text-xl font-bold text-primary">Correcciones</h2>
-        <p>
-          Si eres un fabricante y detectas un dato inexacto, escríbenos: corregir hechos es gratis y no
-          requiere ningún acuerdo comercial. Las correcciones se aplican con nueva fecha de verificación.
+          Es una estimación orientativa: los planes superiores, extras como WhatsApp o IA y el IVA
+          pueden cambiar el coste final. Confirma siempre el precio en la web oficial antes de
+          contratar.
         </p>
       </div>
-      <h2 className="mt-8 text-xl font-bold text-primary">Fuentes consultadas (6 de diciembre de 2026)</h2>
+
+      <h2 className="mt-8 text-xl font-bold text-primary">Correcciones</h2>
+      <p className="mt-3 leading-relaxed text-neutral-700">
+        Si eres un fabricante —o un usuario— y detectas un dato inexacto, escríbenos a{" "}
+        <span className="font-semibold text-neutral-900">hola@softwareclinicas.es</span> indicando la
+        página y la fuente oficial del dato correcto. Corregir hechos es gratis y no requiere ningún
+        acuerdo comercial; las correcciones se aplican con nueva fecha de verificación.
+      </p>
+
+      <h2 className="mt-8 text-xl font-bold text-primary">Fuentes consultadas</h2>
+      <p className="mt-2 text-sm text-neutral-500">
+        Web oficial de cada fabricante, con la fecha de la última verificación de precios.
+      </p>
       <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-neutral-600">
         {herramientas.map((h) => (
           <li key={h.slug}>
-            {h.herramienta}: {h.fuente_secundaria}
+            {websMap[h.slug] ? (
+              <a
+                href={websMap[h.slug]}
+                target="_blank"
+                rel="noopener"
+                className="font-medium text-primary underline"
+              >
+                {h.herramienta}
+              </a>
+            ) : (
+              h.herramienta
+            )}
+            : {h.fuente_secundaria} (verificado el {h.fecha_fuente})
           </li>
         ))}
       </ol>
