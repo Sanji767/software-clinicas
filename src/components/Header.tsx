@@ -10,6 +10,7 @@ const ENLACES = [
   { href: "/software-psicologia", texto: "Psicología" },
   { href: "/verifactu-clinicas", texto: "VeriFactu" },
   { href: "/guias", texto: "Guías" },
+  { href: "/webs-para-clinicas", texto: "Webs para clínicas" },
 ];
 
 function LogoMarca() {
