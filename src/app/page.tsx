@@ -280,6 +280,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mt-10 rounded-3xl border border-primary/20 bg-fondo-suave p-6">
+        <h2 className="text-2xl font-bold text-primary">¿Tu clínica aún no tiene web, o la tiene abandonada?</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-neutral-700">
+          También hacemos webs para clínicas y centros de salud — fisioterapia, psicología, nutrición,
+          podología y multi-especialidad — rápidas, claras y con la cita online conectada a tu software
+          de gestión. Paquetes cerrados con precio por escrito: Web Esencial desde 490 €, Web + Cita
+          Online desde 890 € y mantenimiento 39 €/mes, sin IVA.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link href="/webs-para-clinicas" className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white">
+            Ver paquetes y precios
+          </Link>
+          <Link href="/webs-para-clinicas/ejemplo" className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-white px-5 py-2 text-sm font-semibold text-primary">
+            Ver una web de ejemplo
+          </Link>
+        </div>
+      </section>
+
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-6 text-primary-light">
         <h2 className="text-xl font-bold text-white">Cómo comparamos</h2>
         <p className="mt-2 max-w-2xl leading-relaxed">
