@@ -43,6 +43,19 @@ export default function Ejemplo() {
         <p className="mt-4 text-sm text-white/80">Cita en menos de 48 horas · Primera valoración con informe incluido</p>
       </section>
 
+      <figure className="mt-6">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/fotos/consulta-clinica.jpg"
+          alt="Consulta de fisioterapia luminosa y ordenada"
+          width={1200}
+          height={675}
+          decoding="async"
+          className="w-full rounded-3xl object-cover"
+        />
+        <figcaption className="mt-2 text-xs text-neutral-500">Foto: StockSnap (CC0) — en tu web irían fotos reales de tu centro.</figcaption>
+      </figure>
+
       <h2 className="mt-10 font-display text-2xl font-bold text-primary">Servicios</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {SERVICIOS.map((s) => (
