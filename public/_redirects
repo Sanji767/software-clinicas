@@ -1,0 +1,30 @@
+# Generado por scripts/generar_redirects.py desde src/data/webs.json — no editar a mano.
+# Capa /go: salida a la web oficial de cada fabricante (302).
+/go/agendapro https://agendapro.com 302
+/go/ai-fisio https://aifisio.com/ 302
+/go/archivex https://archivex.io 302
+/go/byclinics https://byclinics.com 302
+/go/clinic-cloud https://clinic-cloud.com 302
+/go/clinni https://clinni.com 302
+/go/dentasys https://dentasys.es 302
+/go/docfav https://pro.docfav.com 302
+/go/doctoralia-pro https://pro.doctoralia.es 302
+/go/dricloud https://dricloud.com 302
+/go/fibbel https://fibbel.net 302
+/go/flowww https://flowww.es 302
+/go/gesden https://infomedsoftware.com 302
+/go/ifisia https://ifisia.com 302
+/go/mn-program https://mnprogram.com 302
+/go/nubimed https://nubimed.com 302
+/go/proclinica https://proclinica.es 302
+/go/profisio https://profisio.es 302
+/go/proodoos https://www.proodoos.com/ 302
+/go/psicogest https://psicogest.es 302
+/go/qclinicas-cloud https://qclinicascloud.com 302
+/go/reasoning-physios https://reasoningphysios.com 302
+/go/sammy https://getsammy.es 302
+/go/serenna https://serenna.es 302
+/go/tactivo https://tactivo.es 302
+/go/timp https://timp.pro/ 302
+/go/tufisio https://pro.tufisio.com 302
+/go/zeeclip https://zeeclip.com/ 302
