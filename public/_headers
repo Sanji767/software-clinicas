@@ -1,0 +1,16 @@
+# Cabeceras para Cloudflare Pages (en Vercel se ignoran).
+# Seguridad básica + caché larga para activos con hash y logos/fotos.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/logos/*
+  Cache-Control: public, max-age=604800
+
+/fotos/*
+  Cache-Control: public, max-age=604800
