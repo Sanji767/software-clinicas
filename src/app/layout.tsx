@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
+import Analitica from "@/components/Analitica";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Saltar al contenido
         </a>
+        <Analitica />
         <Header />
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 pb-24 focus:outline-none md:pb-10">{children}</main>
         <div className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-white/95 px-4 py-2 backdrop-blur md:hidden">
