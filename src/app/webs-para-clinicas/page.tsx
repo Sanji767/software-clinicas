@@ -209,8 +209,8 @@ export default function WebsParaClinicas() {
       <div className="mt-10 rounded-3xl bg-primary p-6 text-white">
         <h2 className="font-display text-xl font-bold">¿Hablamos de tu web?</h2>
         <p className="mt-2 leading-relaxed">
-          Escríbenos a <span className="font-semibold">hola@softwareclinicas.es</span> con el nombre
-          de tu centro y tu especialidad. Te respondemos con una propuesta cerrada, sin compromiso.
+          Cuéntanos el nombre de tu centro y tu especialidad desde la página de contacto. Te
+          respondemos con una propuesta cerrada, sin compromiso.
         </p>
         <Link
           href="/contacto"

@@ -28,7 +28,8 @@ de esto afecta al sitio actual.
 3. Desplegar en la URL `*.pages.dev` y verificar: portada, una ficha, una
    comparativa con análisis, /webs-para-clinicas, /go/serenna (302 a
    serenna.es), sitemap.xml y robots.txt.
-4. Conectar el dominio softwareclinicas.es (comprado el 8 dic 2026):
+4. Conectar el dominio definitivo (softwareclinicas.es se perdió el 8 dic 2026;
+   ver docs/PROPUESTA-DOMINIO.md — compra pendiente del ok de Mohamed):
    si el registrador es Cloudflare, DNS nativo; si es otro, apuntar los
    nameservers o crear los registros que pida Pages.
 5. Verificar en vivo con el dominio, revisar Search Console (cambio de

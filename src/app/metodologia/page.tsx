@@ -90,9 +90,11 @@ export default function Metodologia() {
 
       <h2 className="mt-8 text-xl font-bold text-primary">Correcciones</h2>
       <p className="mt-3 leading-relaxed text-neutral-700">
-        Si eres un fabricante —o un usuario— y detectas un dato inexacto, escríbenos a{" "}
-        <span className="font-semibold text-neutral-900">hola@softwareclinicas.es</span> indicando la
-        página y la fuente oficial del dato correcto. Corregir hechos es gratis y no requiere ningún
+        Si eres un fabricante —o un usuario— y detectas un dato inexacto, usa la{" "}
+        <Link href="/contacto" className="font-semibold text-primary underline">
+          página de contacto
+        </Link>{" "}
+        indicando la página y la fuente oficial del dato correcto. Corregir hechos es gratis y no requiere ningún
         acuerdo comercial; las correcciones se aplican con nueva fecha de verificación.
       </p>
 

@@ -3,7 +3,7 @@ import Script from "next/script";
 /**
  * Analítica Umami (J11): sin cookies, no requiere banner de consentimiento.
  * Solo se activa si NEXT_PUBLIC_UMAMI_WEBSITE_ID está definido en el entorno
- * (se configura al conectar el dominio softwareclinicas.es y crear el sitio
+ * (se configura al conectar el dominio definitivo y crear el sitio
  * en Umami Cloud). Sin esa variable, no se carga ningún script.
  */
 export default function Analitica() {

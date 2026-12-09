@@ -27,7 +27,9 @@ export default function Contacto() {
           revisamos.
         </p>
         <p>
-          Correo: <span className="font-semibold text-neutral-900">hola@softwareclinicas.es</span>
+          El correo de contacto se activará con el dominio definitivo del comparador, antes del
+          lanzamiento. Hasta entonces esta página es el canal de referencia: no escribas a ninguna
+          dirección de un dominio anterior, porque ya no es nuestra.
         </p>
         <p className="text-sm text-neutral-500">
           Respondemos en un plazo orientativo de 3 días laborables. Para consultas sobre contratación de un
