@@ -21,6 +21,7 @@ export default function AvisoLegal() {
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Aviso legal</h1>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
+        <p className="text-sm text-neutral-500">Última actualización: 10 de diciembre de 2026.</p>
         <h2 className="pt-2 text-xl font-bold text-primary">Titular del sitio</h2>
         <p>
           Este sitio web es un proyecto editorial independiente de comparación de software para clínicas y

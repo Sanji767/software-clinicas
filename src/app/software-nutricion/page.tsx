@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Mejor software para nutricionistas y dietistas en España: comparativa 2026",
   description:
     "Programas de gestión para consultas de nutrición en España comparados por precio verificado, cita online, historia clínica y VeriFactu.",
+  alternates: { canonical: "/software-nutricion" },
 };
 
 export default function SoftwareNutricion() {

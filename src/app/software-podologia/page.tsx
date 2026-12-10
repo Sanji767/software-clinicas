@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Mejor software para podólogos en España: precios y comparativa 2026",
   description:
     "Comparativa de programas de gestión para clínicas de podología en España: precios verificados, cita online, bonos y VeriFactu.",
+  alternates: { canonical: "/software-podologia" },
 };
 
 export default function SoftwarePodologia() {

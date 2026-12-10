@@ -15,6 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `Alternativas a ${h.herramienta} en España: opciones comparadas por precio`,
     description: `Alternativas a ${h.herramienta} para clínicas en España, ordenadas por precio verificado, con VeriFactu, WhatsApp y cita online.`,
+    alternates: { canonical: `/alternativas/${h.slug}` },
   };
 }
 

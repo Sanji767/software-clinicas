@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Software con VeriFactu para clínicas y fisioterapia en España",
   description:
     "Qué programas de gestión para clínicas declaran compatibilidad con VeriFactu y TicketBAI, y qué fechas de obligación se manejan en España.",
+  alternates: { canonical: "/verifactu-clinicas" },
 };
 
 export default function VerifactuClinicas() {

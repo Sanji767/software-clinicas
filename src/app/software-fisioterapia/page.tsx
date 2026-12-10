@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Mejor software de fisioterapia en España: precios y comparativa 2026",
   description:
     "Comparativa independiente de programas de gestión para fisioterapia en España: precio por equipo, VeriFactu, WhatsApp, cita online e historia clínica.",
+  alternates: { canonical: "/software-fisioterapia" },
 };
 
 export default function SoftwareFisioterapia() {

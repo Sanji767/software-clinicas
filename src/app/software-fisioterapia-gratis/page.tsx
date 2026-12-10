@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Software de fisioterapia gratis en España: planes gratuitos reales y sus límites",
   description:
     "Qué programas de fisioterapia tienen plan gratuito permanente en España (Serenna, Qclinicas) y qué límites reales tienen, verificado en webs oficiales.",
+  alternates: { canonical: "/software-fisioterapia-gratis" },
 };
 
 export default function SoftwareFisioGratis() {

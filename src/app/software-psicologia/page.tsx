@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Mejor software para psicólogos en España: precios y comparativa 2026",
   description:
     "Comparativa independiente de programas para consultas de psicología en España: PsicoGest, Nubimed, Clinic Cloud y más, con precios verificados y VeriFactu.",
+  alternates: { canonical: "/software-psicologia" },
 };
 
 export default function SoftwarePsicologia() {

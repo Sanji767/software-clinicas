@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const h = porSlug(slug);
   if (!h) return {};
   return {
-    title: `${h.herramienta}: precio, funciones y opiniones para clínicas en España`,
+    title: `${h.herramienta}: precio y funciones verificadas para clínicas en España`,
     description: `Ficha independiente de ${h.herramienta}: ${h.precio_texto}. VeriFactu: ${h.verifactu}. WhatsApp: ${h.whatsapp}.`,
     alternates: { canonical: `/herramienta/${h.slug}` },
   };

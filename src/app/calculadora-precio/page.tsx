@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Cuánto cuesta un software de fisioterapia o clínica: calculadora de coste real",
   description:
     "Calcula el coste mensual real de cada programa según el tamaño de tu equipo: 1, 3 o 5 profesionales, con modelos por profesional, por plan y por clínica.",
+  alternates: { canonical: "/calculadora-precio" },
 };
 
 export default function CalculadoraPrecio() {

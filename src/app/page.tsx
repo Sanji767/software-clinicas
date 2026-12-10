@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import logos from "@/data/logos.json";
 import JsonLd from "@/components/JsonLd";
@@ -5,6 +6,10 @@ import ListaComparativa from "@/components/ListaComparativa";
 import Podio from "@/components/Podio";
 import { AVISO_PRECIOS, colorSector, herramientas, porSector } from "@/lib/herramientas";
 import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const ESPECIALIDADES = [
   { nombre: "Fisioterapia", href: "/software-fisioterapia", sector: "Fisioterapia", desc: "Agenda, bonos e historia clínica para fisios" },
