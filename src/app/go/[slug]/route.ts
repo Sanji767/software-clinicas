@@ -10,7 +10,7 @@ export function GET(_req: Request, { params }: { params: Promise<{ slug: string 
   return params.then(({ slug }) => {
     const destino = (webs as Record<string, string | null>)[slug];
     if (!porSlug(slug) || !destino) {
-      return NextResponse.redirect(new URL("/", "https://software-clinicas-one.vercel.app"), 302);
+      return NextResponse.redirect(new URL("/", "https://clinicasoftware.es"), 302);
     }
     return NextResponse.redirect(destino, 302);
   });
