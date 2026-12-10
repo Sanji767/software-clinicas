@@ -1,0 +1,144 @@
+{
+  "redirects": [
+    {
+      "source": "/go/agendapro",
+      "destination": "https://agendapro.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/ai-fisio",
+      "destination": "https://aifisio.com/",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/archivex",
+      "destination": "https://archivex.io",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/byclinics",
+      "destination": "https://byclinics.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/clinic-cloud",
+      "destination": "https://clinic-cloud.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/clinni",
+      "destination": "https://clinni.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/dentasys",
+      "destination": "https://dentasys.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/docfav",
+      "destination": "https://pro.docfav.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/doctoralia-pro",
+      "destination": "https://pro.doctoralia.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/dricloud",
+      "destination": "https://dricloud.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/fibbel",
+      "destination": "https://fibbel.net",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/flowww",
+      "destination": "https://flowww.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/gesden",
+      "destination": "https://infomedsoftware.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/ifisia",
+      "destination": "https://ifisia.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/mn-program",
+      "destination": "https://mnprogram.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/nubimed",
+      "destination": "https://nubimed.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/proclinica",
+      "destination": "https://proclinica.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/profisio",
+      "destination": "https://profisio.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/proodoos",
+      "destination": "https://www.proodoos.com/",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/psicogest",
+      "destination": "https://psicogest.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/qclinicas-cloud",
+      "destination": "https://qclinicascloud.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/reasoning-physios",
+      "destination": "https://reasoningphysios.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/sammy",
+      "destination": "https://getsammy.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/serenna",
+      "destination": "https://serenna.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/tactivo",
+      "destination": "https://tactivo.es",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/timp",
+      "destination": "https://timp.pro/",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/tufisio",
+      "destination": "https://pro.tufisio.com",
+      "statusCode": 302
+    },
+    {
+      "source": "/go/zeeclip",
+      "destination": "https://zeeclip.com/",
+      "statusCode": 302
+    }
+  ]
+}
