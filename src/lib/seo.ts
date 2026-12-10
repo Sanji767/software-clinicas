@@ -1,6 +1,6 @@
 import type { Herramienta } from "@/lib/herramientas";
 
-export const SITE_URL = "https://software-clinicas-one.vercel.app";
+export const SITE_URL = "https://clinicasoftware.es";
 export const SITE_NAME = "SoftwareClínicas";
 export const FECHA_VERIFICACION = "2026-12-06";
 
