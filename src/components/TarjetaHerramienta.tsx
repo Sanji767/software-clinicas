@@ -49,7 +49,7 @@ export default function TarjetaHerramienta({
 }) {
   const color = colorSector(h.sector_principal);
   return (
-    <article className="flex flex-col rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]">
+    <article className="flex min-w-0 max-w-full flex-col rounded-3xl bg-white p-5 sm:p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]">
       <div className="flex items-start gap-3.5">
         {LOGOS[h.slug] ? (
           <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-100">
@@ -79,8 +79,8 @@ export default function TarjetaHerramienta({
         </div>
         <div className="shrink-0 text-right">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-neutral-500">Desde</p>
-          <p className="font-display text-2xl font-bold leading-none text-primary">{precioFmt(h.precio_desde)}</p>
-          <p className="mt-1 text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
+          <p className="whitespace-nowrap font-display text-xl font-bold leading-none text-primary sm:text-2xl">{precioFmt(h.precio_desde)}</p>
+          <p className="ml-auto mt-1 max-w-[120px] text-[11px] leading-tight text-neutral-500">{h.modelo_cobro}</p>
         </div>
       </div>
 
@@ -102,7 +102,7 @@ export default function TarjetaHerramienta({
       </p>
       <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-500">{h.precio_texto}</p>
 
-      <div className="mt-auto flex gap-2 pt-5">
+      <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <Link href={`/herramienta/${h.slug}`} aria-label={`Ver ficha completa de ${h.herramienta}`} className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-primary-mid">
           Ver ficha completa
         </Link>

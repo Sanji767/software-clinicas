@@ -13,7 +13,7 @@ export default function SoftwareNutricion() {
   return (
     <PaginaEspecialidad
       titulo="Mejor software para nutricionistas en España"
-      intro="No hay un programa dominante solo para nutrición: las consultas suelen usar software multi-especialidad con agenda, historia clínica y facturación. Estas son las opciones que declaran nutrición entre sus especialidades, con precios verificados en la web oficial de cada fabricante el 6 de diciembre de 2026."
+      intro="No hay un programa dominante solo para nutrición: las consultas suelen usar software multi-especialidad con agenda, historia clínica y facturación. Estas son las opciones que declaran nutrición entre sus especialidades, con precios verificados en la web oficial de cada fabricante el 10 de diciembre de 2026."
       lista={porSector("Nutrición")}
       ruta="/software-nutricion"
       sector="Nutrición"

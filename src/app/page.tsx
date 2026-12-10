@@ -46,7 +46,7 @@ const FAQ = [
   },
   {
     q: "¿Hay programas gratuitos para fisioterapia?",
-    a: "Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el 6 de diciembre de 2026. La mayoría ofrece pruebas gratuitas de 14 a 30 días.",
+    a: "Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el 10 de diciembre de 2026. La mayoría ofrece pruebas gratuitas de 14 a 30 días.",
   },
   {
     q: "¿Por qué confiar en este comparador y no en el del fabricante?",
@@ -97,7 +97,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/25 blur-2xl" />
         <p className="relative mx-auto mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-primary-light">
-          Independiente · Precios verificados el 6 de diciembre de 2026
+          Independiente · Precios verificados el 10 de diciembre de 2026
         </p>
         <h1 className="relative mx-auto max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
           El comparador independiente de software para clínicas y fisioterapia
@@ -238,7 +238,7 @@ export default function Home() {
 
       <section className="mb-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
-        <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el 6 de diciembre de 2026.</p>
+        <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el 10 de diciembre de 2026.</p>
         <div className="mt-4 space-y-2">
           {escalera.map((h) => {
             const anual = (h.precio_desde ?? 0) * 12;

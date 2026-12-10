@@ -17,6 +17,16 @@ html {
   scroll-padding-top: 7rem;
 }
 
+/* Los hijos de grid no deben imponer su min-content: en móvil eso
+   ensanchaba las tarjetas más allá del viewport y cortaba precios. */
+.grid > * {
+  min-width: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
 body {
   background: #ffffff;
   color: #14201a;

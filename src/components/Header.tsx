@@ -44,11 +44,11 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-20">
       <div className="bg-primary px-4 py-1.5 text-center text-xs font-medium leading-snug tracking-wide text-primary-light">
-        Comparador independiente · Precios verificados en webs oficiales el 6 de diciembre de 2026 · Sin posiciones pagadas
+        Comparador independiente · Precios verificados en webs oficiales el 10 de diciembre de 2026 · Sin posiciones pagadas
       </div>
       <div className="border-b border-borde bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="SoftwareClínicas, inicio">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="SoftwareClínicas, inicio">
             <LogoMarca />
             <span className="font-display text-lg font-bold tracking-tight text-primary">
               Software<span className="text-primary-mid">Clínicas</span>

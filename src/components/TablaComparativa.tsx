@@ -29,7 +29,7 @@ export default function TablaComparativa({ lista }: { lista: Herramienta[] }) {
           {ordenada.map((h) => (
             <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
               <th scope="row" className="px-4 py-3 font-normal">
-                <Link href={`/herramienta/${h.slug}`} className="inline-block py-1 font-semibold text-neutral-900 hover:underline">
+                <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 items-center py-1 font-semibold text-neutral-900 hover:underline">
                   {h.herramienta}
                 </Link>
                 <span className="block text-xs text-neutral-500">{h.sector_principal}</span>

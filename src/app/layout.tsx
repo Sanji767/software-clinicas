@@ -72,41 +72,41 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <p className="font-display font-bold text-white">Por especialidad</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/software-fisioterapia" className="inline-block py-1 hover:text-white">Fisioterapia</Link></li>
-                  <li><Link href="/software-clinicas" className="inline-block py-1 hover:text-white">Clínicas multi-especialidad</Link></li>
-                  <li><Link href="/software-psicologia" className="inline-block py-1 hover:text-white">Psicología</Link></li>
-                  <li><Link href="/software-nutricion" className="inline-block py-1 hover:text-white">Nutrición</Link></li>
-                  <li><Link href="/software-podologia" className="inline-block py-1 hover:text-white">Podología</Link></li>
-                  <li><Link href="/software-fisioterapia-gratis" className="inline-block py-1 hover:text-white">Fisioterapia gratis</Link></li>
+                  <li><Link href="/software-fisioterapia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Fisioterapia</Link></li>
+                  <li><Link href="/software-clinicas" className="inline-flex min-h-11 items-center py-1 hover:text-white">Clínicas multi-especialidad</Link></li>
+                  <li><Link href="/software-psicologia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Psicología</Link></li>
+                  <li><Link href="/software-nutricion" className="inline-flex min-h-11 items-center py-1 hover:text-white">Nutrición</Link></li>
+                  <li><Link href="/software-podologia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Podología</Link></li>
+                  <li><Link href="/software-fisioterapia-gratis" className="inline-flex min-h-11 items-center py-1 hover:text-white">Fisioterapia gratis</Link></li>
                 </ul>
               </div>
               <div>
                 <p className="font-display font-bold text-white">Guías</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/guias" className="inline-block py-1 hover:text-white">Todas las guías</Link></li>
-                  <li><Link href="/guias/como-elegir-software-fisioterapia" className="inline-block py-1 hover:text-white">Cómo elegir software de fisio</Link></li>
-                  <li><Link href="/guias/cuanto-cuesta-software-clinica" className="inline-block py-1 hover:text-white">Cuánto cuesta un software de clínica</Link></li>
-                  <li><Link href="/guias/verifactu-para-clinicas" className="inline-block py-1 hover:text-white">VeriFactu para clínicas</Link></li>
-                  <li><Link href="/verifactu-clinicas" className="inline-block py-1 hover:text-white">Software con VeriFactu</Link></li>
+                  <li><Link href="/guias" className="inline-flex min-h-11 items-center py-1 hover:text-white">Todas las guías</Link></li>
+                  <li><Link href="/guias/como-elegir-software-fisioterapia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Cómo elegir software de fisio</Link></li>
+                  <li><Link href="/guias/cuanto-cuesta-software-clinica" className="inline-flex min-h-11 items-center py-1 hover:text-white">Cuánto cuesta un software de clínica</Link></li>
+                  <li><Link href="/guias/verifactu-para-clinicas" className="inline-flex min-h-11 items-center py-1 hover:text-white">VeriFactu para clínicas</Link></li>
+                  <li><Link href="/verifactu-clinicas" className="inline-flex min-h-11 items-center py-1 hover:text-white">Software con VeriFactu</Link></li>
                 </ul>
               </div>
               <div>
                 <p className="font-display font-bold text-white">Herramientas</p>
                 <ul className="mt-3 space-y-2">
-                  <li><Link href="/calculadora-precio" className="inline-block py-1 hover:text-white">Calculadora de coste real</Link></li>
-                  <li><Link href="/webs-para-clinicas" className="inline-block py-1 hover:text-white">Webs para clínicas</Link></li>
-                  <li><Link href="/comparar/serenna-vs-tufisio" className="inline-block py-1 hover:text-white">Serenna vs TUFISIO</Link></li>
-                  <li><Link href="/metodologia" className="inline-block py-1 hover:text-white">Cómo comparamos</Link></li>
+                  <li><Link href="/calculadora-precio" className="inline-flex min-h-11 items-center py-1 hover:text-white">Calculadora de coste real</Link></li>
+                  <li><Link href="/webs-para-clinicas" className="inline-flex min-h-11 items-center py-1 hover:text-white">Webs para clínicas</Link></li>
+                  <li><Link href="/comparar/serenna-vs-tufisio" className="inline-flex min-h-11 items-center py-1 hover:text-white">Serenna vs TUFISIO</Link></li>
+                  <li><Link href="/metodologia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Cómo comparamos</Link></li>
                 </ul>
               </div>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs">
-              <p>Precios verificados en webs oficiales el 6 de diciembre de 2026.</p>
+              <p>Precios verificados en webs oficiales el 10 de diciembre de 2026.</p>
               <nav className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Legal">
-                <Link href="/quienes-somos" className="inline-block py-1 hover:text-white">Quiénes somos</Link>
-                <Link href="/contacto" className="inline-block py-1 hover:text-white">Contacto</Link>
-                <Link href="/aviso-legal" className="inline-block py-1 hover:text-white">Aviso legal</Link>
-                <Link href="/privacidad" className="inline-block py-1 hover:text-white">Privacidad</Link>
+                <Link href="/quienes-somos" className="inline-flex min-h-11 items-center py-1 hover:text-white">Quiénes somos</Link>
+                <Link href="/contacto" className="inline-flex min-h-11 items-center py-1 hover:text-white">Contacto</Link>
+                <Link href="/aviso-legal" className="inline-flex min-h-11 items-center py-1 hover:text-white">Aviso legal</Link>
+                <Link href="/privacidad" className="inline-flex min-h-11 items-center py-1 hover:text-white">Privacidad</Link>
               </nav>
               <p>28 programas · Comparaciones con análisis propio · Sin posiciones pagadas</p>
             </div>
