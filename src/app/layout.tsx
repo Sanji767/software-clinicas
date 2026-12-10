@@ -8,7 +8,7 @@ import "./globals.css";
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://software-clinicas-one.vercel.app"),
+  metadataBase: new URL("https://clinicasoftware.es"),
   title: {
     default: "Comparador independiente de software para clínicas y fisioterapia en España",
     template: "%s | SoftwareClínicas",
