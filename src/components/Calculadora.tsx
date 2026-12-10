@@ -52,7 +52,7 @@ export default function Calculadora() {
             {filas.map(({ h, coste }) => (
               <tr key={h.slug} className="border-t border-neutral-100 hover:bg-neutral-50">
                 <th scope="row" className="sticky left-0 bg-white px-4 py-3 font-normal">
-                  <Link href={`/herramienta/${h.slug}`} className="inline-block py-1.5 font-semibold text-neutral-900 hover:underline">
+                  <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 items-center py-1.5 font-semibold text-neutral-900 hover:underline">
                     {h.herramienta}
                   </Link>
                 </th>

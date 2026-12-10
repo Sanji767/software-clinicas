@@ -144,7 +144,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
                 const anual = (h.precio_desde ?? 0) * 12;
                 return (
                   <div key={h.slug} className="flex items-center gap-3 text-sm">
-                    <Link href={`/herramienta/${h.slug}`} className="inline-block w-28 shrink-0 truncate py-2 font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
+                    <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 w-28 shrink-0 items-center truncate py-2 font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
                       {h.herramienta}
                     </Link>
                     <div className="h-4 flex-1 rounded-full bg-fondo-suave" aria-hidden>
