@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
+import Migas from "@/components/Migas";
+import { jsonLdBreadcrumb } from "@/lib/seo";
 import { AVISO_PRECIOS, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
 
 export function generateStaticParams() {
@@ -16,6 +19,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `Alternativas a ${h.herramienta} en España: opciones comparadas por precio`,
     description: `Alternativas a ${h.herramienta} para clínicas en España, ordenadas por precio verificado, con VeriFactu, WhatsApp y cita online.`,
     alternates: { canonical: `/alternativas/${h.slug}` },
+    // Sin análisis editorial propio por programa, no se indexa (misma
+    // política J38 que las comparativas X vs Y; re-auditoría 12 dic 2026).
+    // La página sigue viva y enlazada desde la ficha para quien compara;
+    // se reindexará cuando tenga criterio propio («cuándo cambiar, qué
+    // pierdes, qué ganas») y no solo la lista ordenada por precio.
+    robots: { index: false, follow: true },
   };
 }
 
@@ -26,15 +35,27 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
   const alternativas = herramientas
     .filter((o) => o.slug !== h.slug && o.sector_principal === h.sector_principal)
     .sort((a, b) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity));
-  const resto = herramientas.filter((o) => o.slug !== h.slug && o.sector_principal !== h.sector_principal);
+  // Resto: solo multi-especialidad (cubren también este sector); nunca
+  // rellenar con programas de sectores ajenos (dental, estética…).
+  const resto = herramientas.filter(
+    (o) => o.slug !== h.slug && o.sector_principal === "Multi-especialidad" && h.sector_principal !== "Multi-especialidad"
+  );
   const lista = [...alternativas, ...resto].slice(0, 10);
+  const migas = [
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: h.herramienta, ruta: `/herramienta/${h.slug}` },
+    { nombre: `Alternativas a ${h.herramienta}`, ruta: `/alternativas/${h.slug}` },
+  ];
   return (
     <article>
+      <JsonLd datos={jsonLdBreadcrumb(migas)} />
+      <Migas migas={migas} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Alternativas a {h.herramienta}</h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">
         {h.herramienta} cuesta {precioFmt(h.precio_desde)} ({h.modelo_cobro.toLowerCase()}). Si buscas otra
         opción para {h.sector_principal.toLowerCase()}, estas son las alternativas ordenadas por precio de
-        entrada verificado, primero las de tu mismo sector. Compara cada una directamente con {h.herramienta}{" "}
+        entrada verificado: primero las de tu mismo sector y después las multi-especialidad que también
+        lo cubren. Es una lista ordenada por precio, no un veredicto: compara cada una directamente con {h.herramienta}{" "}
         desde su ficha.
       </p>
       <div className="mt-6">

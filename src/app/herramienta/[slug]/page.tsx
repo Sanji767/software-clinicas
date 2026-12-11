@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import SelloVerificacion from "@/components/SelloVerificacion";
-import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -48,7 +48,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
   const aVigilar: string[] = [];
   if (h.precio_desde !== null) aFavor.push(`Precio público verificado: desde ${precioFmt(h.precio_desde)}`);
   else aVigilar.push("No publica su precio: hay que pedir presupuesto");
-  if (esSi(h.plan_gratis)) aFavor.push(`Plan gratis: ${h.plan_gratis}`);
+  if (esSi(h.plan_gratis)) aFavor.push(detalleSi(h.plan_gratis) ? `Plan gratis: ${detalleSi(h.plan_gratis)}` : "Plan gratis");
   if (esSi(h.verifactu)) aFavor.push("Declara compatibilidad con VeriFactu");
   else aVigilar.push(`VeriFactu: ${h.verifactu || "sin confirmar"}`);
   if (esSi(h.whatsapp)) aFavor.push("WhatsApp para pacientes");
@@ -56,31 +56,40 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
   if (esSi(h.multicentro)) aFavor.push("Gestión multicentro");
   if (h.prueba_gratis && !h.prueba_gratis.toLowerCase().startsWith("no")) aFavor.push(`Prueba gratuita: ${h.prueba_gratis}`);
   if (h.modelo_cobro.toLowerCase().includes("profesional")) aVigilar.push("Cobra por profesional: el coste crece con tu equipo");
+  // Miga de sector a su página de especialidad real; si el sector no
+  // tiene página propia (dental, estética…), se omite la miga en vez de
+  // enlazar el nombre del sector a la portada.
+  const RUTA_SECTOR: Record<string, string> = {
+    Fisioterapia: "/software-fisioterapia",
+    "Multi-especialidad": "/software-clinicas",
+    "Psicología": "/software-psicologia",
+  };
+  const rutaSector = RUTA_SECTOR[h.sector_principal];
   const migas = [
     { nombre: "Inicio", ruta: "/" },
-    { nombre: h.sector_principal, ruta: "/" },
+    ...(rutaSector ? [{ nombre: h.sector_principal, ruta: rutaSector }] : []),
     { nombre: h.herramienta, ruta: `/herramienta/${h.slug}` },
   ];
-  const coste3 = costeEquipo(h, 3);
+  const detalle3 = detalleCoste(h, 3);
   const faqs = [
     {
       q: `¿Cuánto cuesta ${h.herramienta}?`,
       a:
         h.precio_desde !== null
-          ? `El precio de entrada verificado en su web oficial el ${h.fecha_fuente} es desde ${precioFmt(h.precio_desde)} (${h.modelo_cobro.toLowerCase()}). ${h.precio_texto}${coste3 !== null ? ` Con 3 profesionales, el coste estimado sería ${precioFmt(coste3)} al mes según su modelo de cobro.` : ""}`
+          ? `El precio de entrada verificado en su web oficial el ${h.fecha_fuente} es desde ${precioFmt(h.precio_desde)} (${h.modelo_cobro.toLowerCase()}). ${h.precio_texto}${detalle3 !== null ? ` Con 3 profesionales necesitarías el plan ${detalle3.plan} y el coste estimado sería ${precioFmt(detalle3.coste)} al mes (${detalle3.iva}, pago ${detalle3.pago}). ${detalle3.nota}.` : h.precio_desde !== null ? " Para un equipo de 3 profesionales no hay tramo publicado en su web oficial: hay que pedir presupuesto." : ""}`
           : `${h.herramienta} no publica su precio en su web oficial (verificado el ${h.fecha_fuente}): hay que pedir presupuesto o una demo. No mostramos estimaciones de terceros.`,
     },
     {
       q: `¿${h.herramienta} tiene plan gratuito o prueba?`,
       a: esSi(h.plan_gratis)
-        ? `Sí: ${h.plan_gratis}. Además, la prueba gratuita declarada es: ${h.prueba_gratis || "sin confirmar"}.`
+        ? `Sí${detalleSi(h.plan_gratis) ? `: ${detalleSi(h.plan_gratis)}` : ""}. Además, la prueba gratuita declarada es: ${h.prueba_gratis || "sin confirmar"}.`
         : `No tiene plan gratuito permanente según su web oficial. La prueba gratuita declarada es: ${h.prueba_gratis || "sin confirmar"}.`,
     },
     {
       q: `¿${h.herramienta} cumple VeriFactu?`,
       a: esSi(h.verifactu)
-        ? `Su web oficial declara compatibilidad con VeriFactu (verificado el ${h.fecha_fuente}). Recuerda que lo que acredita el cumplimiento es la declaración responsable del fabricante: pídela antes de contratar. La obligación para los usuarios llega el 6 de octubre de 2028.`
-        : `Según su web oficial verificada el ${h.fecha_fuente}: ${h.verifactu || "no consta"}. Si facturas con el programa, pregúntalo por escrito antes de contratar; la obligación para los usuarios llega el 6 de octubre de 2028.`,
+        ? `Su web oficial declara compatibilidad con VeriFactu (verificado el ${h.fecha_fuente}). Recuerda que lo que acredita el cumplimiento es la declaración responsable del fabricante: pídela antes de contratar. La obligación para los usuarios llega antes del 6 de octubre de 2028.`
+        : `Según su web oficial verificada el ${h.fecha_fuente}: ${h.verifactu || "no consta"}. Si facturas con el programa, pregúntalo por escrito antes de contratar; la obligación para los usuarios llega antes del 6 de octubre de 2028.`,
     },
     {
       q: `¿Para quién es ${h.herramienta}?`,
@@ -117,11 +126,16 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           {[1, 3, 5, 10].map((n) => (
             <div key={n} className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
               <p className="text-xs uppercase tracking-wide text-neutral-500">{n} {n === 1 ? "profesional" : "profesionales"}</p>
-              <p className="font-display text-lg font-bold text-primary">{precioFmt(costeEquipo(h, n))}</p>
+              <p className="font-display text-lg font-bold text-primary">{costeEquipo(h, n) !== null ? precioFmt(costeEquipo(h, n)) : "Pedir presupuesto"}</p>
+              {detalleCoste(h, n) && <p className="text-xs text-neutral-500">Plan {detalleCoste(h, n)?.plan}</p>}
             </div>
           ))}
         </div>
-        <p className="px-6 pb-5 text-xs text-neutral-500">Estimación según modelo de cobro ({h.modelo_cobro}).</p>
+        <p className="px-6 pb-5 text-xs text-neutral-500">
+          Estimación por tramo de plan verificado en la web oficial el {h.fecha_fuente}
+          {h.planes_coste ? ` (${h.planes_coste.iva}, pago ${h.planes_coste.pago}). ${h.planes_coste.nota}.` : ": precio no publicado, hay que pedir presupuesto."}{" "}
+          <a href="/metodologia" className="font-medium text-primary hover:underline">Cómo calculamos</a>
+        </p>
         <div className="px-6 pb-6">
           <a
             href={`/go/${h.slug}`}

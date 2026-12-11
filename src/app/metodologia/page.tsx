@@ -71,20 +71,26 @@ export default function Metodologia() {
       <h2 className="mt-8 text-xl font-bold text-primary">Cómo calculamos el coste real</h2>
       <div className="mt-3 space-y-4 leading-relaxed text-neutral-700">
         <p>
-          El precio de entrada no es el coste de tu clínica. En los modelos por profesional
-          multiplicamos el precio de entrada por el número de profesionales; en modelos por plan o
-          por clínica lo mantenemos. Ejemplo: un programa de 19 €/mes por profesional cuesta
-          19 € con 1 profesional, 57 € con 3 y 95 € con 5; uno de 45 €/mes por clínica cuesta
-          45 € tengas el equipo que tengas. Puedes hacer el cálculo con tu equipo en la{" "}
+          El precio de entrada no es el coste de tu clínica, y casi nunca es «precio de entrada ×
+          profesionales». Para cada programa capturamos de su web oficial la escalera de planes
+          publicada —qué plan cubre 1, 3, 5 o 10 profesionales, cuántos incluye el precio base y
+          qué suplemento cobra por profesional, agenda o usuario adicional— y estimamos el coste
+          con el tramo que necesitarías. Ejemplo: un plan Clínica de 29 €/mes con 2 fisios y
+          4 € por fisio extra cuesta 33 € con 3 profesionales, no el triple del precio de entrada;
+          un plan de 45 €/mes por clínica con profesionales ilimitados cuesta 45 € tengas el
+          equipo que tengas. Si un fabricante no publica precio, o tu equipo supera su tramo
+          máximo publicado, mostramos «pedir presupuesto» en vez de inventar una cifra. Puedes
+          hacer el cálculo con tu equipo en la{" "}
           <Link href="/calculadora-precio" className="font-semibold text-primary underline">
             calculadora de coste real
           </Link>
           .
         </p>
         <p>
-          Es una estimación orientativa: los planes superiores, extras como WhatsApp o IA y el IVA
-          pueden cambiar el coste final. Confirma siempre el precio en la web oficial antes de
-          contratar.
+          Es una estimación orientativa verificada el 12 de diciembre de 2026, sin IVA salvo
+          indicación: los extras como WhatsApp, IA o módulos (por ejemplo, VeriFactu cuando se
+          vende aparte) pueden cambiar el coste final, y lo señalamos en cada ficha. Confirma
+          siempre el precio en la web oficial antes de contratar.
         </p>
       </div>
 

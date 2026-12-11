@@ -275,8 +275,10 @@ export default function WebsParaClinicas() {
       <section id="presupuesto" className="mt-10 scroll-mt-24 rounded-3xl border border-borde bg-white p-6">
         <h2 className="font-display text-2xl font-bold text-primary">Pide tu propuesta cerrada</h2>
         <p className="mt-2 leading-relaxed text-neutral-700">
-          Cuéntanos tu centro y tu especialidad. Te respondemos con paquete, precio cerrado y plazo
-          por escrito, sin compromiso y sin llamadas comerciales insistentes.
+          Cuéntanos tu centro y tu especialidad.{" "}
+          {process.env.NEXT_PUBLIC_CONTACTO_EMAIL
+            ? "Te respondemos con paquete, precio cerrado y plazo por escrito, sin compromiso y sin llamadas comerciales insistentes."
+            : "Estamos activando el canal de correo: el formulario deja tu solicitud redactada y lista para enviar en cuanto esté activo, sin que ningún dato salga de tu navegador."}
         </p>
         <FormularioPresupuesto />
       </section>

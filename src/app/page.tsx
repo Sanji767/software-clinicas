@@ -6,7 +6,7 @@ import ListaComparativa from "@/components/ListaComparativa";
 import BuscadorHero from "@/components/BuscadorHero";
 import SelloVerificacion from "@/components/SelloVerificacion";
 import Podio from "@/components/Podio";
-import { AVISO_PRECIOS, colorSector, herramientas, porSector, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, FECHA_VERIFICACION_TEXTO, herramientas, porSector, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -44,11 +44,11 @@ const FAQ = [
   },
   {
     q: "¿Qué es VeriFactu y lo necesito?",
-    a: "VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen registros verificables. Si tu clínica factura con software, el programa tendrá que adaptarse. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026) fijó la obligación para los usuarios el 6 de octubre de 2028, sustituyendo las fechas de 2027; está pendiente de convalidación parlamentaria, así que confirma siempre la vigente en la Agencia Tributaria.",
+    a: "VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen registros verificables. Si tu clínica factura con software, el programa tendrá que adaptarse. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026) fijó la obligación para los usuarios antes del 6 de octubre de 2028, sustituyendo las fechas de 2027; está pendiente de convalidación parlamentaria, así que confirma siempre la vigente en la Agencia Tributaria.",
   },
   {
     q: "¿Hay programas gratuitos para fisioterapia?",
-    a: "Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el 10 de diciembre de 2026. La mayoría ofrece pruebas gratuitas de 14 a 30 días.",
+    a: `Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el ${FECHA_VERIFICACION_TEXTO}. La mayoría ofrece pruebas gratuitas de 14 a 30 días.`,
   },
   {
     q: "¿Por qué confiar en este comparador y no en el del fabricante?",
@@ -243,7 +243,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Podio lista={fisio} />
+      <Podio lista={fisio} ambito="fisioterapia" />
 
       <section className="mb-10">
         <h2 className="mb-2 text-2xl font-bold text-primary">Comparativas destacadas</h2>
@@ -310,7 +310,7 @@ export default function Home() {
 
       <section className="mb-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
-        <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el 10 de diciembre de 2026.</p>
+        <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el {FECHA_VERIFICACION_TEXTO}.</p>
         <div className="mt-4 space-y-2">
           {escalera.map((h) => {
             const anual = (h.precio_desde ?? 0) * 12;

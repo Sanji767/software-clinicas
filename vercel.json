@@ -2,7 +2,7 @@
   "redirects": [
     {
       "source": "/go/agendapro",
-      "destination": "https://agendapro.com",
+      "destination": "https://agendapro.com/es-es",
       "statusCode": 302
     },
     {
@@ -12,17 +12,17 @@
     },
     {
       "source": "/go/archivex",
-      "destination": "https://archivex.io",
+      "destination": "https://archivex.io/precios",
       "statusCode": 302
     },
     {
       "source": "/go/byclinics",
-      "destination": "https://byclinics.com",
+      "destination": "https://byclinics.com/es/precios-app-gestion",
       "statusCode": 302
     },
     {
       "source": "/go/clinic-cloud",
-      "destination": "https://clinic-cloud.com",
+      "destination": "https://clinic-cloud.com/tarifas",
       "statusCode": 302
     },
     {
@@ -32,22 +32,22 @@
     },
     {
       "source": "/go/dentasys",
-      "destination": "https://dentasys.es",
+      "destination": "https://dentasys.es/es/precios",
       "statusCode": 302
     },
     {
       "source": "/go/docfav",
-      "destination": "https://pro.docfav.com",
+      "destination": "https://pro.docfav.com/tarifas",
       "statusCode": 302
     },
     {
       "source": "/go/doctoralia-pro",
-      "destination": "https://pro.doctoralia.es",
+      "destination": "https://pro.doctoralia.es/precios/para-especialistas",
       "statusCode": 302
     },
     {
       "source": "/go/dricloud",
-      "destination": "https://dricloud.com",
+      "destination": "https://dricloud.com/precios",
       "statusCode": 302
     },
     {
@@ -57,7 +57,7 @@
     },
     {
       "source": "/go/flowww",
-      "destination": "https://flowww.es",
+      "destination": "https://flowww.es/precios",
       "statusCode": 302
     },
     {
@@ -72,22 +72,22 @@
     },
     {
       "source": "/go/mn-program",
-      "destination": "https://mnprogram.com",
+      "destination": "https://mnprogram.com/software-clinicas",
       "statusCode": 302
     },
     {
       "source": "/go/nubimed",
-      "destination": "https://nubimed.com",
+      "destination": "https://nubimed.com/planes-precios",
       "statusCode": 302
     },
     {
       "source": "/go/proclinica",
-      "destination": "https://proclinica.es",
+      "destination": "https://proclinica.es/#precios",
       "statusCode": 302
     },
     {
       "source": "/go/profisio",
-      "destination": "https://profisio.es",
+      "destination": "https://profisio.es/precios",
       "statusCode": 302
     },
     {
@@ -97,27 +97,27 @@
     },
     {
       "source": "/go/psicogest",
-      "destination": "https://psicogest.es",
+      "destination": "https://psicogest.es/precios",
       "statusCode": 302
     },
     {
       "source": "/go/qclinicas-cloud",
-      "destination": "https://qclinicascloud.com",
+      "destination": "https://qclinicascloud.com/precios",
       "statusCode": 302
     },
     {
       "source": "/go/reasoning-physios",
-      "destination": "https://reasoningphysios.com",
+      "destination": "https://reasoningphysios.com/planes-y-precios",
       "statusCode": 302
     },
     {
       "source": "/go/sammy",
-      "destination": "https://getsammy.es",
+      "destination": "https://getsammy.es/pricing",
       "statusCode": 302
     },
     {
       "source": "/go/serenna",
-      "destination": "https://serenna.es",
+      "destination": "https://serenna.es/precios",
       "statusCode": 302
     },
     {
@@ -127,18 +127,28 @@
     },
     {
       "source": "/go/timp",
-      "destination": "https://timp.pro/",
+      "destination": "https://timp.pro/precios",
       "statusCode": 302
     },
     {
       "source": "/go/tufisio",
-      "destination": "https://pro.tufisio.com",
+      "destination": "https://pro.tufisio.com/demo-gratis-pro",
       "statusCode": 302
     },
     {
       "source": "/go/zeeclip",
-      "destination": "https://zeeclip.com/",
+      "destination": "https://zeeclip.com/planes",
       "statusCode": 302
+    },
+    {
+      "source": "/guias/software-fisioterapia-gratis",
+      "destination": "/software-fisioterapia-gratis",
+      "statusCode": 301
+    },
+    {
+      "source": "/sobre-nosotros",
+      "destination": "/quienes-somos",
+      "statusCode": 301
     }
   ]
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdBreadcrumb } from "@/lib/seo";
@@ -14,6 +15,12 @@ const MIGAS = [
   { nombre: "Aviso legal", ruta: "/aviso-legal" },
 ];
 
+// NOTA INTERNA (LSSI art. 10, no publicar datos inventados): falta la
+// identificación completa del titular (nombre/razón social, NIF, domicilio,
+// correo, datos registrales si aplica). Decisión pendiente de Mohamed;
+// borrador listo para rellenar en docs/BORRADOR-IDENTIFICACION-LSSI.md.
+// Al completarlo, sustituir el párrafo «Titular del sitio», añadir el
+// correo también en /contacto y /privacidad, y actualizar la fecha.
 export default function AvisoLegal() {
   return (
     <article className="mx-auto max-w-3xl">
@@ -21,19 +28,41 @@ export default function AvisoLegal() {
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Aviso legal</h1>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
-        <p className="text-sm text-neutral-500">Última actualización: 10 de diciembre de 2026.</p>
+        <p className="text-sm text-neutral-500">Última actualización: 12 de diciembre de 2026.</p>
         <h2 className="pt-2 text-xl font-bold text-primary">Titular del sitio</h2>
         <p>
           Este sitio web es un proyecto editorial independiente de comparación de software para clínicas y
-          fisioterapia en España. Para cualquier consulta puedes escribirnos desde la página de contacto.
+          fisioterapia en España. La identificación completa del titular se publicará en esta página en
+          cuanto esté cerrada. La página de{" "}
+          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link> explica el
+          estado actual de nuestro canal de correo; no publiques ni uses ninguna dirección de correo de
+          este dominio que no aparezca allí, porque podría no estar activa.
         </p>
         <h2 className="pt-2 text-xl font-bold text-primary">Objeto y carácter independiente</h2>
         <p>
           El sitio ofrece información comparativa sobre programas de gestión para clínicas, elaborada a
           partir de las webs oficiales de cada fabricante, con fecha de verificación en cada ficha. No
           vendemos software, no somos distribuidores de ningún fabricante y no aceptamos pago por mejorar
-          posiciones en las comparativas. Si en el futuro se incluyen enlaces de afiliado o contenidos
-          patrocinados, estarán señalados como tales.
+          posiciones en las comparativas. Hoy el comparador no genera ingresos: ni afiliación, ni
+          publicidad, ni posiciones patrocinadas. Si en el futuro se incluyen enlaces de afiliado o
+          contenidos patrocinados, estarán señalados como tales junto al enlace y no cambiarán el orden
+          de las comparativas.
+        </p>
+        <h2 className="pt-2 text-xl font-bold text-primary">Servicios de webs para clínicas</h2>
+        <p>
+          Además del comparador, ofrecemos un servicio de creación de webs para clínicas con paquetes y
+          precios publicados en{" "}
+          <Link href="/webs-para-clinicas" className="font-medium text-primary underline">/webs-para-clinicas</Link>{" "}
+          (precios sin IVA; el presupuesto cerrado se acuerda por escrito antes de empezar). Ese servicio
+          es independiente de las comparativas: contratarlo o no no afecta a la posición de ningún
+          programa, y ningún fabricante paga por aparecer en el comparador.
+        </p>
+        <h2 className="pt-2 text-xl font-bold text-primary">Correcciones</h2>
+        <p>
+          Si eres un fabricante y detectas un dato desactualizado o tu programa no está incluido, la
+          corrección y la inclusión son gratuitas y no dependen de ningún acuerdo comercial. Solo pedimos
+          la fuente oficial del dato. El procedimiento está en la página de{" "}
+          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link>.
         </p>
         <h2 className="pt-2 text-xl font-bold text-primary">Exactitud de la información</h2>
         <p>
@@ -54,6 +83,13 @@ export default function AvisoLegal() {
           Los enlaces a webs de fabricantes se ofrecen para que puedas verificar la información en la
           fuente. No nos hacemos responsables del contenido ni de las condiciones de contratación de esos
           sitios.
+        </p>
+        <h2 className="pt-2 text-xl font-bold text-primary">Privacidad y cookies</h2>
+        <p>
+          El tratamiento de datos personales se describe en la{" "}
+          <Link href="/privacidad" className="font-medium text-primary underline">política de privacidad</Link>{" "}
+          y el uso de cookies —hoy, ninguno— en la{" "}
+          <Link href="/cookies" className="font-medium text-primary underline">política de cookies</Link>.
         </p>
       </div>
     </article>

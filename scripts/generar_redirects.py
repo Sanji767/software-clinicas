@@ -17,9 +17,16 @@ lineas = [
     "# Generado por scripts/generar_redirects.py desde src/data/webs.json — no editar a mano.",
     "# Capa /go: salida a la web oficial de cada fabricante (302).",
 ]
+# Redirecciones permanentes de páginas fusionadas/renombradas (301).
+# Mantener coherentes con vercel.json y next.config.ts.
+MANUALES = [
+    "/guias/software-fisioterapia-gratis /software-fisioterapia-gratis 301",
+    "/sobre-nosotros /quienes-somos 301",
+]
 for slug in sorted(webs):
     lineas.append(f"/go/{slug} {webs[slug]} 302")
 
+lineas += ["", "# Páginas fusionadas/renombradas (301)."] + MANUALES
 salida = RAIZ / "public/_redirects"
 salida.write_text("\n".join(lineas) + "\n", encoding="utf-8")
 print(f"{salida}: {len(webs)} redirecciones")

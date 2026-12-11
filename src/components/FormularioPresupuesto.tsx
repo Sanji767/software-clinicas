@@ -128,7 +128,9 @@ export default function FormularioPresupuesto() {
           Pedir propuesta cerrada
         </button>
         <p className="mt-2 text-xs leading-relaxed text-neutral-500">
-          Sin compromiso: te respondemos con paquete, precio cerrado y plazo por escrito antes de que decidas nada.
+          {EMAIL
+            ? "Sin compromiso: te respondemos con paquete, precio cerrado y plazo por escrito antes de que decidas nada."
+            : "Sin compromiso. Estamos activando el canal de correo: al enviar, tu solicitud quedará redactada y lista para copiar, sin que ningún dato salga de tu navegador."}
         </p>
       </div>
       {listo && (

@@ -43,7 +43,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
     },
     {
       q: "¿Necesito que mi software cumpla VeriFactu?",
-      a: "Si facturas con un programa informático, ese programa tendrá que generar registros de facturación verificables conforme a VeriFactu. La normativa publicada en el BOE fijó la obligación el 1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos, y Hacienda anunció después un aplazamiento hacia octubre de 2028. Confirma la fecha vigente en la Agencia Tributaria y pide al fabricante que te confirme por escrito su adaptación.",
+      a: "Si facturas con un programa informático, ese programa tendrá que generar registros de facturación verificables conforme a VeriFactu. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026, pendiente de convalidación parlamentaria) fijó la obligación para los usuarios antes del 6 de octubre de 2028, la misma fecha para sociedades y autónomos, sustituyendo las de enero y julio de 2027. Confirma la fecha vigente en la Agencia Tributaria y pide al fabricante su declaración responsable por escrito.",
     },
     {
       q: "¿Es mejor pagar por profesional, por plan o por clínica?",
@@ -126,9 +126,9 @@ export default function GuiaElegirSoftwareFisioterapia() {
           </li>
           <li>
             <strong>VeriFactu y TicketBAI.</strong> {conVerifactu} de los {fisio.length} programas
-            declaran compatibilidad con VeriFactu. La normativa publicada en el BOE fijó la obligación el
-            1 de enero de 2027 para sociedades y el 1 de julio de 2027 para autónomos, y Hacienda anunció
-            después un aplazamiento hacia octubre de 2028. Sin alarmismo: pide al fabricante confirmación
+            declaran compatibilidad con VeriFactu. El Real Decreto-ley 43/2026 (BOE del 25 de noviembre
+            de 2026, pendiente de convalidación) fijó la obligación para los usuarios antes del 6 de
+            octubre de 2028, sustituyendo las fechas de 2027. Sin alarmismo: pide al fabricante confirmación
             escrita de su adaptación y confirma la fecha vigente en la Agencia Tributaria. En el País
             Vasco, el equivalente es TicketBAI. Lo explicamos en detalle en{" "}
             <Link href="/verifactu-clinicas" className="font-medium text-primary hover:underline">
@@ -152,18 +152,19 @@ export default function GuiaElegirSoftwareFisioterapia() {
           {ejProfesional && (
             <li>
               <strong>Por profesional</strong> (ejemplo: {ejProfesional.herramienta}, desde{" "}
-              {precioFmt(ejProfesional.precio_desde)}): el coste crece con tu equipo. Con 3 profesionales
-              la estimación sería {precioFmt(costeEquipo(ejProfesional, 3))} y con 5,{" "}
-              {precioFmt(costeEquipo(ejProfesional, 5))}. Barato para empezar en solitario; revísalo si
-              vas a contratar.
+              {precioFmt(ejProfesional.precio_desde)}): no pagas el precio de entrada multiplicado,
+              sino el tramo que cubre a tu equipo. Con 3 profesionales la estimación sería{" "}
+              {precioFmt(costeEquipo(ejProfesional, 3))} y con 5, {precioFmt(costeEquipo(ejProfesional, 5))}.
+              Barato para empezar en solitario; revísalo si vas a contratar.
             </li>
           )}
           {ejPlan && (
             <li>
               <strong>Por plan</strong> (ejemplo: {ejPlan.herramienta}, desde{" "}
-              {precioFmt(ejPlan.precio_desde)}): pagas por un paquete de funciones, no por persona. La
-              estimación se mantiene en {precioFmt(costeEquipo(ejPlan, 3))} con 3 profesionales, pero los
-              planes superiores pueden ser necesarios para desbloquear funciones.
+              {precioFmt(ejPlan.precio_desde)}): pagas por un paquete de funciones y de tamaño de
+              equipo. Con 3 profesionales pasarías al plan de clínica y la estimación sería{" "}
+              {precioFmt(costeEquipo(ejPlan, 3))}; los planes superiores pueden ser necesarios para
+              desbloquear funciones.
             </li>
           )}
           {ejClinica && (

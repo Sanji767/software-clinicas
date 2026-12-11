@@ -1,9 +1,10 @@
 import { z } from "zod";
 import data from "@/data/herramientas.json";
 import historialData from "@/data/historial-precios.json";
-import { costeEquipo as costeEquipoPuro } from "@/lib/coste";
+import { costeEquipo as costeEquipoPuro, detalleCoste as detalleCostePuro, type PlanesCoste } from "@/lib/coste";
 
-export { costeEquipoPuro as costeEquipo };
+export { costeEquipoPuro as costeEquipo, detalleCostePuro as detalleCoste };
+export type { PlanesCoste };
 
 const HerramientaSchema = z.object({
   herramienta: z.string().min(1),
@@ -36,6 +37,28 @@ const HerramientaSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de fuente inválida")
     .refine((f) => f <= new Date().toISOString().slice(0, 10), "La fecha de fuente no puede ser futura"),
+  // Escalera de planes verificada en la web oficial (re-auditoría
+  // 2026-12-12): única fuente para el coste por tamaño de equipo.
+  planes_coste: z
+    .object({
+      unidad: z.string().min(1),
+      iva: z.string().min(1),
+      pago: z.string().min(1),
+      nota: z.string().min(1),
+      tramos: z
+        .array(
+          z.object({
+            plan: z.string().min(1),
+            precio: z.number().positive(),
+            desde: z.number().int().min(1),
+            hasta: z.number().int().min(1).nullable(),
+            incluidos: z.number().int().min(0),
+            extra_por_profesional: z.number().min(0),
+          })
+        )
+        .min(1),
+    })
+    .nullable(),
   programa_afiliado: z.string(),
   notas: z.string(),
 });
@@ -74,6 +97,7 @@ export interface Herramienta {
   ia: string;
   fuente_secundaria: string;
   fecha_fuente: string;
+  planes_coste: PlanesCoste | null;
   programa_afiliado: string;
   notas: string;
 }
@@ -204,5 +228,19 @@ export function numFunciones(h: Herramienta): number {
   return [h.verifactu, h.ticketbai, h.whatsapp, h.cita_online, h.historia_clinica, h.bonos, h.multicentro, h.ia].filter((v) => esSi(v)).length;
 }
 
+/** Fecha de la última verificación de precios, derivada de los datos:
+ *  nunca hardcodear esta fecha en plantillas (quedaba caducada). */
+export const FECHA_VERIFICACION_ISO = herramientas.reduce(
+  (max, h) => (h.fecha_fuente > max ? h.fecha_fuente : max),
+  "",
+);
+export const FECHA_VERIFICACION_TEXTO = fechaFmt(FECHA_VERIFICACION_ISO);
+
+/** Detalle tras el «Si» inicial de un campo de datos («Si add-on de pago»
+ *  -> «add-on de pago»); "" si el campo es solo «Si». Evita «Sí: Si». */
+export function detalleSi(valor: string): string {
+  return valor.trim().replace(/^(si|sí)\b[\s:,( -]*/i, "").replace(/\)\s*$/, "").trim();
+}
+
 export const AVISO_PRECIOS =
-  "Precios orientativos recopilados de fuentes públicas entre octubre y noviembre de 2026, sin IVA salvo indicación. Verifica siempre el precio y las condiciones actuales en la web oficial de cada fabricante antes de contratar.";
+  `Precios verificados en la web oficial de cada fabricante el ${FECHA_VERIFICACION_TEXTO}, sin IVA salvo indicación. El coste por equipo es una estimación según el tramo de plan que necesitarías; verifica siempre el precio y las condiciones actuales en la web oficial antes de contratar. Cómo calculamos: /metodologia.`;

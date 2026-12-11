@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
+import { FECHA_VERIFICACION_TEXTO } from "@/lib/herramientas";
 import BarraMovil from "@/components/BarraMovil";
 import Analitica from "@/components/Analitica";
 import "./globals.css";
@@ -16,13 +17,13 @@ export const metadata: Metadata = {
   },
   description:
     "Compara precios reales por tamaño de equipo, VeriFactu, WhatsApp y cita online de los principales programas de gestión para clínicas y fisioterapia en España.",
+  // Sin title/description aquí: og:title y og:description se derivan del
+  // title y la description de cada página (antes todas compartían el
+  // mismo texto genérico al compartir enlaces).
   openGraph: {
     type: "website",
     locale: "es_ES",
     siteName: "ClinicaSoftware.es",
-    title: "Comparador independiente de software para clínicas y fisioterapia en España",
-    description:
-      "Precios verificados en la web oficial de cada fabricante, coste real por equipo y comparaciones X vs Y sin posiciones pagadas.",
   },
   twitter: { card: "summary" },
   robots: { index: true, follow: true },
@@ -93,12 +94,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
             <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs">
-              <p>Precios verificados en webs oficiales el 10 de diciembre de 2026.</p>
+              <p>Precios verificados en webs oficiales el {FECHA_VERIFICACION_TEXTO}.</p>
               <nav className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Legal">
                 <Link href="/quienes-somos" className="inline-flex min-h-11 items-center py-1 hover:text-white">Quiénes somos</Link>
                 <Link href="/contacto" className="inline-flex min-h-11 items-center py-1 hover:text-white">Contacto</Link>
                 <Link href="/aviso-legal" className="inline-flex min-h-11 items-center py-1 hover:text-white">Aviso legal</Link>
                 <Link href="/privacidad" className="inline-flex min-h-11 items-center py-1 hover:text-white">Privacidad</Link>
+                <Link href="/cookies" className="inline-flex min-h-11 items-center py-1 hover:text-white">Cookies</Link>
               </nav>
               <p>28 programas · Comparaciones con análisis propio · Sin posiciones pagadas</p>
             </div>

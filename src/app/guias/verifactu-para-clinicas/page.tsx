@@ -8,7 +8,7 @@ import { FECHA_VERIFICACION, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software",
   description:
-    "Guía independiente de VeriFactu para clínicas y fisioterapeutas: obligación el 6 de octubre de 2028 (Real Decreto-ley 43/2026), modalidades, declaración responsable, TicketBAI y qué programas lo declaran según su web oficial.",
+    "Guía independiente de VeriFactu para clínicas y fisioterapeutas: obligación antes del 6 de octubre de 2028 (Real Decreto-ley 43/2026), modalidades, declaración responsable, TicketBAI y qué programas lo declaran según su web oficial.",
   alternates: { canonical: "/guias/verifactu-para-clinicas" },
 };
 
@@ -35,7 +35,7 @@ export default function GuiaVerifactuParaClinicas() {
   const faq = [
     {
       q: "¿Cuándo es obligatorio VeriFactu para una clínica?",
-      a: "Para los usuarios (clínicas y autónomos), el 6 de octubre de 2028, según el Real Decreto-ley 43/2026 publicado en el BOE el 25 de noviembre de 2026. Es la misma fecha para sociedades y autónomos y sustituye a las de enero y julio de 2027. Como todo real decreto-ley, está pendiente de convalidación parlamentaria: confirma siempre la fecha vigente en la Agencia Tributaria.",
+      a: "Para los usuarios (clínicas y autónomos), antes del 6 de octubre de 2028, según el Real Decreto-ley 43/2026 publicado en el BOE el 25 de noviembre de 2026. Es la misma fecha para sociedades y autónomos y sustituye a las de enero y julio de 2027. Como todo real decreto-ley, está pendiente de convalidación parlamentaria: confirma siempre la fecha vigente en la Agencia Tributaria.",
     },
     {
       q: "¿Tengo que enviar cada factura a Hacienda?",

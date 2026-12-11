@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import TarjetaHerramienta from "@/components/TarjetaHerramienta";
-import { esSi, numFunciones, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { esSi, FECHA_VERIFICACION_TEXTO, numFunciones, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 type Filtro = "todas" | "precio" | "gratis" | "verifactu" | "baratas";
 
@@ -135,7 +135,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
         <section className="mt-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
           <h2 className="text-xl font-bold text-primary">Coste anual de entrada, de un vistazo</h2>
           <p className="mt-1 text-sm text-neutral-500">
-            Precio de entrada × 12 meses, sin IVA salvo indicación en la ficha. Verificado el 10 de diciembre de 2026.
+            Precio de entrada × 12 meses, sin IVA salvo indicación en la ficha. Verificado el {FECHA_VERIFICACION_TEXTO}.
           </p>
           <div className="mt-5 space-y-3">
             {[...conPrecio]

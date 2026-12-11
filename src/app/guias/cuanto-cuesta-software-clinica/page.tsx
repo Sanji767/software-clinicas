@@ -51,7 +51,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
   const faq = [
     {
       q: "¿Cuánto cuesta al mes un software de gestión para una clínica pequeña?",
-      a: `Entre los ${conPrecio.length} programas con precio público verificado el ${FECHA_VERIFICACION}, el precio de entrada va de ${precioFmt(precioMin)} (${masBarata?.herramienta}) a ${precioFmt(precioMax)} (${masCara?.herramienta}). Para una clínica de un solo profesional, la estimación mensual coincide con el precio de entrada en la mayoría de modelos; con equipos de 3 o 5 profesionales, los modelos por profesional multiplican ese importe.`,
+      a: `Entre los ${conPrecio.length} programas con precio público verificado el ${FECHA_VERIFICACION}, el precio de entrada va de ${precioFmt(precioMin)} (${masBarata?.herramienta}) a ${precioFmt(precioMax)} (${masCara?.herramienta}). Para una clínica de un solo profesional, la estimación mensual coincide con el precio de entrada en la mayoría de modelos; con equipos de 3 o 5 profesionales, el coste depende del tramo de plan que cubra a tu equipo o del suplemento por profesional adicional que publique cada fabricante.`,
     },
     {
       q: "¿Por qué el precio de entrada no es lo que voy a pagar?",

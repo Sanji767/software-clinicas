@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { costeEquipo, esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { costeEquipo, detalleCoste, esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 interface Fila {
   etiqueta: string;
@@ -17,7 +17,7 @@ function filasDe(a: Herramienta, b: Herramienta): Fila[] {
   const si = (x: string, y: string) => esSi(x) && !esSi(y);
   return [
     { etiqueta: "Precio de entrada", va: precioFmt(a.precio_desde), vb: precioFmt(b.precio_desde), ganaA: precio(a, b), ganaB: precio(b, a) },
-    { etiqueta: "Coste estimado · 3 profesionales", va: precioFmt(costeEquipo(a, 3)), vb: precioFmt(costeEquipo(b, 3)), ganaA: (costeEquipo(a, 3) ?? Infinity) < (costeEquipo(b, 3) ?? Infinity), ganaB: (costeEquipo(b, 3) ?? Infinity) < (costeEquipo(a, 3) ?? Infinity) },
+    { etiqueta: "Coste estimado · 3 profesionales (tramo de plan)", va: detalleCoste(a, 3) ? `${precioFmt(costeEquipo(a, 3))} · ${detalleCoste(a, 3)?.plan}` : "Pedir presupuesto", vb: detalleCoste(b, 3) ? `${precioFmt(costeEquipo(b, 3))} · ${detalleCoste(b, 3)?.plan}` : "Pedir presupuesto", ganaA: (costeEquipo(a, 3) ?? Infinity) < (costeEquipo(b, 3) ?? Infinity), ganaB: (costeEquipo(b, 3) ?? Infinity) < (costeEquipo(a, 3) ?? Infinity) },
     { etiqueta: "Modelo de cobro", va: a.modelo_cobro, vb: b.modelo_cobro, ganaA: false, ganaB: false },
     { etiqueta: "Plan gratis", va: a.plan_gratis, vb: b.plan_gratis, ganaA: si(a.plan_gratis, b.plan_gratis), ganaB: si(b.plan_gratis, a.plan_gratis) },
     { etiqueta: "Prueba gratuita", va: a.prueba_gratis, vb: b.prueba_gratis, ganaA: false, ganaB: false },

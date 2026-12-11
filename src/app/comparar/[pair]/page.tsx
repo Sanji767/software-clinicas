@@ -5,7 +5,7 @@ import analisisPares from "@/data/analisis-pares.json";
 import ComparativaVs from "@/components/ComparativaVs";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, herramientas, porSlug, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, herramientas, porSlug, precioFmt, type Herramienta } from "@/lib/herramientas";
 import { jsonLdBreadcrumb } from "@/lib/seo";
 
 function parsePair(pair: string): [Herramienta, Herramienta] | null {
@@ -58,9 +58,14 @@ function Cabecera({ h }: { h: Herramienta }) {
       <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-neutral-500 sm:text-xs">{h.sector_principal}</p>
       <p className="mt-3 font-display text-lg font-bold text-neutral-900 sm:text-2xl">{precioFmt(h.precio_desde)}</p>
       <p className="text-[11px] text-neutral-500 sm:text-xs">{h.modelo_cobro}</p>
-      <Link href={`/herramienta/${h.slug}`} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid sm:px-5">
-        Ver ficha
-      </Link>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid sm:px-5">
+          Ver ficha
+        </Link>
+        <a href={`/go/${h.slug}`} target="_blank" rel="noopener" aria-label={`Visitar la web oficial de ${h.herramienta} (enlace directo, sin afiliación)`} className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary sm:px-5">
+          Web oficial ↗
+        </a>
+      </div>
     </div>
   );
 }
@@ -95,8 +100,8 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
         {a.herramienta} vs {b.herramienta}: ¿cuál encaja con tu clínica?
       </h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">
-        Comparación independiente con precios verificados en la web oficial de cada fabricante el 6 de
-        diciembre de 2026. Ningún fabricante paga por salir mejor en esta página.
+        Comparación independiente con precios verificados en la web oficial de cada fabricante el{" "}
+        {FECHA_VERIFICACION_TEXTO}. Ningún fabricante paga por salir mejor en esta página.
       </p>
       <div className="relative mt-6 grid grid-cols-2 gap-3 sm:gap-4">
         <Cabecera h={a} />

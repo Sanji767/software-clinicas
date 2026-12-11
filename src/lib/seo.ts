@@ -1,8 +1,8 @@
-import type { Herramienta } from "@/lib/herramientas";
+import { FECHA_VERIFICACION_ISO, type Herramienta } from "@/lib/herramientas";
 
 export const SITE_URL = "https://clinicasoftware.es";
 export const SITE_NAME = "ClinicaSoftware.es";
-export const FECHA_VERIFICACION = "2026-12-06";
+export const FECHA_VERIFICACION = FECHA_VERIFICACION_ISO;
 
 export function jsonLdWebsite() {
   return {
@@ -13,6 +13,35 @@ export function jsonLdWebsite() {
     inLanguage: "es-ES",
     description:
       "Comparador independiente de software de gestión para clínicas y fisioterapia en España, con precios verificados en la web oficial de cada fabricante.",
+  };
+}
+
+// Offer veraz e igual a la tarjeta: precio_desde es el precio de entrada
+// MENSUAL del fabricante (el mismo «Desde X €/mes» de la tarjeta), no un
+// precio de venta nuestro — no vendemos software. Sin Offer si el
+// fabricante no publica precio; nunca ratings inventados.
+function ofertaDe(h: Herramienta) {
+  if (h.precio_desde === null) return {};
+  const iva = h.planes_coste?.iva;
+  return {
+    offers: {
+      "@type": "Offer",
+      price: h.precio_desde,
+      priceCurrency: "EUR",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: h.precio_desde,
+        priceCurrency: "EUR",
+        unitText: "mes",
+        billingDuration: "P1M",
+        ...(iva === "IVA incluido"
+          ? { valueAddedTaxIncluded: true }
+          : iva === "sin IVA"
+            ? { valueAddedTaxIncluded: false }
+            : {}),
+      },
+      description: `Precio de entrada mensual del fabricante, verificado el ${FECHA_VERIFICACION} en su web oficial: ${h.precio_texto}. ClinicaSoftware.es no vende este programa.`,
+    },
   };
 }
 
@@ -32,16 +61,7 @@ export function jsonLdItemList(nombre: string, lista: Herramienta[], ruta: strin
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: `${SITE_URL}/herramienta/${h.slug}`,
-        ...(h.precio_desde !== null
-          ? {
-              offers: {
-                "@type": "Offer",
-                price: h.precio_desde,
-                priceCurrency: "EUR",
-                description: `Precio de entrada verificado el ${FECHA_VERIFICACION}: ${h.precio_texto}`,
-              },
-            }
-          : {}),
+        ...ofertaDe(h),
       },
     })),
   };
@@ -67,7 +87,7 @@ export function jsonLdBreadcrumb(migas: { nombre: string; ruta: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: m.nombre,
-      item: `${SITE_URL}${m.ruta}`,
+      item: m.ruta === "/" ? SITE_URL : `${SITE_URL}${m.ruta}`,
     })),
   };
 }
@@ -81,15 +101,6 @@ export function jsonLdFicha(h: Herramienta) {
     operatingSystem: "Web",
     url: `${SITE_URL}/herramienta/${h.slug}`,
     ...(h.empresa ? { author: { "@type": "Organization", name: h.empresa } } : {}),
-    ...(h.precio_desde !== null
-      ? {
-          offers: {
-            "@type": "Offer",
-            price: h.precio_desde,
-            priceCurrency: "EUR",
-            description: `Precio de entrada verificado el ${FECHA_VERIFICACION}: ${h.precio_texto}`,
-          },
-        }
-      : {}),
+    ...ofertaDe(h),
   };
 }

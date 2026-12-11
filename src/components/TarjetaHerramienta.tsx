@@ -110,6 +110,9 @@ export default function TarjetaHerramienta({
         <Link href={`/alternativas/${h.slug}`} aria-label={`Comparar ${h.herramienta} con sus alternativas`} className="flex min-h-11 items-center rounded-full px-4 py-3 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
           Comparar
         </Link>
+        <a href={`/go/${h.slug}`} target="_blank" rel="noopener" aria-label={`Visitar la web oficial de ${h.herramienta} (enlace directo, sin afiliación)`} className="flex min-h-11 items-center rounded-full px-4 py-3 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
+          Web oficial ↗
+        </a>
       </div>
       <div className="mt-3"><SelloVerificacion fecha={h.fecha_fuente} /></div>
     </article>

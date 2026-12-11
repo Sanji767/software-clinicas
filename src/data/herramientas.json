@@ -6,9 +6,9 @@
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Clínicas pequeñas",
     "precio_desde_eur_mes_sin_iva": "19",
-    "precio_texto": "Gratis 10 reservas/mes; Autónomo 19 €/mes sin IVA; Clínica desde 29 €/mes + 4 €/fisio extra; WhatsApp add-on +4 € fijo + 5 €/fisio",
+    "precio_texto": "Gratis 10 reservas/mes; Autónomo 19 €/mes sin IVA (1 fisio); Clínica 29 €/mes con 2 fisios a 49 € con 7 (+4 €/fisio); >7 Enterprise a medida; WhatsApp add-on aparte",
     "modelo_cobro": "Por plan + por profesional",
-    "plan_gratis": "Si",
+    "plan_gratis": "Si (gratis con 10 reservas/mes)",
     "prueba_gratis": "14 días sin tarjeta",
     "verifactu": "Si",
     "ticketbai": "No publicado",
@@ -19,11 +19,35 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial serenna.es/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "serenna",
-    "precio_desde": 19.0
+    "precio_desde": 19.0,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "WhatsApp opcional aparte; >7 fisios: Enterprise a medida",
+      "tramos": [
+        {
+          "plan": "Autónomo",
+          "precio": 19,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica",
+          "precio": 29,
+          "desde": 2,
+          "hasta": 7,
+          "incluidos": 2,
+          "extra_por_profesional": 4
+        }
+      ]
+    }
   },
   {
     "herramienta": "TUFISIO",
@@ -32,7 +56,7 @@
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "14.95",
-    "precio_texto": "Fisio Pro 14,95 €/mes sin IVA; Clínica Pro 39,95 €/mes",
+    "precio_texto": "Fisio Pro 14,95 €/mes sin IVA (1 fisio); Fisio Premium 29,95; Clínica Pro 39,95 €/mes (varios profesionales, sin máximo publicado); Clínica Premium 64,95; anual −10%",
     "modelo_cobro": "Por plan",
     "plan_gratis": "No",
     "prueba_gratis": "Prueba gratis (duración no indicada en web oficial)",
@@ -45,11 +69,35 @@
     "multicentro": "No publicado",
     "ia": "Transcripción IA de pago",
     "fuente_secundaria": "Web oficial pro.tufisio.com/demo-gratis-pro",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06; TicketBAI confirmado en web oficial",
     "slug": "tufisio",
-    "precio_desde": 14.95
+    "precio_desde": 14.95,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Clínica Pro sin máximo de profesionales publicado: estimación plana; anual −10%",
+      "tramos": [
+        {
+          "plan": "Fisio Pro",
+          "precio": 14.95,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica Pro",
+          "precio": 39.95,
+          "desde": 2,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Profisio",
@@ -71,11 +119,35 @@
     "multicentro": "Si",
     "ia": "No",
     "fuente_secundaria": "Web oficial profisio.es/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06; VeriFactu incluido según web oficial",
     "slug": "profisio",
-    "precio_desde": 19.99
+    "precio_desde": 19.99,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Centro: 29,99 € por el centro + 9,99 € por cada profesional invitado",
+      "tramos": [
+        {
+          "plan": "Profesional",
+          "precio": 19.99,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Centro",
+          "precio": 29.99,
+          "desde": 2,
+          "hasta": null,
+          "incluidos": 0,
+          "extra_por_profesional": 9.99
+        }
+      ]
+    }
   },
   {
     "herramienta": "Tactivo",
@@ -97,11 +169,27 @@
     "multicentro": "Si",
     "ia": "IA notas por voz",
     "fuente_secundaria": "Web oficial tactivo.es",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "tactivo",
-    "precio_desde": 45.0
+    "precio_desde": 45.0,
+    "planes_coste": {
+      "unidad": "clínica",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Profesionales ilimitados",
+      "tramos": [
+        {
+          "plan": "Plan único",
+          "precio": 45,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "iFisia",
@@ -110,7 +198,7 @@
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "",
-    "precio_texto": "Precio no publicado en la web oficial (verificado 2026-12-06); la página de precios no muestra cifra, pedir demo",
+    "precio_texto": "Precio no publicado en la web oficial (verificado 2026-12-12); la página de precios no muestra cifra, pedir demo",
     "modelo_cobro": "No confirmado en web oficial",
     "plan_gratis": "No",
     "prueba_gratis": "No publicado (demo/contacto)",
@@ -123,11 +211,12 @@
     "multicentro": "No publicado",
     "ia": "No",
     "fuente_secundaria": "Web oficial ifisia.com/precios-ifisia",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "El precio provisional de terceros (34,95) NO se pudo confirmar en web oficial 2026-12-06; no publicar cifra hasta confirmarla",
     "slug": "ifisia",
-    "precio_desde": null
+    "precio_desde": null,
+    "planes_coste": null
   },
   {
     "herramienta": "Fibbel",
@@ -136,7 +225,7 @@
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "24.99",
-    "precio_texto": "24,99 €/mes + IVA con pago anual (39,99 mes a mes); Clínica 34,99 anual / 49,99 mensual",
+    "precio_texto": "Fisio 24,99 €/mes + IVA con pago anual (1 fisio; 39,99 mes a mes); Clínica 34,99 anual / 49,99 mensual (hasta 10 fisios + 2 administrativos)",
     "modelo_cobro": "Por plan",
     "plan_gratis": "No",
     "prueba_gratis": "15 días sin tarjeta",
@@ -149,11 +238,35 @@
     "multicentro": "No publicado",
     "ia": "Si anunciado",
     "fuente_secundaria": "Web oficial fibbel.net",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "fibbel",
-    "precio_desde": 24.99
+    "precio_desde": 24.99,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "anual",
+      "nota": "Clínica incluye hasta 10 fisios + 2 administrativos; mes a mes más caro",
+      "tramos": [
+        {
+          "plan": "Fisio",
+          "precio": 24.99,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica",
+          "precio": 34.99,
+          "desde": 2,
+          "hasta": 10,
+          "incluidos": 10,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Docfav",
@@ -175,11 +288,27 @@
     "multicentro": "No publicado",
     "ia": "No publicado",
     "fuente_secundaria": "Web oficial pro.docfav.com/tarifas",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "docfav",
-    "precio_desde": 33.25
+    "precio_desde": 33.25,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "anual",
+      "nota": "Mensual: 39,90 € + 10 €/profesional adicional",
+      "tramos": [
+        {
+          "plan": "Plan único",
+          "precio": 33.25,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 1,
+          "extra_por_profesional": 8.33
+        }
+      ]
+    }
   },
   {
     "herramienta": "Reasoning Physios",
@@ -201,11 +330,27 @@
     "multicentro": "No publicado",
     "ia": "Si",
     "fuente_secundaria": "Web oficial reasoningphysios.com/planes-y-precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "CORREGIDO 2026-12-06: la web oficial muestra 39 €/mes (el provisional 33 era de terceros)",
     "slug": "reasoning-physios",
-    "precio_desde": 39.0
+    "precio_desde": 39.0,
+    "planes_coste": {
+      "unidad": "usuario",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Módulo VeriFactu/TicketBAI +7 €/mes no incluido en la estimación",
+      "tramos": [
+        {
+          "plan": "Profesional",
+          "precio": 39,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 2,
+          "extra_por_profesional": 5
+        }
+      ]
+    }
   },
   {
     "herramienta": "Clinic Cloud",
@@ -214,7 +359,7 @@
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Dental; fisio; psicología; estética; médica",
     "precio_desde_eur_mes_sin_iva": "29",
-    "precio_texto": "Mini 29 €/mes + IVA (1 agenda); Pro 49 (3 agendas); Max 79 (5 agendas); agenda extra +10 €",
+    "precio_texto": "Mini 29 €/mes + IVA (1 agenda); Pro 49 (3 agendas incluidas, límite 5); Max 79 (5 agendas incluidas); agenda extra +10 €",
     "modelo_cobro": "Por plan/agendas",
     "plan_gratis": "No",
     "prueba_gratis": "Sin tarjeta, sin permanencia (días de prueba no publicados)",
@@ -227,11 +372,43 @@
     "multicentro": "Si",
     "ia": "Noa Notes de pago",
     "fuente_secundaria": "Web oficial clinic-cloud.com/tarifas",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner (grupo Doctoralia)",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "clinic-cloud",
-    "precio_desde": 29.0
+    "precio_desde": 29.0,
+    "planes_coste": {
+      "unidad": "agenda",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Supuesto: 1 agenda por profesional; agenda extra +10 € hasta el límite del plan",
+      "tramos": [
+        {
+          "plan": "Mini",
+          "precio": 29,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Pro",
+          "precio": 49,
+          "desde": 2,
+          "hasta": 5,
+          "incluidos": 3,
+          "extra_por_profesional": 10
+        },
+        {
+          "plan": "Max",
+          "precio": 79,
+          "desde": 6,
+          "hasta": null,
+          "incluidos": 5,
+          "extra_por_profesional": 10
+        }
+      ]
+    }
   },
   {
     "herramienta": "Nubimed",
@@ -253,11 +430,27 @@
     "multicentro": "Multicentro a consultar",
     "ia": "Transcripción voz",
     "fuente_secundaria": "Web oficial nubimed.com/planes-precios (actualizada 4 Dic 2026)",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "CORREGIDO 2026-12-06: subida oficial a 30,60/55,60 (antes 27,40/50,10 de terceros)",
     "slug": "nubimed",
-    "precio_desde": 30.6
+    "precio_desde": 30.6,
+    "planes_coste": {
+      "unidad": "usuario con agenda",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Lite sin VeriFactu: VeriFactu solo en Premium (55,60 € + 5,70 €/usuario extra)",
+      "tramos": [
+        {
+          "plan": "Lite",
+          "precio": 30.6,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 1,
+          "extra_por_profesional": 2.7
+        }
+      ]
+    }
   },
   {
     "herramienta": "DriCloud",
@@ -266,7 +459,7 @@
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "20+ especialidades; dental producto aparte",
     "precio_desde_eur_mes_sin_iva": "42",
-    "precio_texto": "Esencial 42 €/mes impuestos incluidos pago anual (510 €/año); Solo 92; Clínica 129; Centro Médico 249; Grandes 497",
+    "precio_texto": "Esencial 42 €/mes impuestos incluidos pago anual (1 profesional); Solo 92 (1 usuario); Clínica 129 (1–3 usuarios); Centro Médico 249 (4–30); Grandes 497 (31–50)",
     "modelo_cobro": "Por plan",
     "plan_gratis": "No",
     "prueba_gratis": "Demo online",
@@ -279,11 +472,43 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial dricloud.com/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06; corrección: sin WhatsApp para pacientes según web oficial",
     "slug": "dricloud",
-    "precio_desde": 42.0
+    "precio_desde": 42.0,
+    "planes_coste": {
+      "unidad": "usuario",
+      "iva": "IVA incluido",
+      "pago": "anual",
+      "nota": "Clínica 1–3 usuarios (4º/5º con suplemento no publicado); desde 4 usamos Centro Médico verificado",
+      "tramos": [
+        {
+          "plan": "Esencial",
+          "precio": 42,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica",
+          "precio": 129,
+          "desde": 2,
+          "hasta": 3,
+          "incluidos": 3,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Centro Médico",
+          "precio": 249,
+          "desde": 4,
+          "hasta": 30,
+          "incluidos": 30,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Qclinicas Cloud",
@@ -294,10 +519,10 @@
     "precio_desde_eur_mes_sin_iva": "12.90",
     "precio_texto": "Free 0 € para siempre (1 profesional, 500 pacientes); Premium 12,90 €/mes impuestos no incluidos + 9,90 por profesional extra",
     "modelo_cobro": "Por profesional",
-    "plan_gratis": "Si",
+    "plan_gratis": "Si (Free para siempre: 1 profesional y 500 pacientes)",
     "prueba_gratis": "Plan Free permanente",
-    "verifactu": "Si homologado VERI*FACTU",
-    "ticketbai": "Si software garante TicketBAI",
+    "verifactu": "Si, según el fabricante («homologado VERI*FACTU»; no existe homologación de la AEAT)",
+    "ticketbai": "Si (software garante TicketBAI, según el fabricante)",
     "whatsapp": "Si recordatorios en Free y Premium",
     "cita_online": "Si",
     "historia_clinica": "Si",
@@ -305,11 +530,27 @@
     "multicentro": "Si",
     "ia": "Asistente diagnóstico",
     "fuente_secundaria": "Web oficial qclinicascloud.com/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "qclinicas-cloud",
-    "precio_desde": 12.9
+    "precio_desde": 12.9,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Plan Free 0 € (1 profesional, límites de pacientes/firmas) no usado en la estimación",
+      "tramos": [
+        {
+          "plan": "Premium",
+          "precio": 12.9,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 1,
+          "extra_por_profesional": 9.9
+        }
+      ]
+    }
   },
   {
     "herramienta": "Archivex",
@@ -318,7 +559,7 @@
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Fisio; psicología; nutrición; podología; logopedia; estética; dermatología",
     "precio_desde_eur_mes_sin_iva": "60",
-    "precio_texto": "S 60 €/mes + IVA (1 usuario); M 90 (5); L 120 (10); usuario extra +10",
+    "precio_texto": "S 60 €/mes + IVA (1 usuario); M 90 (hasta 5); L 120 (hasta 10); licencia por centro",
     "modelo_cobro": "Por usuarios/licencia por centro",
     "plan_gratis": "No",
     "prueba_gratis": "7 días según blog oficial",
@@ -331,11 +572,43 @@
     "multicentro": "No (1 licencia/centro)",
     "ia": "Archi transcribe voz",
     "fuente_secundaria": "Web oficial archivex.io/precios y contrato de licenciamiento",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en fuentes oficiales 2026-12-06",
     "slug": "archivex",
-    "precio_desde": 60.0
+    "precio_desde": 60.0,
+    "planes_coste": {
+      "unidad": "usuario/centro",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Licencia por centro",
+      "tramos": [
+        {
+          "plan": "S",
+          "precio": 60,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "M",
+          "precio": 90,
+          "desde": 2,
+          "hasta": 5,
+          "incluidos": 5,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "L",
+          "precio": 120,
+          "desde": 6,
+          "hasta": 10,
+          "incluidos": 10,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Clinni",
@@ -357,11 +630,27 @@
     "multicentro": "Si",
     "ia": "Resúmenes conversaciones",
     "fuente_secundaria": "Web oficial clinni.com",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "clinni",
-    "precio_desde": 17.95
+    "precio_desde": 17.95,
+    "planes_coste": {
+      "unidad": "centro",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Precio único; límite de usuarios no publicado en la web oficial",
+      "tramos": [
+        {
+          "plan": "Plan único",
+          "precio": 17.95,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "byclinics",
@@ -383,11 +672,43 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial byclinics.com/es/precios-app-gestion",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio NUEVO verificado en web oficial 2026-12-06 (antes sin precio publicado)",
     "slug": "byclinics",
-    "precio_desde": 29.0
+    "precio_desde": 29.0,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Pago anual más barato (24/49/74 €/mes); >10: a medida",
+      "tramos": [
+        {
+          "plan": "Básico",
+          "precio": 29,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Avanzado",
+          "precio": 59,
+          "desde": 2,
+          "hasta": 4,
+          "incluidos": 4,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Pro",
+          "precio": 89,
+          "desde": 5,
+          "hasta": 10,
+          "incluidos": 10,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "PROCLINICA",
@@ -409,11 +730,27 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial proclinica.es/#precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio NUEVO verificado en web oficial 2026-12-06 (antes sin precio publicado)",
     "slug": "proclinica",
-    "precio_desde": 29.15
+    "precio_desde": 29.15,
+    "planes_coste": {
+      "unidad": "usuario",
+      "iva": "IVA incluido",
+      "pago": "anual",
+      "nota": "Mes a mes 34,99 €; TicketBAI +5,99 €/mes aparte",
+      "tramos": [
+        {
+          "plan": "Pro",
+          "precio": 29.15,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 2,
+          "extra_por_profesional": 4.99
+        }
+      ]
+    }
   },
   {
     "herramienta": "Flowww",
@@ -435,11 +772,27 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial flowww.es/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "flowww",
-    "precio_desde": 69.0
+    "precio_desde": 69.0,
+    "planes_coste": {
+      "unidad": "clínica",
+      "iva": "sin IVA",
+      "pago": "anual",
+      "nota": "Usuarios ilimitados por clínica",
+      "tramos": [
+        {
+          "plan": "Boss",
+          "precio": 69,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Gesden",
@@ -448,7 +801,7 @@
     "sector_principal": "Dental",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "",
-    "precio_texto": "Precio no publicado en web oficial (verificado 2026-12-06): versiones Easy/Profesional/Multicentro solo con solicitar información",
+    "precio_texto": "Precio no publicado en web oficial (verificado 2026-12-12): versiones Easy/Profesional/Multicentro solo con solicitar información",
     "modelo_cobro": "Por versión según usuarios",
     "plan_gratis": "No",
     "prueba_gratis": "Solicitar información",
@@ -461,11 +814,12 @@
     "multicentro": "Si multicentro",
     "ia": "dentIA radiografías",
     "fuente_secundaria": "Web oficial infomedsoftware.com Gesden One",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - grupo grande Henry Schein",
     "notas": "Confirmado sin precio público en web oficial 2026-12-06; terceros citan desde 75 € sin verificar",
     "slug": "gesden",
-    "precio_desde": null
+    "precio_desde": null,
+    "planes_coste": null
   },
   {
     "herramienta": "Dentasys",
@@ -487,11 +841,27 @@
     "multicentro": "No publicado",
     "ia": "Dasy IA presupuestos",
     "fuente_secundaria": "Web oficial dentasys.es/es/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado 2026-12-06; CORRECCIÓN: VeriFactu aún no disponible según web oficial",
     "slug": "dentasys",
-    "precio_desde": 80.0
+    "precio_desde": 80.0,
+    "planes_coste": {
+      "unidad": "clínica",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Usuarios ilimitados; anual 70 €/mes",
+      "tramos": [
+        {
+          "plan": "Licencia PRO",
+          "precio": 80,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "Doctoralia Pro",
@@ -513,11 +883,27 @@
     "multicentro": "Si",
     "ia": "Noa Notes +30",
     "fuente_secundaria": "Web oficial pro.doctoralia.es/precios/para-especialistas",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - grupo Docplanner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "doctoralia-pro",
-    "precio_desde": 89.0
+    "precio_desde": 89.0,
+    "planes_coste": {
+      "unidad": "especialista",
+      "iva": "sin IVA",
+      "pago": "anual",
+      "nota": "Precio por especialista; coste para equipos/clínicas no publicado en la página oficial",
+      "tramos": [
+        {
+          "plan": "Starter",
+          "precio": 89,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "PsicoGest",
@@ -526,7 +912,7 @@
     "sector_principal": "Psicología",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "9.99",
-    "precio_texto": "Básico 9,99 €/mes + IVA; Intermedio 19,99; Avanzado 29,99; Centro 29,99 + 9,99 por profesional extra",
+    "precio_texto": "Básico 9,99 €/mes + IVA (1 profesional); Intermedio 19,99; Avanzado 29,99; Centro 29,99 + 9,99 por profesional adicional",
     "modelo_cobro": "Por plan + por profesional",
     "plan_gratis": "No",
     "prueba_gratis": "10 días sin tarjeta",
@@ -539,11 +925,35 @@
     "multicentro": "Si centro",
     "ia": "Si",
     "fuente_secundaria": "Web oficial psicogest.es/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "psicogest",
-    "precio_desde": 9.99
+    "precio_desde": 9.99,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Centro: 29,99 € + 9,99 € por profesional adicional (titular incluida)",
+      "tramos": [
+        {
+          "plan": "Básico",
+          "precio": 9.99,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Centro",
+          "precio": 29.99,
+          "desde": 2,
+          "hasta": null,
+          "incluidos": 1,
+          "extra_por_profesional": 9.99
+        }
+      ]
+    }
   },
   {
     "herramienta": "Sammy",
@@ -565,11 +975,27 @@
     "multicentro": "Si",
     "ia": "IA extras",
     "fuente_secundaria": "Web oficial getsammy.es/pricing (precios actualizados 4 Dic 2026)",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio confirmado en web oficial 2026-12-06",
     "slug": "sammy",
-    "precio_desde": 45.0
+    "precio_desde": 45.0,
+    "planes_coste": {
+      "unidad": "centro",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Profesionales ilimitados por centro",
+      "tramos": [
+        {
+          "plan": "SOTA",
+          "precio": 45,
+          "desde": 1,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "AgendaPro",
@@ -578,7 +1004,7 @@
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Reservas clínicas y negocios",
     "precio_desde_eur_mes_sin_iva": "",
-    "precio_texto": "Precio no verificado en web oficial localizada (verificado 2026-12-06): presencia en España confirmada, terceros citan desde 10 €/mes sin verificar",
+    "precio_texto": "Precio no verificado en web oficial localizada (verificado 2026-12-12): presencia en España confirmada, terceros citan desde 10 €/mes sin verificar",
     "modelo_cobro": "No verificado en web oficial",
     "plan_gratis": "No",
     "prueba_gratis": "Prueba gratuita sin duración publicada",
@@ -591,11 +1017,12 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial agendapro.com/es-es",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - verificar programa",
     "notas": "Sin precio verificado en web oficial 2026-12-06; no publicar cifra de terceros",
     "slug": "agendapro",
-    "precio_desde": null
+    "precio_desde": null,
+    "planes_coste": null
   },
   {
     "herramienta": "MN Program",
@@ -604,7 +1031,7 @@
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Clínicas",
     "precio_desde_eur_mes_sin_iva": "",
-    "precio_texto": "Sin precio cerrado por plan en web oficial (verificado 2026-12-06): solo «desde 1 € al día»",
+    "precio_texto": "Sin precio cerrado por plan en web oficial (verificado 2026-12-12): solo «desde 1 € al día»",
     "modelo_cobro": "Por plan (Advance/Premium/Enterprise) sin importes",
     "plan_gratis": "No",
     "prueba_gratis": "No mencionado en página oficial",
@@ -617,11 +1044,12 @@
     "multicentro": "No publicado",
     "ia": "Si",
     "fuente_secundaria": "Web oficial mnprogram.com/software-clinicas",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Confirmado sin precio cerrado en web oficial 2026-12-06",
     "slug": "mn-program",
-    "precio_desde": null
+    "precio_desde": null,
+    "planes_coste": null
   },
   {
     "herramienta": "Proodoos",
@@ -643,11 +1071,51 @@
     "multicentro": "No publicado",
     "ia": "Si (recepcionista IA Vera)",
     "fuente_secundaria": "Web oficial proodoos.com",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio y funciones verificados en web oficial 2026-12-06",
     "slug": "proodoos",
-    "precio_desde": 19.0
+    "precio_desde": 19.0,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Evolución 5+ ilimitado",
+      "tramos": [
+        {
+          "plan": "Mini",
+          "precio": 19,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Esencial",
+          "precio": 35,
+          "desde": 2,
+          "hasta": 2,
+          "incluidos": 2,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Profesional",
+          "precio": 50,
+          "desde": 3,
+          "hasta": 4,
+          "incluidos": 4,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Evolución",
+          "precio": 75,
+          "desde": 5,
+          "hasta": null,
+          "incluidos": 999,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "AI.FISIO",
@@ -669,11 +1137,43 @@
     "multicentro": "Declarado en FAQ (sin detalle)",
     "ia": "Si (LAYA)",
     "fuente_secundaria": "Web oficial aifisio.com",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio y funciones verificados en web oficial 2026-12-06",
     "slug": "ai-fisio",
-    "precio_desde": 29.0
+    "precio_desde": 29.0,
+    "planes_coste": {
+      "unidad": "profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Sin plan publicado para más de 5 fisios",
+      "tramos": [
+        {
+          "plan": "Individual",
+          "precio": 29,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica",
+          "precio": 69,
+          "desde": 2,
+          "hasta": 3,
+          "incluidos": 3,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Clínica Plus",
+          "precio": 99,
+          "desde": 4,
+          "hasta": 5,
+          "incluidos": 5,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "ZeeClip",
@@ -682,7 +1182,7 @@
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Psicología, spas, peluquería",
     "precio_desde_eur_mes_sin_iva": "25.90",
-    "precio_texto": "Bronze 25,90 €/mes sin IVA (19,90 €/mes con pago anual); Silver 49,95 €; Gold 79,95 €; Diamond 99,95 €; facturación VeriFactu/TicketBAI +8 €/mes; recordatorios WhatsApp +20/25 €/mes",
+    "precio_texto": "Bronze 25,90 €/mes sin IVA (19,90 €/mes con pago anual, 1 usuario simultáneo); Silver 59,95 € mensual / 49,95 € anual (2 usuarios); Gold 89,95 / 73,95 (6 usuarios, 3 centros); Diamond 109,95 / 89,95 (6 usuarios, 6 centros); facturación VeriFactu/TicketBAI +8 €/mes",
     "modelo_cobro": "Por plan (usuarios, citas y centros)",
     "plan_gratis": "No",
     "prueba_gratis": "Demo (sin prueba publicada)",
@@ -695,11 +1195,43 @@
     "multicentro": "Si desde Gold (3 centros)",
     "ia": "Si (recepcionista IA en Diamond)",
     "fuente_secundaria": "Web oficial zeeclip.com/planes",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio y funciones verificados en web oficial 2026-12-06",
     "slug": "zeeclip",
-    "precio_desde": 25.9
+    "precio_desde": 25.9,
+    "planes_coste": {
+      "unidad": "usuario simultáneo",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Supuesto: 1 usuario simultáneo por profesional; facturación VeriFactu/TicketBAI +8 €/mes no incluida; anual −20% aprox.",
+      "tramos": [
+        {
+          "plan": "Bronze",
+          "precio": 25.9,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Silver",
+          "precio": 59.95,
+          "desde": 2,
+          "hasta": 2,
+          "incluidos": 2,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Gold",
+          "precio": 89.95,
+          "desde": 3,
+          "hasta": 6,
+          "incluidos": 6,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   },
   {
     "herramienta": "TIMP",
@@ -721,10 +1253,50 @@
     "multicentro": "Si",
     "ia": "Si",
     "fuente_secundaria": "Web oficial timp.pro/precios",
-    "fecha_fuente": "2026-12-10",
+    "fecha_fuente": "2026-12-12",
     "programa_afiliado": "Desconocido - contactar partner",
     "notas": "Precio y funciones verificados en web oficial 2026-12-06",
     "slug": "timp",
-    "precio_desde": 50.0
+    "precio_desde": 50.0,
+    "planes_coste": {
+      "unidad": "centro/profesional",
+      "iva": "sin IVA",
+      "pago": "mensual",
+      "nota": "Por centro; descuentos por contratación semestral/anual no aplicados",
+      "tramos": [
+        {
+          "plan": "Starter",
+          "precio": 50,
+          "desde": 1,
+          "hasta": 1,
+          "incluidos": 1,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Basic",
+          "precio": 85,
+          "desde": 2,
+          "hasta": 3,
+          "incluidos": 3,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Pro",
+          "precio": 130,
+          "desde": 4,
+          "hasta": 10,
+          "incluidos": 10,
+          "extra_por_profesional": 0
+        },
+        {
+          "plan": "Premium",
+          "precio": 170,
+          "desde": 11,
+          "hasta": 15,
+          "incluidos": 15,
+          "extra_por_profesional": 0
+        }
+      ]
+    }
   }
 ]

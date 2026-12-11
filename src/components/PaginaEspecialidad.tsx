@@ -3,7 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
 import Podio from "@/components/Podio";
-import { AVISO_PRECIOS, esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { AVISO_PRECIOS, detalleSi, esSi, FECHA_VERIFICACION_TEXTO, precioFmt, type Herramienta } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdItemList } from "@/lib/seo";
 
 function faqsDe(sector: string, lista: Herramienta[]) {
@@ -15,19 +15,19 @@ function faqsDe(sector: string, lista: Herramienta[]) {
     {
       q: `¿Cuánto cuesta un software para ${sector.toLowerCase()}?`,
       a: barato
-        ? `El precio de entrada verificado más bajo de esta comparativa es ${barato.herramienta}, desde ${precioFmt(barato.precio_desde)} (${barato.modelo_cobro.toLowerCase()}). El coste real depende de tu equipo: usa la calculadora para estimar 1, 3 o 5 profesionales. Precios verificados en la web oficial de cada fabricante el 10 de diciembre de 2026.`
+        ? `El precio de entrada verificado más bajo de esta comparativa es ${barato.herramienta}, desde ${precioFmt(barato.precio_desde)} (${barato.modelo_cobro.toLowerCase()}). El coste real depende de tu equipo: usa la calculadora para estimar 1, 3 o 5 profesionales. Precios verificados en la web oficial de cada fabricante el ${FECHA_VERIFICACION_TEXTO}.`
         : "En esta categoría ningún fabricante publica su precio de forma abierta: hay que pedir presupuesto. Lo indicamos en cada ficha en lugar de mostrar estimaciones de terceros.",
     },
     {
       q: `¿Qué programas para ${sector.toLowerCase()} declaran VeriFactu?`,
       a: verifactu.length
-        ? `Según sus webs oficiales verificadas el 10 de diciembre de 2026: ${verifactu.map((h) => h.herramienta).join(", ")}. Confirma siempre la compatibilidad vigente antes de contratar, porque las fechas de obligación han cambiado antes.`
-        : "Ninguno de los programas de esta lista declara compatibilidad con VeriFactu en su web oficial a fecha de verificación (10 de diciembre de 2026). Pregúntalo antes de contratar.",
+        ? `Según sus webs oficiales verificadas el ${FECHA_VERIFICACION_TEXTO}: ${verifactu.map((h) => h.herramienta).join(", ")}. Confirma siempre la compatibilidad vigente antes de contratar, porque las fechas de obligación han cambiado antes.`
+        : "Ninguno de los programas de esta lista declara compatibilidad con VeriFactu en su web oficial a fecha de verificación (${FECHA_VERIFICACION_TEXTO}). Pregúntalo antes de contratar.",
     },
     {
       q: `¿Hay opciones gratuitas para ${sector.toLowerCase()}?`,
       a: gratis.length
-        ? `Sí: ${gratis.map((h) => `${h.herramienta} (${h.plan_gratis})`).join("; ")}. El resto ofrece pruebas gratuitas, normalmente de 14 a 30 días.`
+        ? `Sí: ${gratis.map((h) => `${h.herramienta}${detalleSi(h.plan_gratis) ? ` (${detalleSi(h.plan_gratis)})` : ""}`).join("; ")}. El resto ofrece pruebas gratuitas, normalmente de 14 a 30 días.`
         : "No hay planes gratuitos permanentes en esta categoría según las webs oficiales verificadas; la mayoría ofrece prueba gratuita de 14 a 30 días.",
     },
   ];
@@ -61,7 +61,7 @@ export default function PaginaEspecialidad({
       <h1 className="text-3xl font-bold tracking-tight text-primary">{titulo}</h1>
       <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">{intro}</p>
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
-        Última verificación de precios: 10 de diciembre de 2026 · {lista.length} programas
+        Última verificación de precios: {FECHA_VERIFICACION_TEXTO} · {lista.length} programas
       </p>
       <nav aria-label="Índice de esta página" className="mt-5 flex flex-wrap gap-2">
         {[
@@ -81,7 +81,7 @@ export default function PaginaEspecialidad({
       </nav>
       <div className="mt-6">
         <div id="respuesta-corta" className="scroll-mt-28">
-          <Podio lista={lista} />
+          <Podio lista={lista} ambito={sector.toLowerCase()} />
         </div>
         <div id="comparativa" className="scroll-mt-28">
           <ListaComparativa lista={lista} />
