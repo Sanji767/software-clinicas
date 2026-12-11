@@ -72,7 +72,7 @@ export default function BuscadorHero({ entradas }: { entradas: EntradaBuscador[]
           }}
           onFocus={() => setAbierto(true)}
           onBlur={() => window.setTimeout(() => setAbierto(false), 150)}
-          placeholder="Busca un programa o especialidad"
+          placeholder="Programa o especialidad"
           autoComplete="off"
           className="min-h-11 min-w-0 flex-1 rounded-full bg-transparent px-4 text-base text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
         />
