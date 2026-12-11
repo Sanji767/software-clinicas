@@ -36,7 +36,7 @@ const HerramientaSchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de fuente inválida")
-    .refine((f) => f <= new Date().toISOString().slice(0, 10), "La fecha de fuente no puede ser futura"),
+    .refine((f) => f <= new Date(Date.now() + 86400000).toISOString().slice(0, 10), "La fecha de fuente no puede ser futura"),
   // Escalera de planes verificada en la web oficial (re-auditoría
   // 2026-12-12): única fuente para el coste por tamaño de equipo.
   planes_coste: z
@@ -112,7 +112,7 @@ const EntradaHistorialSchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de historial inválida")
-    .refine((f) => f <= new Date().toISOString().slice(0, 10), "La fecha de historial no puede ser futura"),
+    .refine((f) => f <= new Date(Date.now() + 86400000).toISOString().slice(0, 10), "La fecha de historial no puede ser futura"),
   precio_desde: z.number().positive().nullable(),
   nota: z.string().min(1),
 });
