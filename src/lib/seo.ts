@@ -1,7 +1,7 @@
 import type { Herramienta } from "@/lib/herramientas";
 
 export const SITE_URL = "https://clinicasoftware.es";
-export const SITE_NAME = "SoftwareClínicas";
+export const SITE_NAME = "ClinicaSoftware.es";
 export const FECHA_VERIFICACION = "2026-12-06";
 
 export function jsonLdWebsite() {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
 import Header from "@/components/Header";
+import BarraMovil from "@/components/BarraMovil";
 import Analitica from "@/components/Analitica";
 import "./globals.css";
 
@@ -11,14 +12,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://clinicasoftware.es"),
   title: {
     default: "Comparador independiente de software para clínicas y fisioterapia en España",
-    template: "%s | SoftwareClínicas",
+    template: "%s | ClinicaSoftware.es",
   },
   description:
     "Compara precios reales por tamaño de equipo, VeriFactu, WhatsApp y cita online de los principales programas de gestión para clínicas y fisioterapia en España.",
   openGraph: {
     type: "website",
     locale: "es_ES",
-    siteName: "SoftwareClínicas",
+    siteName: "ClinicaSoftware.es",
     title: "Comparador independiente de software para clínicas y fisioterapia en España",
     description:
       "Precios verificados en la web oficial de cada fabricante, coste real por equipo y comparaciones X vs Y sin posiciones pagadas.",
@@ -40,16 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Analitica />
         <Header />
         <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 pb-24 focus:outline-none md:pb-10">{children}</main>
-        <div className="fixed inset-x-0 bottom-0 z-10 border-t border-borde bg-white/95 px-4 py-2 backdrop-blur md:hidden">
-          <div className="mx-auto flex max-w-md gap-2">
-            <Link href="/software-fisioterapia" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-primary px-3 py-2.5 text-center text-sm font-semibold text-white">
-              Comparar fisio
-            </Link>
-            <Link href="/calculadora-precio" className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-primary/30 px-3 py-2.5 text-center text-sm font-semibold text-primary">
-              Calculadora
-            </Link>
-          </div>
-        </div>
+        <BarraMovil />
         <footer className="bg-primary">
           <div className="mx-auto max-w-6xl px-4 pt-10 pb-24 text-sm leading-relaxed text-primary-light md:pb-10">
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
@@ -60,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                       <path d="M3 12h4l2.5-6 4 12L16 12h5" />
                     </svg>
                   </span>
-                  SoftwareClínicas
+                  ClinicaSoftware.es
                 </p>
                 <p className="mt-3 max-w-md">
                   Comparador independiente de software para clínicas y fisioterapia en España. No vendemos

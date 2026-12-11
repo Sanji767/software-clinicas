@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
+import SelloVerificacion from "@/components/SelloVerificacion";
 import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
@@ -110,6 +111,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           <p className="text-sm font-medium text-primary-light">Precio de entrada</p>
           <p className="mt-1 font-display text-4xl font-bold">{precioFmt(h.precio_desde)}</p>
           <p className="mt-2 text-sm text-white/90">{h.precio_texto}</p>
+          <div className="mt-3"><SelloVerificacion fecha={h.fecha_fuente} variante="claro" /></div>
         </div>
         <div className="grid grid-cols-2 gap-2 p-6 text-sm text-neutral-700 sm:grid-cols-4">
           {[1, 3, 5, 10].map((n) => (

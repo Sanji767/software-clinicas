@@ -5,7 +5,7 @@ import { jsonLdBreadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
-  description: "Aviso legal de SoftwareClínicas, comparador independiente de software para clínicas y fisioterapia en España.",
+  description: "Aviso legal de ClinicaSoftware.es, comparador independiente de software para clínicas y fisioterapia en España.",
   alternates: { canonical: "/aviso-legal" },
 };
 

@@ -3,8 +3,10 @@ import Link from "next/link";
 import logos from "@/data/logos.json";
 import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
+import BuscadorHero from "@/components/BuscadorHero";
+import SelloVerificacion from "@/components/SelloVerificacion";
 import Podio from "@/components/Podio";
-import { AVISO_PRECIOS, colorSector, herramientas, porSector } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, herramientas, porSector, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -79,13 +81,40 @@ export default function Home() {
       paresDestacados.push({ a, b, ruta });
     }
   }
+  const CHIPS = [
+    { nombre: "Fisioterapia", href: "/software-fisioterapia" },
+    { nombre: "Clínicas", href: "/software-clinicas" },
+    { nombre: "Psicología", href: "/software-psicologia" },
+    { nombre: "Nutrición", href: "/software-nutricion" },
+    { nombre: "Podología", href: "/software-podologia" },
+    { nombre: "Plan gratis", href: "/software-fisioterapia-gratis" },
+    { nombre: "VeriFactu", href: "/verifactu-clinicas" },
+  ];
+  const entradasBuscador = [
+    ...herramientas.map((h) => ({
+      nombre: h.herramienta,
+      detalle: h.sector_principal,
+      href: `/herramienta/${h.slug}`,
+    })),
+    ...ESPECIALIDADES.map((e) => ({ nombre: e.nombre, detalle: "Especialidad", href: e.href })),
+    { nombre: "VeriFactu", detalle: "Facturación verificable", href: "/verifactu-clinicas" },
+    { nombre: "Calculadora de coste real", detalle: "Por tamaño de equipo", href: "/calculadora-precio" },
+  ];
+  const panelPrecios = [
+    { slug: "tufisio", nota: "WhatsApp y TicketBAI declarados" },
+    { slug: "serenna", nota: "Plan gratis: 10 reservas/mes" },
+    { slug: "proodoos", nota: "WhatsApp desde el plan Esencial (35 €)" },
+  ]
+    .map(({ slug, nota }) => ({ h: porSlug(slug), nota }))
+    .filter((x): x is { h: NonNullable<typeof x.h>; nota: string } => Boolean(x.h));
   return (
     <div>
       <JsonLd datos={jsonLdWebsite()} />
       <JsonLd datos={jsonLdFaq(FAQ)} />
-      <section className="relative mb-10 overflow-hidden rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-6 py-14 text-center text-white shadow-lg">
+      <section id="buscador" className="relative mb-10 rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-5 py-10 text-white shadow-lg sm:px-8 sm:py-12">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden>
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.12]"
+          className="absolute inset-0 opacity-[0.12]"
           style={{
             backgroundImage:
               "linear-gradient(to right, rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.5) 1px, transparent 1px)",
@@ -94,39 +123,82 @@ export default function Home() {
             WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 75%)",
           }}
         />
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/25 blur-2xl" />
-        <p className="relative mx-auto mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-primary-light">
-          Independiente · Precios verificados el 10 de diciembre de 2026
-        </p>
-        <h1 className="relative mx-auto max-w-3xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          El comparador independiente de software para clínicas y fisioterapia
-        </h1>
-        <p className="relative mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
-          Los fabricantes se ponen primeros en sus propias comparativas. Aquí comparamos {herramientas.length}{" "}
-          programas con el coste real según el tamaño de tu equipo, VeriFactu verificado en la web oficial de
-          cada uno y sin vender posiciones.
-        </p>
-        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/software-fisioterapia" className="inline-flex min-h-11 items-center rounded-full bg-acento px-7 py-3 font-semibold text-primary shadow transition hover:brightness-110">
-            Comparar software de fisioterapia
-          </Link>
-          <Link href="/calculadora-precio" className="rounded-full border border-white/40 bg-white/10 px-7 py-3 font-semibold text-white transition hover:bg-white/20">
-            Calcular mi coste real
-          </Link>
+        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
+        <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-acento/25 blur-2xl" />
         </div>
-        <div className="relative mx-auto mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center">
-          <div className="rounded-2xl bg-white/10 px-2 py-3">
-            <p className="font-display text-2xl font-bold">{herramientas.length}</p>
-            <p className="text-[11px] uppercase tracking-wide text-primary-light">programas comparados</p>
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1.15fr_1fr]">
+          <div className="min-w-0">
+            <p className="mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary-light">
+              Independiente · Sin posiciones pagadas
+            </p>
+            <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+              Encuentra el software de tu clínica sin pagar de más
+            </h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">
+              {herramientas.length} programas comparados con precio oficial verificado, coste por equipo y
+              VeriFactu comprobado en la web de cada fabricante.
+            </p>
+            <div className="mt-6 max-w-xl">
+              <BuscadorHero entradas={entradasBuscador} />
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {CHIPS.map((c) => (
+                <Link
+                  key={c.href}
+                  href={c.href}
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
+                >
+                  {c.nombre}
+                </Link>
+              ))}
+            </div>
+            <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 text-center">
+              <div className="rounded-2xl bg-white/10 px-2 py-3">
+                <p className="font-display text-2xl font-bold">{herramientas.length}</p>
+                <p className="text-[11px] uppercase tracking-wide text-primary-light">programas comparados</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 px-2 py-3">
+                <p className="font-display text-2xl font-bold">{conPrecio}</p>
+                <p className="text-[11px] uppercase tracking-wide text-primary-light">precios públicos verificados</p>
+              </div>
+              <div className="rounded-2xl bg-white/10 px-2 py-3">
+                <p className="font-display text-2xl font-bold">{conVerifactu}</p>
+                <p className="text-[11px] uppercase tracking-wide text-primary-light">declaran VeriFactu</p>
+              </div>
+            </div>
           </div>
-          <div className="rounded-2xl bg-white/10 px-2 py-3">
-            <p className="font-display text-2xl font-bold">{conPrecio}</p>
-            <p className="text-[11px] uppercase tracking-wide text-primary-light">precios públicos verificados</p>
-          </div>
-          <div className="rounded-2xl bg-white/10 px-2 py-3">
-            <p className="font-display text-2xl font-bold">{conVerifactu}</p>
-            <p className="text-[11px] uppercase tracking-wide text-primary-light">declaran VeriFactu</p>
+          <div className="min-w-0 rounded-3xl bg-white p-5 text-neutral-900 shadow-xl sm:p-6">
+            <h2 className="font-display text-lg font-bold text-primary">Precio de entrada verificado</h2>
+            <p className="mt-0.5 text-sm text-neutral-500">Fisioterapia · sin IVA salvo indicación</p>
+            <ul className="mt-3 divide-y divide-neutral-100">
+              {panelPrecios.map(({ h, nota }) => (
+                <li key={h.slug}>
+                  <Link
+                    href={`/herramienta/${h.slug}`}
+                    className="flex min-h-11 items-center justify-between gap-3 py-3 transition hover:opacity-80"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-display font-bold text-neutral-900">{h.herramienta}</span>
+                      <span className="block truncate text-sm text-neutral-500">{nota}</span>
+                    </span>
+                    <span className="shrink-0 text-right font-display text-xl font-bold text-primary">
+                      {precioFmt(h.precio_desde)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 rounded-2xl bg-fondo-suave p-4">
+              <SelloVerificacion fecha={panelPrecios[0].h.fecha_fuente} variante="destacado" />
+              <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+                Cada precio se comprueba en la web oficial del fabricante, con fecha. El coste de tu equipo
+                se calcula aparte, según su modelo de cobro:{" "}
+                <Link href="/calculadora-precio" className="font-semibold text-primary-text underline">
+                  calculadora de coste real
+                </Link>
+                .
+              </p>
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import logos from "@/data/logos.json";
+import SelloVerificacion from "@/components/SelloVerificacion";
 import { colorSector, esSi, idealPara, iniciales, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 const LOGOS = logos as Record<string, string>;
@@ -110,7 +111,7 @@ export default function TarjetaHerramienta({
           Comparar
         </Link>
       </div>
-      <p className="mt-3 text-[11px] text-neutral-500">Precio verificado en web oficial · {h.fecha_fuente}</p>
+      <div className="mt-3"><SelloVerificacion fecha={h.fecha_fuente} /></div>
     </article>
   );
 }

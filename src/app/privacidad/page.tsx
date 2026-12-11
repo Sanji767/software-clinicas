@@ -5,7 +5,7 @@ import { jsonLdBreadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
-  description: "Política de privacidad de SoftwareClínicas: qué datos recogemos, para qué y cómo ejercer tus derechos.",
+  description: "Política de privacidad de ClinicaSoftware.es: qué datos recogemos, para qué y cómo ejercer tus derechos.",
   alternates: { canonical: "/privacidad" },
 };
 

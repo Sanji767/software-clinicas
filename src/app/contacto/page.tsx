@@ -5,7 +5,7 @@ import { jsonLdBreadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Contacta con SoftwareClínicas: correcciones de datos, programas no incluidos y propuestas de colaboración.",
+  description: "Contacta con ClinicaSoftware.es: correcciones de datos, programas no incluidos y propuestas de colaboración.",
   alternates: { canonical: "/contacto" },
 };
 

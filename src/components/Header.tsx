@@ -48,10 +48,10 @@ export default function Header() {
       </div>
       <div className="border-b border-borde bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="SoftwareClínicas, inicio">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5" aria-label="ClinicaSoftware.es, inicio">
             <LogoMarca />
             <span className="font-display text-lg font-bold tracking-tight text-primary">
-              Software<span className="text-primary-mid">Clínicas</span>
+              Clinica<span className="text-primary-mid">Software</span>.es
             </span>
           </Link>
           <nav className="hidden items-center gap-1 text-sm font-medium text-neutral-600 md:flex" aria-label="Principal">
@@ -76,6 +76,16 @@ export default function Header() {
               Calculadora de precio
             </Link>
           </nav>
+          <Link
+            href="/#buscador"
+            aria-label="Buscar programas o especialidades"
+            className="ml-auto flex h-11 w-11 items-center justify-center rounded-xl text-primary ring-1 ring-neutral-200 transition hover:bg-fondo-suave md:ml-2"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.8-3.8" />
+            </svg>
+          </Link>
           <button
             ref={botonMenu}
             type="button"

@@ -6,7 +6,7 @@ import { jsonLdBreadcrumb } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Quiénes somos: un comparador independiente, sin posiciones pagadas",
-  description: "Quién está detrás de SoftwareClínicas, cómo verificamos precios y funciones en las webs oficiales y por qué ningún fabricante puede pagar por aparecer primero.",
+  description: "Quién está detrás de ClinicaSoftware.es, cómo verificamos precios y funciones en las webs oficiales y por qué ningún fabricante puede pagar por aparecer primero.",
   alternates: { canonical: "/quienes-somos" },
 };
 
@@ -23,7 +23,7 @@ export default function QuienesSomos() {
       <h1 className="text-3xl font-bold tracking-tight text-primary">Quiénes somos</h1>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
-          SoftwareClínicas es un comparador independiente de software para clínicas y fisioterapia en
+          ClinicaSoftware.es es un comparador independiente de software para clínicas y fisioterapia en
           España. Nació de una observación sencilla: cuando buscas "el mejor software de fisioterapia",
           casi todo lo que encuentras lo han publicado los propios fabricantes, poniéndose primeros y con
           precios estimados de la competencia.

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Ejemplo de web para una clínica de fisioterapia (demostración)",
   description:
-    "Web de ejemplo construida por SoftwareClínicas: así se vería la página de tu centro, con servicios, equipo y cita online.",
+    "Web de ejemplo construida por ClinicaSoftware.es: así se vería la página de tu centro, con servicios, equipo y cita online.",
   alternates: { canonical: "/webs-para-clinicas/ejemplo" },
   robots: { index: false, follow: true },
 };
