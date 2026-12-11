@@ -98,7 +98,12 @@ export default function Ejemplo() {
         tu agenda real conectada.{" "}
         <Link href="/webs-para-clinicas" className="font-semibold text-primary underline">
           Ver paquetes y precios
+        </Link>{" "}
+        o{" "}
+        <Link href="/webs-para-clinicas#presupuesto" className="font-semibold text-primary underline">
+          pide tu propuesta cerrada
         </Link>
+        .
       </p>
     </article>
   );

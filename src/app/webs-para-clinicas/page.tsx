@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Migas from "@/components/Migas";
+import FormularioPresupuesto from "@/components/FormularioPresupuesto";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
@@ -84,6 +85,18 @@ const FAQ = [
     a: "Mitad al empezar y mitad al publicar, con factura en cada pago. El mantenimiento es mensual y sin permanencia: si un mes no lo quieres, no lo pagas y la web sigue siendo tuya.",
   },
   {
+    q: "¿Qué necesitáis de mí para empezar?",
+    a: "Los servicios que ofreces, tu equipo, horario y fotos del centro si las tienes. Si no tienes textos, los redactamos contigo a partir de una llamada corta; no necesitas saber nada técnico.",
+  },
+  {
+    q: "¿Garantizáis salir primero en Google?",
+    a: "No, y desconfía de quien lo garantice. Lo que sí hacemos: web rápida, páginas por servicio, ficha de Google bien configurada y medición de citas, que es la base real del posicionamiento local.",
+  },
+  {
+    q: "¿Y la protección de datos de mis pacientes?",
+    a: "La web pública no recoge datos de salud: la reserva entra en tu software de gestión, que es quien los trata. Incluimos aviso legal, privacidad y cookies adaptados a tu centro.",
+  },
+  {
     q: "¿La web es mía o vuestra?",
     a: "Tuya. El dominio se registra a tu nombre y, si un día cambias de proveedor, te entregamos todo sin coste de salida.",
   },
@@ -111,6 +124,20 @@ export default function WebsParaClinicas() {
           </span>
         ))}
       </div>
+      <div className="mt-6 flex flex-wrap gap-3">
+        <a href="#presupuesto" className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-white hover:bg-primary-mid">
+          Pedir propuesta cerrada
+        </a>
+        <Link href="/webs-para-clinicas/ejemplo" className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-white px-6 py-2.5 font-semibold text-primary">
+          Ver la web de ejemplo
+        </Link>
+      </div>
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-neutral-700" aria-label="Garantías">
+        <li>✓ Precio cerrado por escrito</li>
+        <li>✓ Sin permanencia</li>
+        <li>✓ Dominio a tu nombre</li>
+        <li>✓ La ves antes de publicarla</li>
+      </ul>
       <figure className="mt-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -157,6 +184,9 @@ export default function WebsParaClinicas() {
                 </li>
               ))}
             </ul>
+            <a href="#presupuesto" className="mt-5 inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 py-2 text-sm font-semibold text-primary hover:bg-fondo-suave">
+              Quiero este paquete
+            </a>
           </section>
         ))}
       </div>
@@ -196,6 +226,42 @@ export default function WebsParaClinicas() {
         ))}
       </div>
 
+      <h2 className="mt-10 font-display text-2xl font-bold text-primary">Por qué con nosotros</h2>
+      <div className="mt-4 space-y-3 leading-relaxed text-neutral-700">
+        <p>
+          Somos el comparador independiente del software de clínicas: no vendemos ningún programa y
+          ningún fabricante paga por aparecer antes. Esa neutralidad es la misma que aplicamos a tu
+          web: conectamos la cita online con el software que ya uses o el que elijas en la
+          comparativa, no con el que nos pague a nosotros.
+        </p>
+        <p>
+          Y trabajamos con paquetes cerrados, no con presupuestos abiertos: sabes el precio y el
+          plazo antes de empezar, ves la web en un enlace privado antes de publicarla y el dominio
+          queda a tu nombre desde el primer día.
+        </p>
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-bold text-primary">Qué necesitamos de ti</h2>
+      <ul className="mt-4 grid gap-2 leading-relaxed text-neutral-700 sm:grid-cols-2">
+        {[
+          "Tus servicios y especialidades",
+          "Equipo: nombres, fotos y nº de colegiado si aplica",
+          "Horario, dirección y teléfono del centro",
+          "Fotos reales del centro (o te decimos cuáles hacer con el móvil)",
+          "Acceso a tu dominio actual, si ya tienes web",
+          "Qué software de gestión usas, para conectar la cita",
+        ].map((i) => (
+          <li key={i} className="flex gap-2">
+            <span aria-hidden="true" className="text-primary">✓</span>
+            <span>{i}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-sm leading-relaxed text-neutral-600">
+        ¿No tienes textos ni fotos? No pasa nada: los textos base los redactamos contigo y te
+        guiamos con las fotos. Tú solo apruebas.
+      </p>
+
       <h2 className="mt-10 font-display text-2xl font-bold text-primary">Preguntas frecuentes</h2>
       <div className="mt-4 space-y-4">
         {FAQ.map((f) => (
@@ -206,19 +272,14 @@ export default function WebsParaClinicas() {
         ))}
       </div>
 
-      <div className="mt-10 rounded-3xl bg-primary p-6 text-white">
-        <h2 className="font-display text-xl font-bold">¿Hablamos de tu web?</h2>
-        <p className="mt-2 leading-relaxed">
-          Cuéntanos el nombre de tu centro y tu especialidad desde la página de contacto. Te
-          respondemos con una propuesta cerrada, sin compromiso.
+      <section id="presupuesto" className="mt-10 scroll-mt-24 rounded-3xl border border-borde bg-white p-6">
+        <h2 className="font-display text-2xl font-bold text-primary">Pide tu propuesta cerrada</h2>
+        <p className="mt-2 leading-relaxed text-neutral-700">
+          Cuéntanos tu centro y tu especialidad. Te respondemos con paquete, precio cerrado y plazo
+          por escrito, sin compromiso y sin llamadas comerciales insistentes.
         </p>
-        <Link
-          href="/contacto"
-          className="mt-4 inline-block rounded-full bg-white px-5 py-2.5 font-semibold text-primary"
-        >
-          Ir a contacto
-        </Link>
-      </div>
+        <FormularioPresupuesto />
+      </section>
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdBreadcrumb } from "@/lib/seo";
@@ -27,8 +28,14 @@ export default function Contacto() {
           revisamos.
         </p>
         <p>
-          El correo de contacto se activará con el dominio definitivo del comparador, antes del
-          lanzamiento. Hasta entonces esta página es el canal de referencia: no escribas a ninguna
+          Si eres una clínica y quieres una web o conectar tu cita online, usa el{" "}
+          <Link href="/webs-para-clinicas#presupuesto" className="font-semibold text-primary underline">
+            formulario de propuesta cerrada
+          </Link>
+          : te respondemos con paquete, precio y plazo por escrito.
+        </p>
+        <p>
+          El correo general de contacto se está activando en este dominio. No escribas a ninguna
           dirección de un dominio anterior, porque ya no es nuestra.
         </p>
         <p className="text-sm text-neutral-500">
