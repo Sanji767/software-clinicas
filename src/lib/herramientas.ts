@@ -1,5 +1,6 @@
 import { z } from "zod";
 import data from "@/data/herramientas.json";
+import historialData from "@/data/historial-precios.json";
 import { costeEquipo as costeEquipoPuro } from "@/lib/coste";
 
 export { costeEquipoPuro as costeEquipo };
@@ -8,6 +9,8 @@ const HerramientaSchema = z.object({
   herramienta: z.string().min(1),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   empresa: z.string(),
+  // URL oficial (aviso legal / privacidad) donde consta el titular; "" si aún no consta.
+  empresa_fuente: z.string().regex(/^(https:\/\/\S+)?$/, "empresa_fuente debe ser una URL https o estar vacía").default(""),
   sector_principal: z.string().min(1),
   otros_sectores: z.string(),
   precio_desde: z.number().positive().nullable(),
@@ -53,6 +56,7 @@ export interface Herramienta {
   herramienta: string;
   slug: string;
   empresa: string;
+  empresa_fuente: string;
   sector_principal: string;
   otros_sectores: string;
   precio_desde: number | null;
@@ -75,6 +79,49 @@ export interface Herramienta {
 }
 
 export const herramientas: Herramienta[] = DatosSchema.parse(data);
+
+// Historial de precio por programa (J19): cada re-verificación mensual (J16)
+// añade una entrada con fecha y precio de entrada observado en la web
+// oficial. Solo observaciones propias verificadas, nunca cifras de terceros.
+const EntradaHistorialSchema = z.object({
+  fecha: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de historial inválida")
+    .refine((f) => f <= new Date().toISOString().slice(0, 10), "La fecha de historial no puede ser futura"),
+  precio_desde: z.number().positive().nullable(),
+  nota: z.string().min(1),
+});
+
+export interface EntradaHistorial {
+  fecha: string;
+  precio_desde: number | null;
+  nota: string;
+}
+
+const HistorialSchema = z.record(z.string(), z.array(EntradaHistorialSchema).min(1));
+
+const historialPrecios: Record<string, EntradaHistorial[]> = HistorialSchema.parse(historialData);
+
+// Todo programa del catálogo debe tener historial: si falta, la compilación
+// rompe aquí en vez de publicar una ficha sin trazabilidad de precio.
+for (const h of herramientas) {
+  if (!historialPrecios[h.slug]) {
+    throw new Error(`Falta historial de precios para ${h.slug} en src/data/historial-precios.json`);
+  }
+}
+
+export function historialDe(slug: string): EntradaHistorial[] {
+  return [...(historialPrecios[slug] ?? [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
+}
+
+export function fechaFmt(iso: string): string {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 export function porSlug(slug: string): Herramienta | undefined {
   return herramientas.find((h) => h.slug === slug);

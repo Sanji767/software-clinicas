@@ -1,0 +1,338 @@
+{
+  "serenna": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 19.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 19.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "tufisio": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 14.95,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 14.95,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "profisio": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 19.99,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 19.99,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "tactivo": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 45.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 45.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "ifisia": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": null,
+      "nota": "Sin precio público en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": null,
+      "nota": "Re-verificado: sigue sin precio público"
+    }
+  ],
+  "fibbel": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 24.99,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 24.99,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "docfav": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 33.25,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 33.25,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "reasoning-physios": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 39.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 39.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "clinic-cloud": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 29.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 29.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "nubimed": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 30.6,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 30.6,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "dricloud": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 42.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 42.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "qclinicas-cloud": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 12.9,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 12.9,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "archivex": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 60.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 60.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "clinni": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 17.95,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 17.95,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "byclinics": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 29.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 29.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "proclinica": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 29.15,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 29.15,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "flowww": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 69.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 69.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "gesden": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": null,
+      "nota": "Sin precio público en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": null,
+      "nota": "Re-verificado: sigue sin precio público"
+    }
+  ],
+  "dentasys": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 80.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 80.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "doctoralia-pro": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 89.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 89.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "psicogest": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 9.99,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 9.99,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "sammy": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 45.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 45.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "agendapro": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": null,
+      "nota": "Sin precio público en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": null,
+      "nota": "Re-verificado: sigue sin precio público"
+    }
+  ],
+  "mn-program": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": null,
+      "nota": "Sin precio público en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": null,
+      "nota": "Re-verificado: sigue sin precio público"
+    }
+  ],
+  "proodoos": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 19.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 19.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "ai-fisio": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 29.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 29.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "zeeclip": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 25.9,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 25.9,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ],
+  "timp": [
+    {
+      "fecha": "2026-12-06",
+      "precio_desde": 50.0,
+      "nota": "Primera verificación en la web oficial"
+    },
+    {
+      "fecha": "2026-12-10",
+      "precio_desde": 50.0,
+      "nota": "Re-verificado en la web oficial: sin cambios"
+    }
+  ]
+}

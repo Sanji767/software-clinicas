@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, herramientas, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, costeEquipo, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -164,6 +164,43 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <Fila etiqueta="Multicentro" valor={h.multicentro} />
         <Fila etiqueta="IA" valor={h.ia} />
       </div>
+      <section className="mt-8 rounded-3xl bg-white px-6 py-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+        <h2 className="text-xl font-bold text-primary">Empresa e historial de precio</h2>
+        <p className="mt-3 text-sm text-neutral-500">Empresa titular</p>
+        <p className="font-display text-lg font-bold text-neutral-900">
+          {h.empresa || "No publicado en su web oficial"}
+        </p>
+        {h.empresa_fuente ? (
+          <p className="mt-1 text-xs text-neutral-500">
+            Según las páginas legales de su web oficial:{" "}
+            <a href={h.empresa_fuente} target="_blank" rel="noopener" className="font-medium text-primary-text underline">
+              fuente oficial
+            </a>
+            .
+          </p>
+        ) : h.empresa ? (
+          <p className="mt-1 text-xs text-neutral-500">Titular recopilado de su web oficial.</p>
+        ) : (
+          <p className="mt-1 text-xs text-neutral-500">
+            Su web oficial no identifica una razón social en sus páginas legales; no mostramos datos de directorios de terceros.
+          </p>
+        )}
+        <h3 className="mt-5 font-display font-bold text-neutral-900">Historial de precio de entrada</h3>
+        <ol className="mt-2">
+          {historialDe(h.slug).map((e) => (
+            <li key={e.fecha} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-neutral-100 py-2.5 last:border-b-0">
+              <span className="text-sm text-neutral-600">
+                <time dateTime={e.fecha} className="font-medium text-neutral-900">{fechaFmt(e.fecha)}</time>
+                {" — "}{e.nota}
+              </span>
+              <span className="font-display text-sm font-bold text-primary">{precioFmt(e.precio_desde)}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-2 text-xs leading-relaxed text-neutral-500">
+          Solo observaciones propias en la web oficial, sin IVA. Re-verificamos los precios cada mes y anotamos aquí cualquier cambio.
+        </p>
+      </section>
       <section className="mt-8">
         <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes sobre {h.herramienta}</h2>
         <div className="space-y-2">

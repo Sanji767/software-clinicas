@@ -2,6 +2,7 @@
   {
     "herramienta": "Serenna",
     "empresa": "Vendora Solutions (Barcelona)",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Clínicas pequeñas",
     "precio_desde_eur_mes_sin_iva": "19",
@@ -26,7 +27,8 @@
   },
   {
     "herramienta": "TUFISIO",
-    "empresa": "",
+    "empresa": "TUFISIO HEALTH TECH, S.L. (Almería)",
+    "empresa_fuente": "https://www.tufisio.com/acerca-de/terminos-y-condiciones",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "14.95",
@@ -51,7 +53,8 @@
   },
   {
     "herramienta": "Profisio",
-    "empresa": "",
+    "empresa": "Psicogest Solutions SL (Madrid)",
+    "empresa_fuente": "https://www.profisio.es/verifactu/declaracion-responsable",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "19.99",
@@ -77,6 +80,7 @@
   {
     "herramienta": "Tactivo",
     "empresa": "",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "45",
@@ -101,7 +105,8 @@
   },
   {
     "herramienta": "iFisia",
-    "empresa": "",
+    "empresa": "SIXTHFINGER,S.L. (Denia, Alicante)",
+    "empresa_fuente": "https://ifisia.com/politica-de-privacidad-y-cookies/",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "",
@@ -126,7 +131,8 @@
   },
   {
     "herramienta": "Fibbel",
-    "empresa": "",
+    "empresa": "FIBBEL SOFTWARE SOLUTIONS S.L. (Umbrete, Sevilla)",
+    "empresa_fuente": "https://www.fibbel.net/terminos-y-condiciones/",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "24.99",
@@ -151,7 +157,8 @@
   },
   {
     "herramienta": "Docfav",
-    "empresa": "",
+    "empresa": "Dashboard Technologies S.L. (Getxo, Bizkaia)",
+    "empresa_fuente": "https://pro.docfav.com/politica-de-privacidad",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Fisio; psicología; clínicas",
     "precio_desde_eur_mes_sin_iva": "33.25",
@@ -176,7 +183,8 @@
   },
   {
     "herramienta": "Reasoning Physios",
-    "empresa": "",
+    "empresa": "REASONING PHYSIOS, SL (Leganés, Madrid)",
+    "empresa_fuente": "https://reasoningphysios.com/aviso-legal",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "39",
@@ -202,6 +210,7 @@
   {
     "herramienta": "Clinic Cloud",
     "empresa": "Doctoralia Internet SL (Docplanner)",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Dental; fisio; psicología; estética; médica",
     "precio_desde_eur_mes_sin_iva": "29",
@@ -227,6 +236,7 @@
   {
     "herramienta": "Nubimed",
     "empresa": "Blue Lemon Developers SL",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Dental; fisio; psicología; nutrición; estética",
     "precio_desde_eur_mes_sin_iva": "30.60",
@@ -252,6 +262,7 @@
   {
     "herramienta": "DriCloud",
     "empresa": "Massive Bionics LLC",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "20+ especialidades; dental producto aparte",
     "precio_desde_eur_mes_sin_iva": "42",
@@ -277,6 +288,7 @@
   {
     "herramienta": "Qclinicas Cloud",
     "empresa": "Quadralia SL",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Fisio; podología; nutrición; odontología",
     "precio_desde_eur_mes_sin_iva": "12.90",
@@ -302,6 +314,7 @@
   {
     "herramienta": "Archivex",
     "empresa": "Xoborg Technologies SL",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Fisio; psicología; nutrición; podología; logopedia; estética; dermatología",
     "precio_desde_eur_mes_sin_iva": "60",
@@ -327,6 +340,7 @@
   {
     "herramienta": "Clinni",
     "empresa": "VIAFISIO SL",
+    "empresa_fuente": "",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Profesionales y clínicas de salud",
     "precio_desde_eur_mes_sin_iva": "17.95",
@@ -351,7 +365,8 @@
   },
   {
     "herramienta": "byclinics",
-    "empresa": "",
+    "empresa": "GESTIONBYTE KOOP. ELK. TXIKIA (Irun, Gipuzkoa)",
+    "empresa_fuente": "https://portal.byclinics.com/es/privacidad",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Todas especialidades; hasta hospital",
     "precio_desde_eur_mes_sin_iva": "24",
@@ -376,7 +391,8 @@
   },
   {
     "herramienta": "PROCLINICA",
-    "empresa": "",
+    "empresa": "Gustavo Alexander Sánchez Villegas (persona física)",
+    "empresa_fuente": "https://proclinica.es/condiciones-importacion-datos",
     "sector_principal": "Clínicas estéticas/sanitarias",
     "otros_sectores": "Medicina estética; capilar; clínicas",
     "precio_desde_eur_mes_sin_iva": "29.15",
@@ -401,7 +417,8 @@
   },
   {
     "herramienta": "Flowww",
-    "empresa": "",
+    "empresa": "Integra Digital, S.L. (Gandía, Valencia)",
+    "empresa_fuente": "https://www.flowww.es/aviso-legal-condiciones-uso",
     "sector_principal": "Estética",
     "otros_sectores": "Centros estética; clínicas estéticas",
     "precio_desde_eur_mes_sin_iva": "69",
@@ -427,6 +444,7 @@
   {
     "herramienta": "Gesden",
     "empresa": "Infomed Software SL (Henry Schein ONE)",
+    "empresa_fuente": "",
     "sector_principal": "Dental",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "",
@@ -452,6 +470,7 @@
   {
     "herramienta": "Dentasys",
     "empresa": "",
+    "empresa_fuente": "",
     "sector_principal": "Dental",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "80",
@@ -477,6 +496,7 @@
   {
     "herramienta": "Doctoralia Pro",
     "empresa": "Doctoralia Internet SL",
+    "empresa_fuente": "",
     "sector_principal": "Marketplace captación",
     "otros_sectores": "Médicos; clínicas que buscan pacientes",
     "precio_desde_eur_mes_sin_iva": "89",
@@ -501,7 +521,8 @@
   },
   {
     "herramienta": "PsicoGest",
-    "empresa": "",
+    "empresa": "Psicogest Solutions SL (Madrid)",
+    "empresa_fuente": "https://www.psicogest.es/privacidad",
     "sector_principal": "Psicología",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "9.99",
@@ -527,6 +548,7 @@
   {
     "herramienta": "Sammy",
     "empresa": "",
+    "empresa_fuente": "",
     "sector_principal": "Bienestar",
     "otros_sectores": "Fisio; Pilates; yoga; entrenamiento; estética",
     "precio_desde_eur_mes_sin_iva": "45",
@@ -551,7 +573,8 @@
   },
   {
     "herramienta": "AgendaPro",
-    "empresa": "",
+    "empresa": "AgendaPro SpA",
+    "empresa_fuente": "https://agendapro.com/cl/terminos-y-condiciones-marketplace",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Reservas clínicas y negocios",
     "precio_desde_eur_mes_sin_iva": "",
@@ -576,7 +599,8 @@
   },
   {
     "herramienta": "MN Program",
-    "empresa": "",
+    "empresa": "MN PROGRAM SOFTWARE S.L. (A Coruña)",
+    "empresa_fuente": "https://www.mnprogram.com/aviso-legal/",
     "sector_principal": "Multi-especialidad",
     "otros_sectores": "Clínicas",
     "precio_desde_eur_mes_sin_iva": "",
@@ -602,6 +626,7 @@
   {
     "herramienta": "Proodoos",
     "empresa": "Anaya Carballo Gael (Madrid)",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Psicología",
     "precio_desde_eur_mes_sin_iva": "19",
@@ -627,6 +652,7 @@
   {
     "herramienta": "AI.FISIO",
     "empresa": "KlinikSolutions Marketing S.L. (Alicante)",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "",
     "precio_desde_eur_mes_sin_iva": "29",
@@ -652,6 +678,7 @@
   {
     "herramienta": "ZeeClip",
     "empresa": "Axonovo Digital S.L. (Santander)",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Psicología, spas, peluquería",
     "precio_desde_eur_mes_sin_iva": "25.90",
@@ -677,6 +704,7 @@
   {
     "herramienta": "TIMP",
     "empresa": "Time Management Technologies S.L.",
+    "empresa_fuente": "",
     "sector_principal": "Fisioterapia",
     "otros_sectores": "Fitness, wellness, belleza, academias",
     "precio_desde_eur_mes_sin_iva": "50",
