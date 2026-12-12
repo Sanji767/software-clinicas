@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { EMAIL_CONTACTO } from "@/lib/contacto";
 
 /**
@@ -35,6 +35,16 @@ export default function FormularioPresupuesto() {
   const [consentimiento, setConsentimiento] = useState(false);
   const [error, setError] = useState("");
   const [listo, setListo] = useState("");
+
+  useEffect(() => {
+    const elegido = new URLSearchParams(window.location.search).get("paquete");
+    const mapa: Record<string, string> = {
+      esencial: PAQUETES[0],
+      "cita-online": PAQUETES[1],
+      mantenimiento: PAQUETES[2],
+    };
+    if (elegido && mapa[elegido]) setPaquete(mapa[elegido]);
+  }, []);
 
   function construirSolicitud() {
     return [

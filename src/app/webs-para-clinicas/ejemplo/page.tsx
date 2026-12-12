@@ -93,18 +93,28 @@ export default function Ejemplo() {
         </div>
       </section>
 
-      <p className="mt-8 text-center text-sm text-neutral-500">
-        Esto es lo que recibirías con el paquete Web + Cita Online, con tus servicios, tu equipo y
-        tu agenda real conectada.{" "}
-        <Link href="/webs-para-clinicas" className="font-semibold text-primary underline">
-          Ver paquetes y precios
-        </Link>{" "}
-        o{" "}
-        <Link href="/webs-para-clinicas#presupuesto" className="font-semibold text-primary underline">
-          pide tu propuesta cerrada
-        </Link>
-        .
-      </p>
+      <section className="mt-10 rounded-3xl bg-fondo-suave p-6 text-center">
+        <h2 className="font-display text-xl font-bold text-primary">Así quedaría la web de tu centro</h2>
+        <p className="mx-auto mt-2 max-w-2xl leading-relaxed text-neutral-700">
+          Esto es lo que recibirías con el paquete Web + Cita Online (desde 890 € sin IVA), con tus
+          servicios, tu equipo y tu agenda real conectada. Precio cerrado por escrito y la ves en un
+          enlace privado antes de publicarla.
+        </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/webs-para-clinicas?paquete=cita-online#presupuesto"
+            className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-white hover:bg-primary-mid"
+          >
+            Pedir propuesta cerrada
+          </Link>
+          <Link
+            href="/webs-para-clinicas"
+            className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-white px-6 py-2.5 font-semibold text-primary"
+          >
+            Ver paquetes y precios
+          </Link>
+        </div>
+      </section>
     </article>
   );
 }

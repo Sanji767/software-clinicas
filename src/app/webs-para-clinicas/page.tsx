@@ -22,7 +22,9 @@ const PAQUETES = [
   {
     nombre: "Web Esencial",
     precio: "desde 490 €",
-    detalle: "pago único",
+    detalle: "pago único · 592,90 € con IVA",
+    plazo: "Lista en 1–2 semanas",
+    slug: "esencial",
     ideal: "Consultas que hoy no tienen web o la tienen abandonada.",
     incluye: [
       "Web de hasta 6 páginas (inicio, servicios, equipo, contacto)",
@@ -35,7 +37,9 @@ const PAQUETES = [
   {
     nombre: "Web + Cita Online",
     precio: "desde 890 €",
-    detalle: "pago único",
+    detalle: "pago único · 1.076,90 € con IVA",
+    plazo: "Lista en 2–4 semanas",
+    slug: "cita-online",
     ideal: "Clínicas que quieren que la web llene la agenda, no solo informe.",
     incluye: [
       "Todo lo del paquete Esencial",
@@ -49,7 +53,9 @@ const PAQUETES = [
   {
     nombre: "Mantenimiento",
     precio: "39 €/mes",
-    detalle: "sin permanencia",
+    detalle: "sin permanencia · 47,19 €/mes con IVA",
+    plazo: "Activo desde la publicación",
+    slug: "mantenimiento",
     ideal: "Para no tocar nada técnico nunca más.",
     incluye: [
       "Alojamiento, dominio y certificado de seguridad",
@@ -96,6 +102,14 @@ const FAQ = [
   {
     q: "¿Y la protección de datos de mis pacientes?",
     a: "La web pública no recoge datos de salud: la reserva entra en tu software de gestión, que es quien los trata. Incluimos aviso legal, privacidad y cookies adaptados a tu centro.",
+  },
+  {
+    q: "¿Qué pasa si quiero cambios después de publicar?",
+    a: "Con el mantenimiento de 39 €/mes, los cambios pequeños de textos y fotos están incluidos. Sin mantenimiento, te presupuestamos cada cambio por escrito antes de hacerlo; nunca trabajamos a ciegas.",
+  },
+  {
+    q: "¿Necesito cambiar mi software de gestión?",
+    a: "No. Conectamos la cita online con el programa que ya usas si ofrece reserva online; si no la ofrece, te lo decimos antes de firmar y valoramos opciones en la comparativa, sin venderte ninguno.",
   },
   {
     q: "¿La web es mía o vuestra?",
@@ -176,6 +190,7 @@ export default function WebsParaClinicas() {
             <h3 className="font-display text-lg font-bold text-neutral-900">{p.nombre}</h3>
             <p className="mt-2 font-display text-2xl font-bold text-primary">{p.precio}</p>
             <p className="text-xs uppercase tracking-wide text-neutral-500">{p.detalle}</p>
+            <p className="mt-1 text-sm font-semibold text-primary">{p.plazo}</p>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">{p.ideal}</p>
             <ul className="mt-4 space-y-2 text-sm text-neutral-700">
               {p.incluye.map((i) => (
@@ -185,16 +200,29 @@ export default function WebsParaClinicas() {
                 </li>
               ))}
             </ul>
-            <a href="#presupuesto" className="mt-5 inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 py-2 text-sm font-semibold text-primary hover:bg-fondo-suave">
+            <a href={`/webs-para-clinicas?paquete=${p.slug}#presupuesto`} className="mt-5 inline-flex min-h-11 items-center rounded-full border border-primary/40 px-5 py-2 text-sm font-semibold text-primary hover:bg-fondo-suave">
               Quiero este paquete
             </a>
           </section>
         ))}
       </div>
       <p className="mt-3 text-xs leading-relaxed text-neutral-500">
-        Precios orientativos sin IVA. El presupuesto cerrado se firma antes de empezar: si tu caso
-        necesita algo fuera del paquete, te lo decimos por escrito y decides tú.
+        Precios sin IVA (total con IVA en cada paquete). El presupuesto cerrado se firma antes de
+        empezar: si tu caso necesita algo fuera del paquete, te lo decimos por escrito y decides tú.
       </p>
+      <div className="mt-4 rounded-2xl border border-borde bg-white p-5">
+        <h3 className="font-display font-bold text-neutral-900">Qué no incluye ningún paquete</h3>
+        <ul className="mt-2 grid gap-1 text-sm leading-relaxed text-neutral-600 sm:grid-cols-2">
+          <li>· Publicidad pagada (Google Ads, redes sociales)</li>
+          <li>· Sesión de fotos profesional (te guiamos con el móvil)</li>
+          <li>· Tu software de gestión: lo contratas tú, sin intermediarios</li>
+          <li>· Tienda online ni área privada de pacientes</li>
+        </ul>
+        <p className="mt-2 text-sm leading-relaxed text-neutral-600">
+          Si necesitas algo de esto, te lo presupuestamos aparte por escrito antes de empezar.
+          Nada entra en la factura sin tu firma.
+        </p>
+      </div>
 
       <h2 className="mt-10 font-display text-2xl font-bold text-primary">Cómo trabajamos</h2>
       <ol className="mt-4 space-y-3 leading-relaxed text-neutral-700">
