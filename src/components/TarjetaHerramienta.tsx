@@ -72,7 +72,7 @@ export default function TarjetaHerramienta({
             )}
           </div>
           <h3 className="mt-0.5 truncate text-xl font-bold text-neutral-900">
-            <Link href={`/herramienta/${h.slug}`} className="hover:underline">{h.herramienta}</Link>
+            <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 items-center hover:underline">{h.herramienta}</Link>
           </h3>
           <span className={`mt-1 inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${color.chip}`}>
             {mejorPara(h)}
