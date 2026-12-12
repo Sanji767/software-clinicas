@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import analisisPares from "@/data/analisis-pares.json";
+import alternativasData from "@/data/alternativas.json";
 import { herramientas } from "@/lib/herramientas";
 import { SITE_URL } from "@/lib/seo";
 
@@ -7,9 +8,9 @@ const analisisMap = analisisPares as Record<string, unknown>;
 
 // Inventario (re-auditoría 12 dic 2026, ver registro-urls.md):
 // - Entran solo URLs indexables con contenido propio.
-// - /alternativas/* queda fuera: sin análisis editorial propio va en
-//   noindex,follow (misma política J38 que las comparativas X vs Y) hasta
-//   que cada página tenga criterio propio; sigue enlazada desde las fichas.
+// - /alternativas/*: solo entran las reconstruidas con análisis propio
+//   (src/data/alternativas.json); el resto va noindex,follow (política J38)
+//   y sigue enlazado desde las fichas.
 // - /guias/software-fisioterapia-gratis se fusionó en
 //   /software-fisioterapia-gratis (301); una sola URL canónica «gratis».
 // - /quienes-somos y /contacto entran (páginas de confianza enlazadas en
@@ -65,6 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/herramienta/${h.slug}`,
       lastModified: new Date(h.fecha_fuente),
     });
+  }
+  // Solo alternativas reconstruidas con análisis propio (Fase 2 Prompt 2);
+  // el resto sigue noindex y fuera del sitemap.
+  for (const slug of Object.keys(alternativasData as Record<string, unknown>)) {
+    entradas.push({ url: `${SITE_URL}/alternativas/${slug}`, lastModified: new Date("2026-12-12") });
   }
   // Solo comparativas con análisis editorial propio (política J38);
   // el resto no se indexa y no entra en el sitemap.

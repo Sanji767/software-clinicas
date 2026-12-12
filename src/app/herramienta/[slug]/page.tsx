@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import SelloVerificacion from "@/components/SelloVerificacion";
-import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, idealPara, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
 import analisisPares from "@/data/analisis-pares.json";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
@@ -121,6 +121,53 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           <span key={b} className="rounded-full border border-primary/25 bg-white px-2.5 py-0.5 text-xs font-medium text-primary-text">{b}</span>
         ))}
       </div>
+      <section className="mt-5 rounded-3xl bg-fondo-suave p-5 sm:p-6" aria-label="Veredicto rápido">
+        <h2 className="font-display text-lg font-bold text-primary">Veredicto rápido</h2>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <p className="text-sm leading-relaxed text-neutral-700">
+            <span className="font-semibold text-neutral-900">Para quién sí: </span>
+            {idealPara(h)}.
+          </p>
+          <p className="text-sm leading-relaxed text-neutral-700">
+            <span className="font-semibold text-neutral-900">Para quién no: </span>
+            {aVigilar.length ? aVigilar.join("; ") + "." : "sin alertas en los datos verificados; compara el coste con tu equipo antes de decidir."}
+          </p>
+        </div>
+        <dl className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+            <dt className="text-xs uppercase tracking-wide text-neutral-500">Entrada</dt>
+            <dd className="font-display font-bold text-primary">{precioFmt(h.precio_desde)}</dd>
+          </div>
+          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+            <dt className="text-xs uppercase tracking-wide text-neutral-500">Con 3 profesionales</dt>
+            <dd className="font-display font-bold text-primary">
+              {detalle3 ? `${precioFmt(detalle3.coste)} · ${detalle3.plan}` : "Pedir presupuesto"}
+            </dd>
+          </div>
+          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+            <dt className="text-xs uppercase tracking-wide text-neutral-500">VeriFactu declarado</dt>
+            <dd className="font-medium text-neutral-800">{h.verifactu || "No publicado"}</dd>
+          </div>
+          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+            <dt className="text-xs uppercase tracking-wide text-neutral-500">Gratis / prueba</dt>
+            <dd className="font-medium text-neutral-800">
+              {esSi(h.plan_gratis) ? h.plan_gratis : h.prueba_gratis || "No publicado"}
+            </dd>
+          </div>
+        </dl>
+        <a
+          href={`/go/${h.slug}`}
+          target="_blank"
+          rel="noopener"
+          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-mid"
+        >
+          Visitar la web oficial de {h.herramienta}
+        </a>
+        <p className="mt-2 text-xs text-neutral-500">
+          Enlace directo a la web oficial, sin afiliación. Datos verificados el {h.fecha_fuente}; VeriFactu es lo
+          que declara el fabricante: pide su declaración responsable antes de contratar.
+        </p>
+      </section>
       <div className="mt-6 overflow-hidden rounded-2xl border border-borde bg-white shadow-sm">
         <div className="bg-gradient-to-br from-primary to-primary-mid p-6 text-white">
           <p className="text-sm font-medium text-primary-light">Precio de entrada</p>

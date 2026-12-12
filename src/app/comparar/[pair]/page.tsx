@@ -103,6 +103,12 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
         Comparación independiente con precios verificados en la web oficial de cada fabricante el{" "}
         {FECHA_VERIFICACION_TEXTO}. Ningún fabricante paga por salir mejor en esta página.
       </p>
+      {analisis && (
+        <p className="mt-5 rounded-2xl bg-primary px-5 py-4 font-medium leading-relaxed text-white">
+          <span className="font-display font-bold">Veredicto: </span>
+          {analisis.veredicto}
+        </p>
+      )}
       <div className="relative mt-6 grid grid-cols-2 gap-3 sm:gap-4">
         <Cabecera h={a} />
         <Cabecera h={b} />
@@ -124,9 +130,10 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
               <p className="mt-1 text-sm leading-relaxed text-neutral-600">{analisis.ganaB}</p>
             </div>
           </div>
-          <p className="mt-4 rounded-2xl bg-primary px-4 py-3 font-medium text-white">
-            <span className="font-display font-bold">Veredicto: </span>
-            {analisis.veredicto}
+          <p className="mt-4 text-sm leading-relaxed text-neutral-600">
+            VeriFactu: recogemos lo que cada fabricante declara en su web oficial; lo que acredita el
+            cumplimiento es su declaración responsable, así que pídela antes de contratar. La obligación
+            para los usuarios llega antes del 6 de octubre de 2028.
           </p>
         </section>
       )}
@@ -151,7 +158,12 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
           </div>
         </div>
       )}
-      <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
+      <p className="mt-6 text-xs leading-relaxed text-neutral-500">
+        Fuentes: {a.herramienta} — {a.fuente_secundaria} (verificado el {a.fecha_fuente}); {b.herramienta} —{" "}
+        {b.fuente_secundaria} (verificado el {b.fecha_fuente}). Enlaces «Web oficial» directos, sin afiliación:
+        no ganamos nada si contratas.
+      </p>
+      <p className="mt-2 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
     </article>
   );
 }
