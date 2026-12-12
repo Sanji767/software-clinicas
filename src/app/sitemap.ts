@@ -58,7 +58,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contacto",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
-    url: `${SITE_URL}${path}`,
+    // La home con barra final, igual que su canonical ("/").
+    url: path === "" ? `${SITE_URL}/` : `${SITE_URL}${path}`,
     ...(EDITADAS_2026_12_12.has(path) ? { lastModified: new Date("2026-12-12") } : {}),
   }));
   for (const h of herramientas) {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, esSi, FECHA_VERIFICACION_TEXTO, herramientas } from "@/lib/herramientas";
+import { AVISO_PRECIOS, esSi, FECHA_VERIFICACION_TEXTO, herramientas, tieneFuncion } from "@/lib/herramientas";
 import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ const SECCIONES = [
 
 export default function GuiaVerifactuParaClinicas() {
   const declaran = herramientas.filter((h) => esSi(h.verifactu));
-  const conTicketbai = herramientas.filter((h) => esSi(h.ticketbai));
+  const conTicketbai = herramientas.filter((h) => tieneFuncion(h.ticketbai));
 
   const faq = [
     {

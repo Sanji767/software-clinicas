@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, compararPrecioEntrada, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -19,20 +19,24 @@ const MIGAS = [
 ];
 
 export default function GuiaCuantoCuestaSoftwareClinica() {
-  const conPrecio = herramientas
-    .filter((h) => h.precio_desde !== null)
-    .sort((a, b) => (a.precio_desde as number) - (b.precio_desde as number));
+  // Orden comparado sin IVA; las cifras mostradas son las oficiales.
+  const conPrecio = herramientas.filter((h) => h.precio_desde !== null).sort(compararPrecioEntrada);
   const sinPrecio = herramientas.filter((h) => h.precio_desde === null);
   const precioMin = conPrecio.length ? (conPrecio[0].precio_desde as number) : null;
   const precioMax = conPrecio.length ? (conPrecio[conPrecio.length - 1].precio_desde as number) : null;
   const masBarata = conPrecio[0];
   const masCara = conPrecio[conPrecio.length - 1];
 
-  // Rangos de precio de entrada por sector principal (solo precios publicados).
+  // Rangos de precio de entrada por sector principal (solo precios
+  // publicados): extremos elegidos comparando sin IVA, cifra oficial.
   const sectores = [...new Set(conPrecio.map((h) => h.sector_principal))].map((sector) => {
-    const lista = conPrecio.filter((h) => h.sector_principal === sector);
-    const precios = lista.map((h) => h.precio_desde as number);
-    return { sector, n: lista.length, min: Math.min(...precios), max: Math.max(...precios) };
+    const lista = conPrecio.filter((h) => h.sector_principal === sector).sort(compararPrecioEntrada);
+    return {
+      sector,
+      n: lista.length,
+      min: lista[0].precio_desde as number,
+      max: lista[lista.length - 1].precio_desde as number,
+    };
   });
 
   // Ejemplos reales de coste por tamaño de equipo según modelo de cobro.
@@ -44,9 +48,10 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
   );
 
   const conPlanGratis = herramientas.filter((h) => esSi(h.plan_gratis));
-  const conPagoAnual = herramientas.filter(
-    (h) => h.precio_desde !== null && h.precio_texto.toLowerCase().includes("anual")
-  );
+  // Pago anual según el dato estructurado, no según que el texto libre
+  // mencione «anual» (varios lo mencionan como opción con descuento,
+  // pero su precio de entrada verificado es de pago mensual).
+  const conPagoAnual = herramientas.filter((h) => h.planes_coste?.pago === "anual");
 
   const faq = [
     {
@@ -59,11 +64,11 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
     },
     {
       q: "¿Hay software de clínica gratuito?",
-      a: `Sí, aunque es la excepción: ${conPlanGratis.map((h) => h.herramienta).join(" y ")} declaran plan gratuito según su web oficial verificada el ${FECHA_VERIFICACION_TEXTO}. El resto ofrece pruebas gratuitas de entre 7 y 30 días en la mayoría de los casos. Los planes gratuitos suelen tener límites (por ejemplo, número de reservas al mes), así que comprueba si encajan con tu volumen.`,
+      a: `Sí, aunque es la excepción: ${conPlanGratis.map((h) => h.herramienta).join(" y ")} declaran plan gratuito según su web oficial verificada el ${FECHA_VERIFICACION_TEXTO}. Las pruebas gratuitas declaradas duran entre 7 y 30 días según el fabricante, y algunos solo ofrecen demo o no publican la duración. Los planes gratuitos suelen tener límites (por ejemplo, número de reservas al mes), así que comprueba si encajan con tu volumen.`,
     },
     {
       q: "¿Merece la pena pagar el plan anual?",
-      a: `En varios fabricantes el precio publicado corresponde a pago anual y sale más barato que mes a mes. En nuestros datos verificados figuran con precio anual, entre otros: ${conPagoAnual.map((h) => `${h.herramienta} (${precioFmt(h.precio_desde)})`).join(", ")}. El ahorro compensa si ya has probado el programa y estás seguro; si aún dudas, empieza mes a mes.`,
+      a: `En ${conPagoAnual.length} fabricantes el precio de entrada verificado corresponde a pago anual (equivalente mensual) y sale más barato que mes a mes: ${conPagoAnual.map((h) => `${h.herramienta} (${precioFmt(h.precio_desde)})`).join(", ")}. Otros ofrecen descuento por pago anual, pero su precio de entrada verificado es mensual. El ahorro compensa si ya has probado el programa y estás seguro; si aún dudas, empieza mes a mes.`,
     },
     {
       q: "¿Qué pasa si un fabricante no publica su precio?",
@@ -211,7 +216,8 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         <h2 id="todos-los-precios-publicados-ordenados" className="pt-2 text-xl font-bold text-primary">Todos los precios publicados, ordenados</h2>
         <p>
           Resumen de los {conPrecio.length} programas con precio público verificado, de menor a mayor
-          precio de entrada, con la estimación para un equipo de 3 profesionales:
+          precio de entrada comparado sin IVA (la cifra es la oficial de cada fabricante), con la
+          estimación para un equipo de 3 profesionales:
         </p>
         <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-sm">
@@ -258,7 +264,8 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
             anuales más baratos que el pago mes a mes
             {conPagoAnual.length > 0 && (
               <>
-                {" "}(en nuestros datos: {conPagoAnual.map((h) => h.herramienta).join(", ")})
+                {" "}(precio de entrada en pago anual en nuestros datos:{" "}
+                {conPagoAnual.map((h) => h.herramienta).join(", ")})
               </>
             )}
             . Primero prueba, después compromete el año.

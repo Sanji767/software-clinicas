@@ -7,7 +7,7 @@ import BuscadorHero from "@/components/BuscadorHero";
 import SelloVerificacion from "@/components/SelloVerificacion";
 import Podio from "@/components/Podio";
 import Posicionamiento from "@/components/Posicionamiento";
-import { AVISO_PRECIOS, colorSector, FECHA_VERIFICACION_TEXTO, herramientas, porSector, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, compararPrecioEntrada, esSi, FECHA_VERIFICACION_TEXTO, herramientas, porSector, precioEntradaSinIva, precioFmt } from "@/lib/herramientas";
 import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: "¿Hay programas gratuitos para fisioterapia?",
-    a: `Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el ${FECHA_VERIFICACION_TEXTO}. La mayoría ofrece pruebas gratuitas de 14 a 30 días.`,
+    a: `Sí, pero pocos: Serenna tiene un plan gratuito de 10 reservas al mes y Qclinicas un plan Free permanente, según sus webs oficiales verificadas el ${FECHA_VERIFICACION_TEXTO}. Las pruebas gratuitas declaradas duran entre 7 y 30 días según el fabricante, y algunos solo ofrecen demo o no publican la duración: consta en cada ficha.`,
   },
   {
     q: "¿Por qué confiar en este comparador y no en el del fabricante?",
@@ -67,14 +67,14 @@ export default function Home() {
   const fisio = porSector("Fisioterapia");
   const escalera = [...herramientas]
     .filter((h) => h.precio_desde !== null)
-    .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
+    .sort(compararPrecioEntrada)
     .slice(0, 8);
-  const maxAnual = Math.max(...escalera.map((h) => (h.precio_desde ?? 0) * 12));
+  const maxAnual = Math.max(...escalera.map((h) => (precioEntradaSinIva(h) ?? 0) * 12));
   const conPrecio = herramientas.filter((h) => h.precio_desde !== null).length;
-  const conVerifactu = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si")).length;
+  const conVerifactu = herramientas.filter((h) => esSi(h.verifactu)).length;
   const fisioTop = [...fisio]
     .filter((h) => h.precio_desde !== null)
-    .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
+    .sort(compararPrecioEntrada)
     .slice(0, 5);
   const paresDestacados: { a: (typeof fisioTop)[number]; b: (typeof fisioTop)[number]; ruta: string }[] = [];
   for (let i = 0; i < fisioTop.length && paresDestacados.length < 6; i++) {
@@ -107,13 +107,18 @@ export default function Home() {
     { nombre: "VeriFactu", detalle: "Facturación verificable", href: "/verifactu-clinicas" },
     { nombre: "Calculadora de coste real", detalle: "Por tamaño de equipo", href: "/calculadora-precio" },
   ];
-  const panelPrecios = [
-    { slug: "tufisio", nota: "WhatsApp y TicketBAI declarados" },
-    { slug: "serenna", nota: "Plan gratis: 10 reservas/mes" },
-    { slug: "proodoos", nota: "WhatsApp desde el plan Esencial (35 €)" },
-  ]
-    .map(({ slug, nota }) => ({ h: porSlug(slug), nota }))
-    .filter((x): x is { h: NonNullable<typeof x.h>; nota: string } => Boolean(x.h));
+  // Panel = top 3 de fisioterapia por precio de entrada sin IVA, derivado
+  // de los datos (con «Fisio» ya dentro, Qclinicas encabeza); la nota es
+  // editorial por programa, el orden y la cifra no se escriben a mano.
+  const NOTAS_PANEL: Record<string, string> = {
+    "qclinicas-cloud": "Plan Free permanente; cobra por profesional",
+    tufisio: "WhatsApp y TicketBAI declarados",
+    proodoos: "WhatsApp desde el plan Esencial (35 €)",
+    serenna: "Plan gratis: 10 reservas/mes",
+  };
+  const panelPrecios = fisioTop
+    .slice(0, 3)
+    .map((h) => ({ h, nota: NOTAS_PANEL[h.slug] ?? h.modelo_cobro }));
   return (
     <div>
       <JsonLd datos={jsonLdWebsite()} />
@@ -235,7 +240,12 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-bold text-primary">Busca por tu especialidad</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {ESPECIALIDADES.map((e) => {
-            const n = porSector(e.sector).length;
+            // «Fisioterapia gratis» cuenta planes gratuitos reales (2), no
+            // todos los programas de fisioterapia.
+            const n =
+              e.href === "/software-fisioterapia-gratis"
+                ? herramientas.filter((h) => esSi(h.plan_gratis)).length
+                : porSector(e.sector).length;
             const color = colorSector(e.sector);
             return (
               <Link key={e.href} href={e.href} className="group overflow-hidden rounded-2xl border border-borde bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -318,15 +328,16 @@ export default function Home() {
 
       <section className="mb-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
-        <p className="mt-1 text-sm text-neutral-500">Precio de entrada × 12 meses, sin IVA salvo indicación. Verificado el {FECHA_VERIFICACION_TEXTO}.</p>
+        <p className="mt-1 text-sm text-neutral-500">Orden y barras comparados sin IVA; el importe anual es el precio oficial de entrada × 12 meses (sin IVA salvo indicación). Verificado el {FECHA_VERIFICACION_TEXTO}.</p>
         <div className="mt-4 space-y-2">
           {escalera.map((h) => {
             const anual = (h.precio_desde ?? 0) * 12;
+            const anualSinIva = (precioEntradaSinIva(h) ?? 0) * 12;
             return (
               <div key={h.slug} className="flex items-center gap-3 text-sm">
                 <Link href={`/herramienta/${h.slug}`} className="flex min-h-11 w-24 shrink-0 items-center truncate font-medium text-neutral-700 hover:text-primary hover:underline sm:w-36">{h.herramienta}</Link>
                 <div className="h-4 flex-1 rounded-full bg-fondo-suave">
-                  <div className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento" style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }} />
+                  <div className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento" style={{ width: `${Math.max(4, (anualSinIva / maxAnual) * 100)}%` }} />
                 </div>
                 <span className="w-20 shrink-0 text-right font-semibold text-primary sm:w-24">{anual.toLocaleString("es-ES", { maximumFractionDigits: 0 })} €/año</span>
               </div>

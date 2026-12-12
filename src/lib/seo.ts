@@ -1,8 +1,7 @@
-import { FECHA_VERIFICACION_ISO, type Herramienta } from "@/lib/herramientas";
+import type { Herramienta } from "@/lib/herramientas";
 
 export const SITE_URL = "https://clinicasoftware.es";
 export const SITE_NAME = "ClinicaSoftware.es";
-export const FECHA_VERIFICACION = FECHA_VERIFICACION_ISO;
 
 export function jsonLdWebsite() {
   return {
@@ -23,6 +22,7 @@ export function jsonLdWebsite() {
 function ofertaDe(h: Herramienta) {
   if (h.precio_desde === null) return {};
   const iva = h.planes_coste?.iva;
+  const pagoAnual = h.planes_coste?.pago === "anual";
   return {
     offers: {
       "@type": "Offer",
@@ -33,14 +33,16 @@ function ofertaDe(h: Herramienta) {
         price: h.precio_desde,
         priceCurrency: "EUR",
         unitText: "mes",
-        billingDuration: "P1M",
+        // Precio mensual equivalente: si el fabricante cobra anual, la
+        // duración de facturación es un año, no un mes.
+        billingDuration: pagoAnual ? "P1Y" : "P1M",
         ...(iva === "IVA incluido"
           ? { valueAddedTaxIncluded: true }
           : iva === "sin IVA"
             ? { valueAddedTaxIncluded: false }
             : {}),
       },
-      description: `Precio de entrada mensual del fabricante, verificado el ${FECHA_VERIFICACION} en su web oficial: ${h.precio_texto}. ClinicaSoftware.es no vende este programa.`,
+      description: `Precio de entrada mensual${pagoAnual ? " equivalente, con pago anual," : ""} del fabricante, verificado el ${h.fecha_fuente} en su web oficial: ${h.precio_texto}. ClinicaSoftware.es no vende este programa.`,
     },
   };
 }
@@ -87,7 +89,7 @@ export function jsonLdBreadcrumb(migas: { nombre: string; ruta: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: m.nombre,
-      item: m.ruta === "/" ? SITE_URL : `${SITE_URL}${m.ruta}`,
+      item: m.ruta === "/" ? `${SITE_URL}/` : `${SITE_URL}${m.ruta}`,
     })),
   };
 }

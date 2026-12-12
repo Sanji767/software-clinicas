@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { costeEquipo, detalleCoste, esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { costeEquipo, detalleCoste, esSi, precioEntradaSinIva, precioFmt, precioSinIva, tieneFuncion, type Herramienta } from "@/lib/herramientas";
 
 interface Fila {
   etiqueta: string;
@@ -12,29 +12,45 @@ interface Fila {
 }
 
 function filasDe(a: Herramienta, b: Herramienta): Fila[] {
-  const precio = (x: Herramienta, y: Herramienta) =>
-    x.precio_desde !== null && y.precio_desde !== null && x.precio_desde < y.precio_desde;
+  // «Ventaja» de precio solo si AMBOS publican cifra, comparando sin IVA
+  // (la cifra mostrada es la oficial): contra «Pedir presupuesto» no se
+  // gana nada, porque el precio desconocido podría ser menor.
+  const precio = (x: Herramienta, y: Herramienta) => {
+    const px = precioEntradaSinIva(x);
+    const py = precioEntradaSinIva(y);
+    return px !== null && py !== null && px < py;
+  };
+  const coste = (x: Herramienta, y: Herramienta, n: number) => {
+    const dx = detalleCoste(x, n);
+    const dy = detalleCoste(y, n);
+    if (!dx || !dy) return false;
+    const cx = precioSinIva(dx.coste, dx.iva);
+    const cy = precioSinIva(dy.coste, dy.iva);
+    return cx !== null && cy !== null && cx < cy;
+  };
+  // plan_gratis y verifactu con esSi estricto; el resto cuenta la prosa.
   const si = (x: string, y: string) => esSi(x) && !esSi(y);
+  const funcion = (x: string, y: string) => tieneFuncion(x) && !tieneFuncion(y);
   return [
     { etiqueta: "Precio de entrada", va: precioFmt(a.precio_desde), vb: precioFmt(b.precio_desde), ganaA: precio(a, b), ganaB: precio(b, a) },
     ...[1, 3, 5, 10].map((n) => ({
       etiqueta: `Coste estimado · ${n} ${n === 1 ? "profesional" : "profesionales"} (tramo de plan)`,
       va: detalleCoste(a, n) ? `${precioFmt(costeEquipo(a, n))} · ${detalleCoste(a, n)?.plan}` : "Pedir presupuesto",
       vb: detalleCoste(b, n) ? `${precioFmt(costeEquipo(b, n))} · ${detalleCoste(b, n)?.plan}` : "Pedir presupuesto",
-      ganaA: (costeEquipo(a, n) ?? Infinity) < (costeEquipo(b, n) ?? Infinity),
-      ganaB: (costeEquipo(b, n) ?? Infinity) < (costeEquipo(a, n) ?? Infinity),
+      ganaA: coste(a, b, n),
+      ganaB: coste(b, a, n),
     })),
     { etiqueta: "Modelo de cobro", va: a.modelo_cobro, vb: b.modelo_cobro, ganaA: false, ganaB: false },
     { etiqueta: "Plan gratis", va: a.plan_gratis, vb: b.plan_gratis, ganaA: si(a.plan_gratis, b.plan_gratis), ganaB: si(b.plan_gratis, a.plan_gratis) },
     { etiqueta: "Prueba gratuita", va: a.prueba_gratis, vb: b.prueba_gratis, ganaA: false, ganaB: false },
     { etiqueta: "VeriFactu", va: a.verifactu, vb: b.verifactu, ganaA: si(a.verifactu, b.verifactu), ganaB: si(b.verifactu, a.verifactu) },
-    { etiqueta: "TicketBAI", va: a.ticketbai, vb: b.ticketbai, ganaA: si(a.ticketbai, b.ticketbai), ganaB: si(b.ticketbai, a.ticketbai) },
-    { etiqueta: "WhatsApp", va: a.whatsapp, vb: b.whatsapp, ganaA: si(a.whatsapp, b.whatsapp), ganaB: si(b.whatsapp, a.whatsapp) },
-    { etiqueta: "Cita online", va: a.cita_online, vb: b.cita_online, ganaA: si(a.cita_online, b.cita_online), ganaB: si(b.cita_online, a.cita_online) },
-    { etiqueta: "Historia clínica", va: a.historia_clinica, vb: b.historia_clinica, ganaA: si(a.historia_clinica, b.historia_clinica), ganaB: si(b.historia_clinica, a.historia_clinica) },
-    { etiqueta: "Bonos", va: a.bonos, vb: b.bonos, ganaA: si(a.bonos, b.bonos), ganaB: si(b.bonos, a.bonos) },
-    { etiqueta: "Multicentro", va: a.multicentro, vb: b.multicentro, ganaA: si(a.multicentro, b.multicentro), ganaB: si(b.multicentro, a.multicentro) },
-    { etiqueta: "IA", va: a.ia, vb: b.ia, ganaA: si(a.ia, b.ia), ganaB: si(b.ia, a.ia) },
+    { etiqueta: "TicketBAI", va: a.ticketbai, vb: b.ticketbai, ganaA: funcion(a.ticketbai, b.ticketbai), ganaB: funcion(b.ticketbai, a.ticketbai) },
+    { etiqueta: "WhatsApp", va: a.whatsapp, vb: b.whatsapp, ganaA: funcion(a.whatsapp, b.whatsapp), ganaB: funcion(b.whatsapp, a.whatsapp) },
+    { etiqueta: "Cita online", va: a.cita_online, vb: b.cita_online, ganaA: funcion(a.cita_online, b.cita_online), ganaB: funcion(b.cita_online, a.cita_online) },
+    { etiqueta: "Historia clínica", va: a.historia_clinica, vb: b.historia_clinica, ganaA: funcion(a.historia_clinica, b.historia_clinica), ganaB: funcion(b.historia_clinica, a.historia_clinica) },
+    { etiqueta: "Bonos", va: a.bonos, vb: b.bonos, ganaA: funcion(a.bonos, b.bonos), ganaB: funcion(b.bonos, a.bonos) },
+    { etiqueta: "Multicentro", va: a.multicentro, vb: b.multicentro, ganaA: funcion(a.multicentro, b.multicentro), ganaB: funcion(b.multicentro, a.multicentro) },
+    { etiqueta: "IA", va: a.ia, vb: b.ia, ganaA: funcion(a.ia, b.ia), ganaB: funcion(b.ia, a.ia) },
   ];
 }
 

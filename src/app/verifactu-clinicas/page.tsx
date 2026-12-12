@@ -3,7 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, herramientas } from "@/lib/herramientas";
+import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, esSi, herramientas } from "@/lib/herramientas";
 import { jsonLdBreadcrumb } from "@/lib/seo";
 
 const MIGAS = [
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function VerifactuClinicas() {
-  const lista = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si"));
+  const lista = herramientas.filter((h) => esSi(h.verifactu));
   return (
     <article>
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />

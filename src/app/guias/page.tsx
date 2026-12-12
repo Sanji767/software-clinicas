@@ -34,7 +34,7 @@ const GUIAS = [
   {
     ruta: "/software-fisioterapia-gratis",
     titulo: "Software de fisioterapia gratis: planes gratuitos reales y pruebas (2026)",
-    desc: "Qué programas son gratis de verdad: planes permanentes verificados, pruebas de 14 a 30 días y los límites que hay que mirar antes de empezar.",
+    desc: "Qué programas son gratis de verdad: planes permanentes verificados, pruebas declaradas por cada fabricante y los límites que hay que mirar antes de empezar.",
     foto: null,
     alt: "",
   },

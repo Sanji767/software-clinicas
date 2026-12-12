@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PaginaEspecialidad from "@/components/PaginaEspecialidad";
-import { esSi, herramientas } from "@/lib/herramientas";
+import { herramientas, tieneFuncion } from "@/lib/herramientas";
 
 export const metadata: Metadata = {
   title: "Mejor software para clínicas pequeñas en España: comparativa 2026",
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function SoftwareClinicas() {
   const lista = herramientas.filter((h) => h.sector_principal === "Multi-especialidad");
-  const multicentro = lista.filter((h) => esSi(h.multicentro)).length;
+  const multicentro = lista.filter((h) => tieneFuncion(h.multicentro)).length;
   const sinPrecio = lista.filter((h) => h.precio_desde === null).length;
   return (
     <PaginaEspecialidad

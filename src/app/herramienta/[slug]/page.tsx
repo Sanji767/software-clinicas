@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import SelloVerificacion from "@/components/SelloVerificacion";
-import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, idealPara, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, idealPara, insignias, mejorPara, porSlug, precioFmt, tieneFuncion } from "@/lib/herramientas";
 import analisisPares from "@/data/analisis-pares.json";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 function Fila({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  const positivo = esSi(valor);
+  const positivo = tieneFuncion(valor);
   return (
     <div className="flex items-center justify-between gap-4 border-b border-neutral-100 py-3">
       <span className="text-sm font-medium text-neutral-500">{etiqueta}</span>
@@ -62,10 +62,10 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
   if (esSi(h.plan_gratis)) aFavor.push(detalleSi(h.plan_gratis) ? `Plan gratis: ${detalleSi(h.plan_gratis)}` : "Plan gratis");
   if (esSi(h.verifactu)) aFavor.push("Declara compatibilidad con VeriFactu");
   else aVigilar.push(`VeriFactu: ${h.verifactu || "sin confirmar"}`);
-  if (esSi(h.whatsapp)) aFavor.push("WhatsApp para pacientes");
-  if (esSi(h.cita_online)) aFavor.push("Reserva de cita online");
-  if (esSi(h.multicentro)) aFavor.push("Gestión multicentro");
-  if (h.prueba_gratis && !h.prueba_gratis.toLowerCase().startsWith("no")) aFavor.push(`Prueba gratuita: ${h.prueba_gratis}`);
+  if (tieneFuncion(h.whatsapp)) aFavor.push("WhatsApp para pacientes");
+  if (tieneFuncion(h.cita_online)) aFavor.push("Reserva de cita online");
+  if (tieneFuncion(h.multicentro)) aFavor.push("Gestión multicentro");
+  if (tieneFuncion(h.prueba_gratis)) aFavor.push(`Prueba gratuita: ${h.prueba_gratis}`);
   if (h.modelo_cobro.toLowerCase().includes("profesional")) aVigilar.push("Cobra por profesional: el coste crece con tu equipo");
   // Miga de sector a su página de especialidad real; si el sector no
   // tiene página propia (dental, estética…), se omite la miga en vez de

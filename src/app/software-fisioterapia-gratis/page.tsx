@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, detalleSi, esSi, FECHA_VERIFICACION_TEXTO, herramientas, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, compararPrecioEntrada, detalleSi, diasPruebaDeclarados, esSi, FECHA_VERIFICACION_TEXTO, herramientas, porSector, precioFmt, tieneFuncion } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdItemList } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Software de fisioterapia gratis en España: planes gratuitos reales y pruebas (2026)",
   description:
-    "Qué programas de fisioterapia son gratis de verdad en España: planes gratuitos permanentes verificados, pruebas gratuitas de 14 a 30 días y los límites que hay que mirar antes de empezar.",
+    "Qué programas de fisioterapia son gratis de verdad en España: planes gratuitos permanentes verificados, pruebas gratuitas declaradas por cada fabricante y los límites que hay que mirar antes de empezar.",
   alternates: { canonical: "/software-fisioterapia-gratis" },
 };
 
@@ -26,14 +26,17 @@ const SECCIONES = [
 ];
 
 export default function GuiaSoftwareFisioterapiaGratis() {
-  const gratis = herramientas.filter((h) => esSi(h.plan_gratis));
-  const conPrueba = herramientas.filter(
-    (h) => !esSi(h.plan_gratis) && h.prueba_gratis && !h.prueba_gratis.toLowerCase().startsWith("no")
-  );
-  const fisio = herramientas.filter((h) => h.sector_principal === "Fisioterapia");
-  const fisioBarato = [...fisio]
-    .filter((h) => h.precio_desde !== null)
-    .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))[0];
+  // Ámbito fisioterapia de verdad: también los multi-especialidad que
+  // declaran «Fisio» (Qclinicas, con plan Free, encabeza el precio).
+  const fisio = porSector("Fisioterapia");
+  const gratis = fisio.filter((h) => esSi(h.plan_gratis));
+  const conPrueba = fisio.filter((h) => !esSi(h.plan_gratis) && tieneFuncion(h.prueba_gratis));
+  const fisioBarato = [...fisio].filter((h) => h.precio_desde !== null).sort(compararPrecioEntrada)[0];
+  const dias = diasPruebaDeclarados(fisio.map((h) => h.prueba_gratis));
+  const rangoPruebas =
+    dias.length > 0
+      ? `entre ${Math.min(...dias)} y ${Math.max(...dias)} días según el fabricante`
+      : "con la duración que declare cada fabricante";
 
   const faq = [
     {
@@ -42,7 +45,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
     },
     {
       q: "¿Cuánto duran las pruebas gratuitas?",
-      a: "Lo habitual en los programas comparados es entre 14 y 30 días. Algunas piden tarjeta y otras no; comprueba en cada ficha qué declara el fabricante antes de registrarte.",
+      a: `En los programas de fisioterapia comparados, las pruebas declaradas duran ${rangoPruebas}; algunos no publican la duración u ofrecen solo demo. Algunas piden tarjeta y otras no; comprueba en cada ficha qué declara el fabricante antes de registrarte.`,
     },
     {
       q: "¿Qué pasa cuando se acaba la prueba?",
@@ -51,7 +54,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
     {
       q: "¿Cuál es el programa de fisioterapia más barato si pago?",
       a: fisioBarato
-        ? `El precio de entrada verificado más bajo entre los programas de fisioterapia es ${fisioBarato.herramienta}, desde ${precioFmt(fisioBarato.precio_desde)} (${fisioBarato.modelo_cobro.toLowerCase()}). El coste real depende de tu equipo: míralo en la calculadora.`
+        ? `El precio de entrada verificado más bajo entre los programas que declaran fisioterapia, comparado sin IVA, es ${fisioBarato.herramienta}, desde ${precioFmt(fisioBarato.precio_desde)} (${fisioBarato.modelo_cobro.toLowerCase()}). El coste real depende de tu equipo: míralo en la calculadora.`
         : "Consulta la comparativa de fisioterapia para ver los precios de entrada verificados.",
     },
   ];
@@ -71,9 +74,10 @@ export default function GuiaSoftwareFisioterapiaGratis() {
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
           «Gratis» en software de clínicas puede significar tres cosas muy distintas: un plan gratuito
-          permanente con límites, una prueba de 14–30 días, o un precio de entrada tan bajo que casi lo
-          parece. Esta guía separa unas de otras con los datos de los {herramientas.length} programas que
-          comparamos, verificados en la web oficial de cada fabricante.
+          permanente con límites, una prueba gratuita ({rangoPruebas}), o un precio de entrada tan bajo
+          que casi lo parece. Esta guía separa unas de otras con los datos de los {fisio.length}{" "}
+          programas que declaran fisioterapia de los {herramientas.length} que comparamos, verificados
+          en la web oficial de cada fabricante.
         </p>
 
         <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
@@ -89,8 +93,8 @@ export default function GuiaSoftwareFisioterapiaGratis() {
 
         <h2 id="gratis-de-verdad" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">Gratis de verdad: los planes permanentes</h2>
         <p>
-          De los {herramientas.length} programas comparados, solo {gratis.length} declaran un plan gratuito
-          permanente en su web oficial:
+          De los {fisio.length} programas que declaran fisioterapia, solo {gratis.length} declaran un
+          plan gratuito permanente en su web oficial:
         </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {gratis.map((h) => (
@@ -115,8 +119,9 @@ export default function GuiaSoftwareFisioterapiaGratis() {
 
         <h2 id="pruebas" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">Pruebas gratuitas: la vía más común</h2>
         <p>
-          La mayoría de programas ofrece una prueba gratuita de 14 a 30 días. Estos son los que la declaran
-          en su web oficial, con lo que dice cada uno:
+          Estos son los programas de fisioterapia que declaran prueba gratuita en su web oficial
+          ({rangoPruebas}), con lo que dice cada uno. Los que solo ofrecen demo o no publican prueba no
+          aparecen en esta lista:
         </p>
         <ul className="space-y-2">
           {conPrueba.map((h) => (

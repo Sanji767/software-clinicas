@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, porSector, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, compararPrecioEntrada, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, porSector, porSlug, precioFmt, tieneFuncion } from "@/lib/herramientas";
 import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ const MIGAS = [
 
 export default function GuiaElegirSoftwareFisioterapia() {
   const fisio = porSector("Fisioterapia");
-  const conPrecio = fisio.filter((h) => h.precio_desde !== null);
-  const precioMin = conPrecio.length ? Math.min(...conPrecio.map((h) => h.precio_desde as number)) : null;
-  const precioMax = conPrecio.length ? Math.max(...conPrecio.map((h) => h.precio_desde as number)) : null;
+  const conPrecio = fisio.filter((h) => h.precio_desde !== null).sort(compararPrecioEntrada);
+  const precioMin = conPrecio.length ? conPrecio[0].precio_desde : null;
+  const precioMax = conPrecio.length ? conPrecio[conPrecio.length - 1].precio_desde : null;
   const conVerifactu = fisio.filter((h) => esSi(h.verifactu)).length;
-  const conBonos = fisio.filter((h) => esSi(h.bonos)).length;
-  const conWhatsapp = fisio.filter((h) => esSi(h.whatsapp)).length;
+  const conBonos = fisio.filter((h) => tieneFuncion(h.bonos)).length;
+  const conWhatsapp = fisio.filter((h) => tieneFuncion(h.whatsapp)).length;
 
   // Ejemplos reales de cada modelo de cobro, calculados desde los datos.
   const ejProfesional = porSlug("serenna");
@@ -35,7 +35,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
   const faq = [
     {
       q: "¿Cuánto cuesta un software de fisioterapia en España?",
-      a: `Entre los ${fisio.length} programas de fisioterapia que comparamos con precio público verificado el ${FECHA_VERIFICACION_TEXTO}, el precio de entrada va de ${precioFmt(precioMin)} a ${precioFmt(precioMax)}. El coste real depende del modelo de cobro y del tamaño de tu equipo: puedes estimarlo en nuestra calculadora de coste por equipo.`,
+      a: `De los ${fisio.length} programas que declaran fisioterapia, ${conPrecio.length} publican precio verificado el ${FECHA_VERIFICACION_TEXTO}: el precio de entrada va de ${precioFmt(precioMin)} a ${precioFmt(precioMax)} (comparado sin IVA; la cifra es la oficial de cada fabricante). El coste real depende del modelo de cobro y del tamaño de tu equipo: puedes estimarlo en nuestra calculadora de coste por equipo.`,
     },
     {
       q: "¿Qué funciones son imprescindibles en un programa de fisioterapia?",
@@ -51,7 +51,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
     },
     {
       q: "¿Puedo probar un programa de fisioterapia antes de pagar?",
-      a: "La mayoría de fabricantes ofrece prueba gratuita de entre 7 y 30 días, a menudo sin tarjeta. Aprovecha la prueba con datos reales de tu clínica (agenda de una semana, bonos activos y facturación) y comprueba también cómo exportar tus datos si decides cambiar.",
+      a: "Muchos fabricantes declaran prueba gratuita de entre 7 y 30 días, a menudo sin tarjeta; otros no publican la duración u ofrecen solo demo (consta en cada ficha). Aprovecha la prueba con datos reales de tu clínica (agenda de una semana, bonos activos y facturación) y comprueba también cómo exportar tus datos si decides cambiar.",
     },
   ];
 

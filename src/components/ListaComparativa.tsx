@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import TarjetaHerramienta from "@/components/TarjetaHerramienta";
-import { esSi, FECHA_VERIFICACION_TEXTO, numFunciones, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { compararPrecioEntrada, esSi, FECHA_VERIFICACION_TEXTO, normalizarTexto, numFunciones, precioEntradaSinIva, precioFmt, type Herramienta } from "@/lib/herramientas";
 
 type Filtro = "todas" | "precio" | "gratis" | "verifactu" | "baratas";
 
@@ -12,7 +12,7 @@ const FILTROS: { id: Filtro; etiqueta: string; aplica: (h: Herramienta) => boole
   { id: "precio", etiqueta: "Con precio publicado", aplica: (h) => h.precio_desde !== null },
   { id: "gratis", etiqueta: "Plan gratis", aplica: (h) => esSi(h.plan_gratis) },
   { id: "verifactu", etiqueta: "Con VeriFactu", aplica: (h) => esSi(h.verifactu) },
-  { id: "baratas", etiqueta: "Menos de 30 €/mes", aplica: (h) => h.precio_desde !== null && h.precio_desde < 30 },
+  { id: "baratas", etiqueta: "Menos de 30 €/mes sin IVA", aplica: (h) => { const p = precioEntradaSinIva(h); return p !== null && p < 30; } },
 ];
 
 type Prioridad = "precio" | "funciones" | "verifactu" | "gratis";
@@ -29,11 +29,18 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
   const [orden, setOrden] = useState<"precio" | "nombre">("precio");
   const [prioridad, setPrioridad] = useState<Prioridad>("precio");
   const [busqueda, setBusqueda] = useState("");
+  // Búsqueda sin acentos y por nombre + sector declarado («psicologia»
+  // encuentra a los que declaran psicología, «fisio» a los de fisio).
+  const coincideBusqueda = (h: Herramienta) => {
+    const q = normalizarTexto(busqueda);
+    if (!q) return true;
+    return normalizarTexto(`${h.herramienta} ${h.sector_principal} ${h.otros_sectores}`).includes(q);
+  };
   const visibles = useMemo(() => {
     const f = FILTROS.find((x) => x.id === filtro) ?? FILTROS[0];
-    const q = busqueda.trim().toLowerCase();
-    const filtradas = lista.filter(f.aplica).filter((h) => !q || h.herramienta.toLowerCase().includes(q));
-    const porPrecio = (a: Herramienta, b: Herramienta) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity);
+    const filtradas = lista.filter(f.aplica).filter(coincideBusqueda);
+    // Orden por precio normalizado sin IVA, nulos al final, empate por nombre.
+    const porPrecio = compararPrecioEntrada;
     return [...filtradas].sort((a, b) => {
       if (orden === "nombre") return a.herramienta.localeCompare(b.herramienta, "es");
       if (prioridad === "funciones") return numFunciones(b) - numFunciones(a) || porPrecio(a, b);
@@ -41,21 +48,24 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
       if (prioridad === "gratis") return Number(esSi(b.plan_gratis)) - Number(esSi(a.plan_gratis)) || porPrecio(a, b);
       return porPrecio(a, b);
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lista, filtro, orden, prioridad, busqueda]);
 
   const conPrecio = visibles.filter((h) => h.precio_desde !== null);
-  const maxAnual = Math.max(1, ...conPrecio.map((h) => (h.precio_desde ?? 0) * 12));
+  // Barras proporcionales al coste sin IVA; el importe anual mostrado es
+  // el precio oficial × 12, tal cual lo publica el fabricante.
+  const maxAnual = Math.max(1, ...conPrecio.map((h) => (precioEntradaSinIva(h) ?? 0) * 12));
 
   return (
     <div>
       <div className="mb-5">
-        <label className="sr-only" htmlFor="buscar-herramienta">Buscar un programa por nombre</label>
+        <label className="sr-only" htmlFor="buscar-herramienta">Buscar un programa por nombre o especialidad</label>
         <input
           id="buscar-herramienta"
           type="search"
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
-          placeholder="Busca un programa por nombre…"
+          placeholder="Busca por nombre o especialidad…"
           className="min-h-11 w-full rounded-full border border-borde bg-white px-5 py-3 text-base text-neutral-800 shadow-sm outline-none placeholder:text-neutral-500 focus:border-primary focus:ring-2 focus:ring-primary/20 sm:max-w-md sm:text-sm"
         />
         {busqueda.trim() && (
@@ -66,7 +76,8 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
       </div>
       <div className="mb-5 flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar programas">
         {FILTROS.map((f) => {
-          const n = lista.filter(f.aplica).length;
+          // Conteo coherente con la búsqueda activa, no con la lista total.
+          const n = lista.filter(coincideBusqueda).filter(f.aplica).length;
           return (
             <button
               key={f.id}
@@ -126,22 +137,35 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
         ))}
       </div>
       {visibles.length === 0 && (
-        <p className="rounded-xl border border-borde bg-white p-6 text-center text-neutral-600">
-          Ninguna herramienta cumple este filtro con datos verificados.
-        </p>
+        <div className="rounded-xl border border-borde bg-white p-6 text-center text-neutral-600">
+          <p>
+            Ningún programa coincide
+            {busqueda.trim() ? <> con «{busqueda.trim()}»</> : null}
+            {filtro !== "todas" ? " con este filtro" : ""} en los datos verificados.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setBusqueda("");
+              setFiltro("todas");
+            }}
+            className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-mid"
+          >
+            Limpiar búsqueda y filtro
+          </button>
+        </div>
       )}
 
       {conPrecio.length > 1 && (
         <section className="mt-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
           <h2 className="text-xl font-bold text-primary">Coste anual de entrada, de un vistazo</h2>
           <p className="mt-1 text-sm text-neutral-500">
-            Precio de entrada × 12 meses, sin IVA salvo indicación en la ficha. Verificado el {FECHA_VERIFICACION_TEXTO}.
+            Orden y barras comparados sin IVA; el importe anual es el precio oficial de entrada × 12 meses (sin IVA salvo indicación en la ficha). Verificado el {FECHA_VERIFICACION_TEXTO}.
           </p>
           <div className="mt-5 space-y-3">
-            {[...conPrecio]
-              .sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))
-              .map((h) => {
+            {[...conPrecio].sort(compararPrecioEntrada).map((h) => {
                 const anual = (h.precio_desde ?? 0) * 12;
+                const anualSinIva = (precioEntradaSinIva(h) ?? 0) * 12;
                 return (
                   <div key={h.slug} className="flex items-center gap-3 text-sm">
                     <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 w-28 shrink-0 items-center truncate py-2 font-medium text-neutral-700 hover:text-primary hover:underline sm:w-40">
@@ -150,7 +174,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
                     <div className="h-4 flex-1 rounded-full bg-fondo-suave" aria-hidden>
                       <div
                         className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento"
-                        style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }}
+                        style={{ width: `${Math.max(4, (anualSinIva / maxAnual) * 100)}%` }}
                       />
                     </div>
                     <span className="w-24 shrink-0 text-right font-semibold text-primary">

@@ -1,15 +1,13 @@
 import Link from "next/link";
-import { esSi, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { compararPrecioEntrada, precioFmt, tieneFuncion, type Herramienta } from "@/lib/herramientas";
 
 function Marca({ valor }: { valor: string }) {
-  if (esSi(valor)) return <span className="font-medium text-primary">{valor}</span>;
+  if (tieneFuncion(valor)) return <span className="font-medium text-primary">{valor}</span>;
   return <span className="text-neutral-500">{valor || "—"}</span>;
 }
 
 export default function TablaComparativa({ lista }: { lista: Herramienta[] }) {
-  const ordenada = [...lista].sort(
-    (a, b) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity)
-  );
+  const ordenada = [...lista].sort(compararPrecioEntrada);
   return (
     <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
       <table className="w-full min-w-[760px] text-left text-sm">

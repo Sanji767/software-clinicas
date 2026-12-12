@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
 import { jsonLdBreadcrumb } from "@/lib/seo";
-import { AVISO_PRECIOS, costeEquipo, detalleCoste, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
+import { AVISO_PRECIOS, compararPrecioEntrada, costeEquipo, detalleCoste, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
 
 type AnalisisAlternativas = {
   motivo: string;
@@ -135,7 +135,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
 
   const alternativas = herramientas
     .filter((o) => o.slug !== h.slug && o.sector_principal === h.sector_principal)
-    .sort((a, b) => (a.precio_desde ?? Infinity) - (b.precio_desde ?? Infinity));
+    .sort(compararPrecioEntrada);
   // Resto: solo multi-especialidad (cubren también este sector); nunca
   // rellenar con programas de sectores ajenos (dental, estética…).
   const resto = herramientas.filter(

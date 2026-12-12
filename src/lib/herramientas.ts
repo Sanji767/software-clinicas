@@ -2,9 +2,45 @@ import { z } from "zod";
 import data from "@/data/herramientas.json";
 import historialData from "@/data/historial-precios.json";
 import { costeEquipo as costeEquipoPuro, detalleCoste as detalleCostePuro, type PlanesCoste } from "@/lib/coste";
+import {
+  coincideSector,
+  compararCosteSinIva,
+  compararPrecioEntrada,
+  diasPruebaDeclarados,
+  esSi,
+  normalizarTexto,
+  precioEntradaSinIva,
+  precioSinIva,
+  tieneFuncion,
+} from "@/lib/logica";
 
 export { costeEquipoPuro as costeEquipo, detalleCostePuro as detalleCoste };
 export type { PlanesCoste };
+// Lógica pura (src/lib/logica.ts, con tests): esSi estricto para
+// plan_gratis/verifactu; tieneFuncion para el resto de funciones.
+export {
+  compararCosteSinIva,
+  compararPrecioEntrada,
+  diasPruebaDeclarados,
+  esSi,
+  normalizarTexto,
+  precioEntradaSinIva,
+  precioSinIva,
+  tieneFuncion,
+};
+
+/** Fecha ISO real de calendario: «2026-02-31» no existe y debe romper. */
+function esFechaReal(f: string): boolean {
+  const [a, m, d] = f.split("-").map(Number);
+  const fecha = new Date(Date.UTC(a, m - 1, d));
+  return fecha.getUTCFullYear() === a && fecha.getUTCMonth() === m - 1 && fecha.getUTCDate() === d;
+}
+
+const FechaSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine(esFechaReal, "Fecha inexistente en el calendario")
+  .refine((f) => f <= new Date(Date.now() + 86400000).toISOString().slice(0, 10), "La fecha no puede ser futura");
 
 const HerramientaSchema = z.object({
   herramienta: z.string().min(1),
@@ -32,36 +68,77 @@ const HerramientaSchema = z.object({
     .string()
     .min(1)
     .regex(/\.[a-z]{2,}/i, "La fuente debe incluir el dominio oficial consultado"),
-  fecha_fuente: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
-    .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de fuente inválida")
-    .refine((f) => f <= new Date(Date.now() + 86400000).toISOString().slice(0, 10), "La fecha de fuente no puede ser futura"),
+  fecha_fuente: FechaSchema,
   // Escalera de planes verificada en la web oficial (re-auditoría
   // 2026-12-12): única fuente para el coste por tamaño de equipo.
   planes_coste: z
     .object({
       unidad: z.string().min(1),
-      iva: z.string().min(1),
-      pago: z.string().min(1),
+      iva: z.enum(["sin IVA", "IVA incluido"]),
+      pago: z.enum(["mensual", "anual"]),
       nota: z.string().min(1),
       tramos: z
         .array(
-          z.object({
-            plan: z.string().min(1),
-            precio: z.number().positive(),
-            desde: z.number().int().min(1),
-            hasta: z.number().int().min(1).nullable(),
-            incluidos: z.number().int().min(0),
-            extra_por_profesional: z.number().min(0),
-          })
+          z
+            .object({
+              plan: z.string().min(1),
+              precio: z.number().positive(),
+              desde: z.number().int().min(1),
+              hasta: z.number().int().min(1).nullable(),
+              incluidos: z.number().int().min(0),
+              extra_por_profesional: z.number().min(0),
+            })
+            .strict()
         )
         .min(1),
     })
+    .strict()
     .nullable(),
   programa_afiliado: z.string(),
   notas: z.string(),
-});
+})
+  // Sin campos legacy ni desconocidos: un campo nuevo en los datos exige
+  // declararlo aquí a propósito (así salió precio_desde_eur_mes_sin_iva).
+  .strict()
+  .superRefine((h, ctx) => {
+    // Invariantes de precio: sin precio publicado no hay planes, y con
+    // precio el coste a 1 profesional es el precio de entrada oficial.
+    if ((h.precio_desde === null) !== (h.planes_coste === null)) {
+      ctx.addIssue({
+        code: "custom",
+        message: `${h.slug}: precio_desde null si y solo si planes_coste null`,
+      });
+      return;
+    }
+    if (!h.planes_coste || h.precio_desde === null) return;
+    const coste1 = costeEquipoPuro(h, 1);
+    if (coste1 === null || Math.abs(coste1 - h.precio_desde) > 0.005) {
+      ctx.addIssue({
+        code: "custom",
+        message: `${h.slug}: coste a 1 profesional (${coste1}) != precio_desde (${h.precio_desde})`,
+      });
+    }
+    // Tramos contiguos desde 1: sin huecos ni solapes de equipo, y solo
+    // el último tramo puede no tener límite publicado (hasta null).
+    const tramos = h.planes_coste.tramos;
+    tramos.forEach((t, i) => {
+      if (t.hasta !== null && t.hasta < t.desde) {
+        ctx.addIssue({ code: "custom", message: `${h.slug}: tramo ${t.plan} con hasta < desde` });
+      }
+      if (i === 0 && t.desde !== 1) {
+        ctx.addIssue({ code: "custom", message: `${h.slug}: el primer tramo debe empezar en 1` });
+      }
+      if (i > 0) {
+        const anterior = tramos[i - 1];
+        if (anterior.hasta === null || t.desde !== anterior.hasta + 1) {
+          ctx.addIssue({
+            code: "custom",
+            message: `${h.slug}: tramos no contiguos entre ${anterior.plan} y ${t.plan}`,
+          });
+        }
+      }
+    });
+  });
 
 const DatosSchema = z
   .array(HerramientaSchema)
@@ -107,15 +184,13 @@ export const herramientas: Herramienta[] = DatosSchema.parse(data);
 // Historial de precio por programa (J19): cada re-verificación mensual (J16)
 // añade una entrada con fecha y precio de entrada observado en la web
 // oficial. Solo observaciones propias verificadas, nunca cifras de terceros.
-const EntradaHistorialSchema = z.object({
-  fecha: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/)
-    .refine((f) => !Number.isNaN(Date.parse(f)), "Fecha de historial inválida")
-    .refine((f) => f <= new Date(Date.now() + 86400000).toISOString().slice(0, 10), "La fecha de historial no puede ser futura"),
-  precio_desde: z.number().positive().nullable(),
-  nota: z.string().min(1),
-});
+const EntradaHistorialSchema = z
+  .object({
+    fecha: FechaSchema,
+    precio_desde: z.number().positive().nullable(),
+    nota: z.string().min(1),
+  })
+  .strict();
 
 export interface EntradaHistorial {
   fecha: string;
@@ -151,16 +226,12 @@ export function porSlug(slug: string): Herramienta | undefined {
   return herramientas.find((h) => h.slug === slug);
 }
 
+/** Programas que declaran el sector (principal u otros), sin acentos y
+ *  con sinónimos: «Fisio» cuenta como fisioterapia, «odontología» como
+ *  dental. Antes, los multi-especialidad que declaraban «Fisio» quedaban
+ *  fuera del hub de fisioterapia. */
 export function porSector(sector: string): Herramienta[] {
-  return herramientas.filter(
-    (h) =>
-      h.sector_principal.toLowerCase().includes(sector.toLowerCase()) ||
-      h.otros_sectores.toLowerCase().includes(sector.toLowerCase())
-  );
-}
-
-export function esSi(valor: string): boolean {
-  return valor.trim().toLowerCase().startsWith("si");
+  return herramientas.filter((h) => coincideSector(h, sector));
 }
 
 export function precioFmt(precio: number | null): string {
@@ -173,8 +244,11 @@ export function precioFmt(precio: number | null): string {
 
 export function insignias(h: Herramienta, lista: Herramienta[]): string[] {
   const badges: string[] = [];
-  const precios = lista.map((x) => x.precio_desde).filter((p): p is number => p !== null);
-  if (h.precio_desde !== null && precios.length && h.precio_desde === Math.min(...precios)) badges.push("Precio más bajo");
+  // «Precio más bajo» comparando sin IVA: un 29,15 € con IVA incluido
+  // (24,09 € sin IVA) es más barato que un 29 € sin IVA.
+  const precios = lista.map(precioEntradaSinIva).filter((p): p is number => p !== null);
+  const propio = precioEntradaSinIva(h);
+  if (propio !== null && precios.length && propio === Math.min(...precios)) badges.push("Precio más bajo");
   if (esSi(h.plan_gratis)) badges.push("Plan gratis");
   if (h.precio_desde !== null) badges.push("Precio publicado");
   if (esSi(h.verifactu)) badges.push("VeriFactu");
@@ -220,12 +294,15 @@ export function idealPara(h: Herramienta): string {
   if (modelo.includes("clínica") || modelo.includes("clinica")) return "Clínicas con equipo: el precio no sube por profesional";
   if (h.sector_principal === "Marketplace captación") return "Clínicas que buscan captar pacientes nuevos";
   if (modelo.includes("profesional")) return "Consultas de 1–3 profesionales que pagan solo por quien usa agenda";
-  if (esSi(h.multicentro)) return "Clínicas con varios centros o varias especialidades";
+  if (tieneFuncion(h.multicentro)) return "Clínicas con varios centros o varias especialidades";
   return `Consultas de ${h.sector_principal.toLowerCase()} que buscan un precio de entrada claro`;
 }
 
 export function numFunciones(h: Herramienta): number {
-  return [h.verifactu, h.ticketbai, h.whatsapp, h.cita_online, h.historia_clinica, h.bonos, h.multicentro, h.ia].filter((v) => esSi(v)).length;
+  // VeriFactu con esSi estricto; el resto cuenta también la prosa
+  // positiva («Transcripción IA de pago», «Portal del paciente…»).
+  const resto = [h.ticketbai, h.whatsapp, h.cita_online, h.historia_clinica, h.bonos, h.multicentro, h.ia];
+  return (esSi(h.verifactu) ? 1 : 0) + resto.filter((v) => tieneFuncion(v)).length;
 }
 
 /** Fecha de la última verificación de precios, derivada de los datos:

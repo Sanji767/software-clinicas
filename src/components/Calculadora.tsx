@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { detalleCoste, FECHA_VERIFICACION_TEXTO, porSector, herramientas, precioFmt } from "@/lib/herramientas";
+import { compararCosteSinIva, detalleCoste, FECHA_VERIFICACION_TEXTO, porSector, herramientas, precioFmt } from "@/lib/herramientas";
 
 // Calculadora como herramienta de decisión (Prompt 2, Fase 3):
 // - Estado compartible por URL: ?equipo=1|3|5|10&especialidad=…
@@ -70,9 +70,16 @@ export default function Calculadora() {
   const filas = useMemo(() => {
     const sector = ESPECIALIDADES.find((e) => e.id === especialidad)?.sector;
     const base = sector ? porSector(sector) : herramientas;
+    // Orden normalizado sin IVA (la cifra de cada fila es la oficial, con
+    // su nota); sin tramo publicado, al final; empate, por nombre.
     return base
       .map((h) => ({ h, detalle: detalleCoste(h, profesionales) }))
-      .sort((a, b) => (a.detalle?.coste ?? Infinity) - (b.detalle?.coste ?? Infinity));
+      .sort((a, b) =>
+        compararCosteSinIva(
+          { herramienta: a.h.herramienta, slug: a.h.slug, coste: a.detalle?.coste ?? null, iva: a.detalle?.iva },
+          { herramienta: b.h.herramienta, slug: b.h.slug, coste: b.detalle?.coste ?? null, iva: b.detalle?.iva }
+        )
+      );
   }, [profesionales, especialidad]);
 
   const etiquetaEspecialidad =
@@ -93,8 +100,10 @@ export default function Calculadora() {
         <h2 className="font-display text-base font-bold text-primary">Cómo leer esta tabla (supuestos)</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>
-            <strong>Orden:</strong> de menor a mayor coste mensual estimado para tu equipo. Sin
-            posiciones pagadas; los programas sin precio publicado van al final, visibles.
+            <strong>Orden:</strong> de menor a mayor coste mensual estimado para tu equipo,
+            comparado sin IVA para no mezclar cifras con y sin impuestos (la cifra de cada fila es
+            la oficial del fabricante, con su nota de IVA). Sin posiciones pagadas; los programas
+            sin precio publicado van al final, visibles.
           </li>
           <li>
             <strong>Plan y tramo:</strong> mostramos el plan publicado que cubre tu equipo, o la base
@@ -102,8 +111,9 @@ export default function Calculadora() {
             «precio de entrada × profesionales» salvo que el fabricante cobre así.
           </li>
           <li>
-            <strong>IVA:</strong> cada fila dice «sin IVA» o «IVA incluido» según la web oficial; no
-            mezclamos cifras con y sin IVA sin señalarlo. La mayoría publica sin IVA.
+            <strong>IVA:</strong> cada fila dice «sin IVA» o «IVA incluido» según la web oficial.
+            Para ordenar, los precios con IVA incluido se normalizan dividiendo entre 1,21; el
+            importe que ves no se toca. La mayoría publica sin IVA.
           </li>
           <li>
             <strong>Pago:</strong> cada fila dice pago mensual o anual. Con pago anual, la cifra es el

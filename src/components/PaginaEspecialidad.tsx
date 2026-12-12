@@ -4,19 +4,32 @@ import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
 import Podio from "@/components/Podio";
 import Posicionamiento from "@/components/Posicionamiento";
-import { AVISO_PRECIOS, detalleSi, esSi, FECHA_VERIFICACION_TEXTO, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { AVISO_PRECIOS, compararPrecioEntrada, detalleSi, diasPruebaDeclarados, esSi, FECHA_VERIFICACION_TEXTO, precioFmt, type Herramienta } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdItemList } from "@/lib/seo";
 
 function faqsDe(sector: string, lista: Herramienta[]) {
   const conPrecio = lista.filter((h) => h.precio_desde !== null);
-  const barato = [...conPrecio].sort((a, b) => (a.precio_desde ?? 0) - (b.precio_desde ?? 0))[0];
+  const barato = [...conPrecio].sort(compararPrecioEntrada)[0];
   const gratis = lista.filter((h) => esSi(h.plan_gratis));
   const verifactu = lista.filter((h) => esSi(h.verifactu));
+  // Rango de prueba derivado de los datos de ESTA lista: afirmar «14 a 30
+  // días» era falso en listas con pruebas de 7/10 días o solo demo.
+  const dias = diasPruebaDeclarados(lista.map((h) => h.prueba_gratis));
+  const rango =
+    dias.length > 0 && Math.min(...dias) !== Math.max(...dias)
+      ? `entre ${Math.min(...dias)} y ${Math.max(...dias)} días`
+      : dias.length > 0
+        ? `${dias[0]} días`
+        : "";
+  const textoPruebas =
+    dias.length > 0
+      ? `Las pruebas gratuitas con duración declarada en esta lista duran ${rango} según el fabricante (${dias.length} de ${lista.length} publican la duración; el resto no la publica, ofrece solo demo o tiene plan gratuito: mira cada ficha).`
+      : "En esta lista ningún fabricante declara una duración de prueba concreta en su web oficial: comprueba en cada ficha si ofrece prueba o solo demo antes de registrarte.";
   const faqs = [
     {
       q: `¿Cuánto cuesta un software para ${sector.toLowerCase()}?`,
       a: barato
-        ? `El precio de entrada verificado más bajo de esta comparativa es ${barato.herramienta}, desde ${precioFmt(barato.precio_desde)} (${barato.modelo_cobro.toLowerCase()}). El coste real depende de tu equipo: usa la calculadora para estimar 1, 3 o 5 profesionales. Precios verificados en la web oficial de cada fabricante el ${FECHA_VERIFICACION_TEXTO}.`
+        ? `El precio de entrada verificado más bajo de esta comparativa, comparado sin IVA, es ${barato.herramienta}, desde ${precioFmt(barato.precio_desde)} (${barato.modelo_cobro.toLowerCase()}${barato.planes_coste ? `, ${barato.planes_coste.iva}` : ""}). El coste real depende de tu equipo: usa la calculadora para estimar 1, 3 o 5 profesionales. Precios verificados en la web oficial de cada fabricante el ${FECHA_VERIFICACION_TEXTO}.`
         : "En esta categoría ningún fabricante publica su precio de forma abierta: hay que pedir presupuesto. Lo indicamos en cada ficha en lugar de mostrar estimaciones de terceros.",
     },
     {
@@ -28,8 +41,8 @@ function faqsDe(sector: string, lista: Herramienta[]) {
     {
       q: `¿Hay opciones gratuitas para ${sector.toLowerCase()}?`,
       a: gratis.length
-        ? `Sí: ${gratis.map((h) => `${h.herramienta}${detalleSi(h.plan_gratis) ? ` (${detalleSi(h.plan_gratis)})` : ""}`).join("; ")}. El resto ofrece pruebas gratuitas, normalmente de 14 a 30 días.`
-        : "No hay planes gratuitos permanentes en esta categoría según las webs oficiales verificadas; la mayoría ofrece prueba gratuita de 14 a 30 días.",
+        ? `Sí: ${gratis.map((h) => `${h.herramienta}${detalleSi(h.plan_gratis) ? ` (${detalleSi(h.plan_gratis)})` : ""}`).join("; ")}. ${textoPruebas}`
+        : `No hay planes gratuitos permanentes en esta categoría según las webs oficiales verificadas. ${textoPruebas}`,
     },
   ];
   return faqs;
@@ -71,6 +84,9 @@ export default function PaginaEspecialidad({
     ? `/calculadora-precio?equipo=3&especialidad=${paramCalculadora}`
     : "/calculadora-precio";
   const faqs = faqsDe(sector, lista);
+  // El podio necesita 3 precios publicados; sin podio (podología: 2) el
+  // enlace «Respuesta corta» apuntaría a un ancla muerta: no se enlaza.
+  const hayPodio = lista.filter((h) => h.precio_desde !== null).length >= 3;
   const migas = [
     { nombre: "Inicio", ruta: "/" },
     { nombre: sector, ruta },
@@ -88,7 +104,7 @@ export default function PaginaEspecialidad({
       </p>
       <nav aria-label="Índice de esta página" className="mt-5 flex flex-wrap gap-2">
         {[
-          { href: "#respuesta-corta", texto: "Respuesta corta" },
+          ...(hayPodio ? [{ href: "#respuesta-corta", texto: "Respuesta corta" }] : []),
           { href: "#comparativa", texto: "Comparativa completa" },
           ...(sustancia ? [{ href: "#en-esta-especialidad", texto: "En esta especialidad" }] : []),
           { href: "#como-elegir", texto: "Cómo elegir" },
@@ -104,9 +120,11 @@ export default function PaginaEspecialidad({
         ))}
       </nav>
       <div className="mt-6">
-        <div id="respuesta-corta" className="scroll-mt-28">
-          <Podio lista={lista} ambito={sector.toLowerCase()} />
-        </div>
+        {hayPodio && (
+          <div id="respuesta-corta" className="scroll-mt-28">
+            <Podio lista={lista} ambito={sector.toLowerCase()} />
+          </div>
+        )}
         <div id="comparativa" className="scroll-mt-28">
           <ListaComparativa lista={lista} />
         </div>
@@ -158,8 +176,9 @@ export default function PaginaEspecialidad({
             .
           </p>
           <p>
-            <strong className="text-neutral-900">3. Prueba antes de pagar.</strong> Casi todos ofrecen 14–30
-            días gratis. Agenda una semana real de citas, emite una factura de prueba y comprueba WhatsApp y
+            <strong className="text-neutral-900">3. Prueba antes de pagar.</strong> La duración de la
+            prueba varía por fabricante y no todos la publican (algunos solo ofrecen demo): consta en
+            cada ficha. Agenda una semana real de citas, emite una factura de prueba y comprueba WhatsApp y
             la cita online con tus propios pacientes antes de decidir.
           </p>
         </div>

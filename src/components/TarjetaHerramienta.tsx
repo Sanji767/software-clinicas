@@ -1,7 +1,7 @@
 import Link from "next/link";
 import logos from "@/data/logos.json";
 import SelloVerificacion from "@/components/SelloVerificacion";
-import { colorSector, esSi, idealPara, iniciales, insignias, mejorPara, precioFmt, type Herramienta } from "@/lib/herramientas";
+import { colorSector, idealPara, iniciales, insignias, mejorPara, precioFmt, tieneFuncion, type Herramienta } from "@/lib/herramientas";
 
 const LOGOS = logos as Record<string, string>;
 
@@ -18,7 +18,7 @@ function Icono({ positivo }: { positivo: boolean }) {
 }
 
 function Fila({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  const positivo = esSi(valor);
+  const positivo = tieneFuncion(valor);
   return (
     <li className="flex items-baseline gap-2 py-1.5">
       <span className="translate-y-0.5"><Icono positivo={positivo} /></span>

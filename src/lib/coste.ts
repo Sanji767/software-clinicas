@@ -26,8 +26,8 @@ export interface TramoCoste {
 
 export interface PlanesCoste {
   unidad: string;
-  iva: string;
-  pago: string;
+  iva: "sin IVA" | "IVA incluido";
+  pago: "mensual" | "anual";
   nota: string;
   tramos: TramoCoste[];
 }
@@ -42,8 +42,8 @@ export interface DetalleCoste {
   coste: number;
   plan: string;
   nota: string;
-  iva: string;
-  pago: string;
+  iva: "sin IVA" | "IVA incluido";
+  pago: "mensual" | "anual";
   unidad: string;
 }
 

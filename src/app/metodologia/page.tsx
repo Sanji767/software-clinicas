@@ -43,7 +43,7 @@ const PASOS = [
   {
     titulo: "5. Comparaciones con análisis propio",
     texto:
-      "Solo publicamos comparaciones entre programas del mismo sector, y solo se indexan las que tienen análisis editorial propio («cuándo gana cada uno» y veredicto). El resto no se presenta como contenido para buscadores.",
+      "La mayoría de comparaciones enfrentan programas del mismo sector, pero también publicamos comparativas entre sectores distintos cuando la elección real cruza especialidades (por ejemplo, un programa de fisioterapia frente a uno multi-especialidad que declara fisioterapia). Solo se indexan las que tienen análisis editorial propio («cuándo gana cada uno» y veredicto); el resto no se presenta como contenido para buscadores.",
   },
 ];
 
