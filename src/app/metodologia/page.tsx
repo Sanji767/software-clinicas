@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Migas from "@/components/Migas";
+import Posicionamiento from "@/components/Posicionamiento";
 import JsonLd from "@/components/JsonLd";
 import webs from "@/data/webs.json";
 import { herramientas } from "@/lib/herramientas";
@@ -53,10 +54,14 @@ export default function Metodologia() {
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Cómo comparamos</h1>
+      <div className="mt-4">
+        <Posicionamiento />
+      </div>
       <p className="mt-4 leading-relaxed text-neutral-700">
-        Somos un comparador independiente: no vendemos software y ningún fabricante paga por mejorar
-        su posición en nuestras comparativas. Este es, paso a paso, el proceso con el que verificamos
-        cada dato que ves en la web.
+        No vendemos software. Este es, paso a paso, el proceso con el que verificamos cada dato que ves
+        en la web, y también lo que todavía no comprobamos: la declaración responsable de VeriFactu de
+        cada fabricante está pendiente de revisión programa a programa, así que en las fichas solo
+        afirmamos lo que cada web oficial declara, con su fecha.
       </p>
 
       <div className="mt-6 space-y-3">

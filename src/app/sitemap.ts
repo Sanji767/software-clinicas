@@ -20,7 +20,18 @@ const analisisMap = analisisPares as Record<string, unknown>;
 //   lastmod uniforme inventado; changefreq/priority se omiten (Google los
 //   ignora).
 const EDITADAS_2026_12_12 = new Set([
+  "",
+  "/software-fisioterapia",
+  "/software-clinicas",
+  "/software-psicologia",
+  "/software-nutricion",
+  "/software-podologia",
   "/software-fisioterapia-gratis",
+  "/calculadora-precio",
+  "/verifactu-clinicas",
+  "/metodologia",
+  "/guias",
+  "/guias/verifactu-para-clinicas",
   "/quienes-somos",
   "/contacto",
 ]);

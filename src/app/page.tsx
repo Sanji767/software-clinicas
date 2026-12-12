@@ -6,10 +6,17 @@ import ListaComparativa from "@/components/ListaComparativa";
 import BuscadorHero from "@/components/BuscadorHero";
 import SelloVerificacion from "@/components/SelloVerificacion";
 import Podio from "@/components/Podio";
+import Posicionamiento from "@/components/Posicionamiento";
 import { AVISO_PRECIOS, colorSector, FECHA_VERIFICACION_TEXTO, herramientas, porSector, porSlug, precioFmt } from "@/lib/herramientas";
 import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
 
 export const metadata: Metadata = {
+  title: {
+    absolute:
+      "ClinicaSoftware.es: comparador independiente de software para clínicas en España",
+  },
+  description:
+    "28 programas comparados con precios verificados en la web oficial de cada fabricante, coste por tamaño de equipo y orden sin posiciones pagadas. VeriFactu: lo que declara cada fabricante.",
   alternates: { canonical: "/" },
 };
 
@@ -40,7 +47,7 @@ const PASOS = [
 const FAQ = [
   {
     q: "¿Cuánto cuesta un software de gestión para una clínica pequeña?",
-    a: "Los precios de entrada verificados van desde 9,99 €/mes hasta más de 80 €/mes, pero el coste real depende del modelo de cobro: por profesional, por plan o por clínica. Con 3 profesionales, un programa «por profesional» de 19 € cuesta unos 57 €/mes. Usa la calculadora para ver tu caso.",
+    a: "Los precios de entrada verificados van desde 9,99 €/mes hasta más de 80 €/mes, pero el coste real depende del tramo de plan que necesite tu equipo, no de multiplicar el precio de entrada. Ejemplo verificado: Serenna cuesta 19 €/mes para 1 profesional y su plan Clínica (29 € con 2 incluidos, +4 € por fisio extra) sale a 33 €/mes con 3. Usa la calculadora para ver tu caso.",
   },
   {
     q: "¿Qué es VeriFactu y lo necesito?",
@@ -135,8 +142,9 @@ export default function Home() {
               Encuentra el software de tu clínica sin pagar de más
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">
-              {herramientas.length} programas comparados con precio oficial verificado, coste por equipo y
-              VeriFactu comprobado en la web de cada fabricante.
+              {herramientas.length} programas comparados con precios verificados en la web oficial de cada
+              fabricante el {FECHA_VERIFICACION_TEXTO}, coste por tamaño de equipo y VeriFactu según lo que
+              declara cada fabricante.
             </p>
             <div className="mt-6 max-w-xl">
               <BuscadorHero entradas={entradasBuscador} />
@@ -211,7 +219,7 @@ export default function Home() {
           {herramientas.slice(0, 12).map((h) => {
             const logo = (logos as Record<string, string>)[h.slug];
             return (
-              <Link key={h.slug} href={`/herramienta/${h.slug}`} className="group flex items-center gap-2" title={h.herramienta}>
+              <Link key={h.slug} href={`/herramienta/${h.slug}`} className="group flex min-h-11 items-center gap-2" title={h.herramienta}>
                 {logo && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={logo} alt="" width={28} height={28} className="h-7 w-7 object-contain opacity-70 grayscale transition group-hover:opacity-100 group-hover:grayscale-0" loading="lazy" decoding="async" />
@@ -248,8 +256,8 @@ export default function Home() {
       <section className="mb-10">
         <h2 className="mb-2 text-2xl font-bold text-primary">Comparativas destacadas</h2>
         <p className="mb-4 max-w-2xl text-sm leading-relaxed text-neutral-600">
-          Los enfrentamientos más buscados entre los programas de fisioterapia más baratos, con las
-          diferencias y el coste por equipo destacados.
+          Enfrentamientos entre programas de fisioterapia con precio de entrada bajo, con análisis propio:
+          diferencias y coste por equipo destacados.
         </p>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {paresDestacados.map((p) => (
@@ -316,7 +324,7 @@ export default function Home() {
             const anual = (h.precio_desde ?? 0) * 12;
             return (
               <div key={h.slug} className="flex items-center gap-3 text-sm">
-                <span className="w-24 shrink-0 truncate font-medium text-neutral-700 sm:w-36">{h.herramienta}</span>
+                <Link href={`/herramienta/${h.slug}`} className="flex min-h-11 w-24 shrink-0 items-center truncate font-medium text-neutral-700 hover:text-primary hover:underline sm:w-36">{h.herramienta}</Link>
                 <div className="h-4 flex-1 rounded-full bg-fondo-suave">
                   <div className="h-4 rounded-full bg-gradient-to-r from-primary-mid to-acento" style={{ width: `${Math.max(4, (anual / maxAnual) * 100)}%` }} />
                 </div>
@@ -376,14 +384,10 @@ export default function Home() {
       </section>
 
       <section className="mt-10 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-6 text-primary-light">
-        <h2 className="text-xl font-bold text-white">Cómo comparamos</h2>
-        <p className="mt-2 max-w-2xl leading-relaxed">
-          Precios verificados en la web oficial de cada fabricante, sin posiciones pagadas y con la fecha de
-          verificación en cada ficha. Si un fabricante no publica su precio, lo decimos en lugar de inventarlo.
-        </p>
-        <Link href="/metodologia" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2 text-sm font-semibold text-primary">
-          Ver metodología y fuentes
-        </Link>
+        <h2 className="mb-2 text-xl font-bold text-white">Cómo comparamos</h2>
+        <div>
+          <Posicionamiento oscuro />
+        </div>
       </section>
     </div>
   );

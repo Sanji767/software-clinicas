@@ -47,7 +47,7 @@ const GUIAS = [
   },
   {
     ruta: "/verifactu-clinicas",
-    titulo: "Software con VeriFactu para clínicas: la lista verificada",
+    titulo: "Software que declara VeriFactu para clínicas: la lista con fecha",
     desc: "Qué programas declaran VeriFactu en su web oficial, con fecha de verificación y enlace a cada ficha completa.",
     foto: null,
     alt: "",

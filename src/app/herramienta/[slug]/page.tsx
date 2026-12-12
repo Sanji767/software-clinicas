@@ -5,7 +5,13 @@ import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import SelloVerificacion from "@/components/SelloVerificacion";
 import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, insignias, mejorPara, porSlug, precioFmt } from "@/lib/herramientas";
+import analisisPares from "@/data/analisis-pares.json";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
+
+const ANALISIS = analisisPares as Record<string, unknown>;
+function tieneAnalisis(a: string, b: string) {
+  return Boolean(ANALISIS[`${a}-vs-${b}`] || ANALISIS[`${b}-vs-${a}`]);
+}
 
 export function generateStaticParams() {
   return herramientas.map((h) => ({ slug: h.slug }));
@@ -232,7 +238,14 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <h2 className="text-xl font-bold text-primary">Comparar {h.herramienta} con…</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {herramientas
-            .filter((o) => o.slug !== h.slug && o.sector_principal === h.sector_principal)
+            .filter(
+              (o) =>
+                o.slug !== h.slug &&
+                (o.sector_principal === h.sector_principal || tieneAnalisis(h.slug, o.slug))
+            )
+            // Primero los pares con análisis propio (indexables, aunque
+            // crucen sector): ninguna comparativa del sitemap huérfana.
+            .sort((x, y) => Number(tieneAnalisis(h.slug, y.slug)) - Number(tieneAnalisis(h.slug, x.slug)))
             .slice(0, 6)
             .map((o) => {
               const ordered =
@@ -256,6 +269,34 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
             Ver alternativas
           </Link>
         </div>
+        <nav aria-label="Sigue comparando" className="mt-4 flex flex-wrap gap-2">
+          {rutaSector && (
+            <Link
+              href={rutaSector}
+              className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+            >
+              Comparativa de {h.sector_principal.toLowerCase()}
+            </Link>
+          )}
+          <Link
+            href="/calculadora-precio"
+            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+          >
+            Coste con tu equipo en la calculadora
+          </Link>
+          <Link
+            href="/verifactu-clinicas"
+            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+          >
+            Programas que declaran VeriFactu
+          </Link>
+          <Link
+            href="/metodologia"
+            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+          >
+            Cómo verificamos estos datos
+          </Link>
+        </nav>
       </div>
       {h.notas && <p className="mt-6 text-sm leading-relaxed text-neutral-600">{h.notas}</p>}
       <p className="mt-6 text-xs leading-relaxed text-neutral-500">

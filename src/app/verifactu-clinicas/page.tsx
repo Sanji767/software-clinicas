@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
-import { AVISO_PRECIOS, herramientas } from "@/lib/herramientas";
+import Migas from "@/components/Migas";
+import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, herramientas } from "@/lib/herramientas";
+import { jsonLdBreadcrumb } from "@/lib/seo";
+
+const MIGAS = [
+  { nombre: "Inicio", ruta: "/" },
+  { nombre: "Software que declara VeriFactu", ruta: "/verifactu-clinicas" },
+];
 
 export const metadata: Metadata = {
-  title: "Software con VeriFactu para clínicas y fisioterapia en España",
+  title: "Software que declara VeriFactu para clínicas y fisioterapia en España",
   description:
-    "Qué programas de gestión para clínicas declaran compatibilidad con VeriFactu y TicketBAI, y qué fechas de obligación se manejan en España.",
+    "Qué programas de gestión para clínicas declaran compatibilidad con VeriFactu y TicketBAI en su web oficial, con fecha de verificación. Obligación para usuarios antes del 6 de octubre de 2028.",
   alternates: { canonical: "/verifactu-clinicas" },
 };
 
@@ -13,9 +22,15 @@ export default function VerifactuClinicas() {
   const lista = herramientas.filter((h) => h.verifactu.trim().toLowerCase().startsWith("si"));
   return (
     <article>
+      <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
+      <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-neutral-900">
-        Software con VeriFactu para clínicas: qué exigir a tu programa
+        Software que declara VeriFactu para clínicas: qué exigir a tu programa
       </h1>
+      <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
+        Declaraciones recogidas de la web oficial de cada fabricante · Verificado el {FECHA_VERIFICACION_TEXTO} ·{" "}
+        {lista.length} de {herramientas.length} programas
+      </p>
       <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-neutral-700">
         <p>
           VeriFactu es el sistema de la Agencia Tributaria para que los programas de facturación generen
@@ -37,7 +52,9 @@ export default function VerifactuClinicas() {
           Tributaria. Lo que acredita el cumplimiento es la declaración responsable del fabricante, un
           documento que debe estar accesible en el propio programa y en su web. Si un programa dice
           «cumple VeriFactu» pero no encuentras su declaración responsable, pregúntalo antes de contratar:
-          en nuestras fichas recogemos lo que cada fabricante declara en su web oficial, con fecha.
+          en nuestras fichas recogemos lo que cada fabricante declara en su web oficial, con fecha. Esa
+          declaración responsable aún no la hemos comprobado programa a programa, así que esta lista dice
+          «declara», no «cumple»: la comprobación documental es el paso que te toca exigir antes de firmar.
         </p>
         <p>
           En el País Vasco el equivalente es TicketBAI, con sus propios requisitos. En la tabla siguiente
@@ -48,6 +65,25 @@ export default function VerifactuClinicas() {
       <div className="mt-6">
         <ListaComparativa lista={lista} />
       </div>
+      <section aria-label="Sigue comparando" className="mt-8 max-w-3xl space-y-3 leading-relaxed text-neutral-700">
+        <h2 className="text-xl font-bold text-primary">Sigue comparando</h2>
+        <p>
+          La normativa completa, con modalidades y checklist, está en la guía{" "}
+          <Link href="/guias/verifactu-para-clinicas" className="font-semibold text-primary-text underline">
+            VeriFactu para clínicas
+          </Link>
+          . Para decidir programa, cruza esta lista con tu especialidad —{" "}
+          <Link href="/software-fisioterapia" className="font-semibold text-primary-text underline">fisioterapia</Link>,{" "}
+          <Link href="/software-clinicas" className="font-semibold text-primary-text underline">clínicas multi-especialidad</Link>,{" "}
+          <Link href="/software-psicologia" className="font-semibold text-primary-text underline">psicología</Link> — y
+          con el coste de tu equipo en la{" "}
+          <Link href="/calculadora-precio" className="font-semibold text-primary-text underline">
+            calculadora de coste real
+          </Link>
+          . Cómo recogemos cada declaración, en{" "}
+          <Link href="/metodologia" className="font-semibold text-primary-text underline">nuestra metodología</Link>.
+        </p>
+      </section>
       <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
     </article>
   );

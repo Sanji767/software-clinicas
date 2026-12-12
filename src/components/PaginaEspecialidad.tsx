@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import ListaComparativa from "@/components/ListaComparativa";
 import Migas from "@/components/Migas";
 import Podio from "@/components/Podio";
+import Posicionamiento from "@/components/Posicionamiento";
 import { AVISO_PRECIOS, detalleSi, esSi, FECHA_VERIFICACION_TEXTO, precioFmt, type Herramienta } from "@/lib/herramientas";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdItemList } from "@/lib/seo";
 
@@ -22,7 +23,7 @@ function faqsDe(sector: string, lista: Herramienta[]) {
       q: `¿Qué programas para ${sector.toLowerCase()} declaran VeriFactu?`,
       a: verifactu.length
         ? `Según sus webs oficiales verificadas el ${FECHA_VERIFICACION_TEXTO}: ${verifactu.map((h) => h.herramienta).join(", ")}. Confirma siempre la compatibilidad vigente antes de contratar, porque las fechas de obligación han cambiado antes.`
-        : "Ninguno de los programas de esta lista declara compatibilidad con VeriFactu en su web oficial a fecha de verificación (${FECHA_VERIFICACION_TEXTO}). Pregúntalo antes de contratar.",
+        : `Ninguno de los programas de esta lista declara compatibilidad con VeriFactu en su web oficial a fecha de verificación (${FECHA_VERIFICACION_TEXTO}). Pregúntalo antes de contratar.`,
     },
     {
       q: `¿Hay opciones gratuitas para ${sector.toLowerCase()}?`,
@@ -91,14 +92,25 @@ export default function PaginaEspecialidad({
         <h2 className="text-xl font-bold text-primary">Cómo elegir software para {sector.toLowerCase()}</h2>
         <div className="mt-3 grid gap-4 text-sm leading-relaxed text-neutral-700 md:grid-cols-3">
           <p>
-            <strong className="text-neutral-900">1. Mira el modelo de cobro, no solo el precio.</strong> Un
-            programa «por profesional» de 19 € cuesta 57 €/mes con 3 profesionales; uno «por clínica» de 45 €
-            puede salir más barato a partir de cierto equipo. Compara tu coste real en la calculadora.
+            <strong className="text-neutral-900">1. Mira el tramo de plan, no solo el precio de entrada.</strong>{" "}
+            Casi ningún fabricante cobra «precio de entrada × profesionales»: venden tramos (p. ej. un plan
+            Clínica que cubre de 2 a 4 profesionales) o base más suplemento. Compara tu coste real con 1, 3, 5
+            o 10 profesionales en la{" "}
+            <Link href="/calculadora-precio" className="font-semibold text-primary-text underline">
+              calculadora de coste por equipo
+            </Link>
+            .
           </p>
           <p>
             <strong className="text-neutral-900">2. Exige VeriFactu por escrito.</strong> Si facturas con el
-            programa, tendrá que generar registros verificables. Comprueba en la ficha qué declara cada
-            fabricante en su web oficial y la fecha de verificación.
+            programa, tendrá que generar registros verificables antes del 6 de octubre de 2028 (Real
+            Decreto-ley 43/2026). En cada ficha recogemos lo que declara el fabricante en su web oficial,
+            con fecha; la declaración responsable aún no está comprobada programa a programa, así que
+            pídela antes de contratar. La lista está en{" "}
+            <Link href="/verifactu-clinicas" className="font-semibold text-primary-text underline">
+              software que declara VeriFactu
+            </Link>
+            .
           </p>
           <p>
             <strong className="text-neutral-900">3. Prueba antes de pagar.</strong> Casi todos ofrecen 14–30
@@ -145,6 +157,15 @@ export default function PaginaEspecialidad({
             </details>
           ))}
         </div>
+      </section>
+      <section aria-label="Cómo comparamos" className="mt-8 rounded-3xl bg-fondo-suave p-6 ring-1 ring-neutral-100">
+        <h2 className="mb-2 text-xl font-bold text-primary">Cómo comparamos esta lista</h2>
+        <p className="mb-3 max-w-3xl text-sm leading-relaxed text-neutral-700">
+          El orden por defecto es el precio de entrada verificado, no una nota de calidad: «mejor» aquí
+          significa opciones ordenadas con datos comprobables para que decidas según tu equipo y tus
+          funciones imprescindibles.
+        </p>
+        <Posicionamiento />
       </section>
       <p className="mt-4 text-xs leading-relaxed text-neutral-500">{AVISO_PRECIOS}</p>
     </div>

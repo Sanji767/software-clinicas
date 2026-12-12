@@ -182,6 +182,14 @@ export default function GuiaVerifactuParaClinicas() {
           <Link href="/calculadora-precio" className="font-medium text-primary underline">
             calculadora de coste real
           </Link>
+          . Para elegir programa por especialidad, empieza por la comparativa de{" "}
+          <Link href="/software-fisioterapia" className="font-medium text-primary underline">
+            fisioterapia
+          </Link>{" "}
+          o la de{" "}
+          <Link href="/software-clinicas" className="font-medium text-primary underline">
+            clínicas multi-especialidad
+          </Link>
           .
         </p>
 
