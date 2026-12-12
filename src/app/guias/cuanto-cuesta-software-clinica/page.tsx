@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, costeEquipo, esSi, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
-import { FECHA_VERIFICACION, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
+import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, herramientas, porSlug, precioFmt } from "@/lib/herramientas";
+import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "¿Cuánto cuesta un software para una clínica en España? Precios reales 2026",
@@ -51,7 +51,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
   const faq = [
     {
       q: "¿Cuánto cuesta al mes un software de gestión para una clínica pequeña?",
-      a: `Entre los ${conPrecio.length} programas con precio público verificado el ${FECHA_VERIFICACION}, el precio de entrada va de ${precioFmt(precioMin)} (${masBarata?.herramienta}) a ${precioFmt(precioMax)} (${masCara?.herramienta}). Para una clínica de un solo profesional, la estimación mensual coincide con el precio de entrada en la mayoría de modelos; con equipos de 3 o 5 profesionales, el coste depende del tramo de plan que cubra a tu equipo o del suplemento por profesional adicional que publique cada fabricante.`,
+      a: `Entre los ${conPrecio.length} programas con precio público verificado el ${FECHA_VERIFICACION_TEXTO}, el precio de entrada va de ${precioFmt(precioMin)} (${masBarata?.herramienta}) a ${precioFmt(precioMax)} (${masCara?.herramienta}). Para una clínica de un solo profesional, la estimación mensual coincide con el precio de entrada en la mayoría de modelos; con equipos de 3 o 5 profesionales, el coste depende del tramo de plan que cubra a tu equipo o del suplemento por profesional adicional que publique cada fabricante.`,
     },
     {
       q: "¿Por qué el precio de entrada no es lo que voy a pagar?",
@@ -59,7 +59,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
     },
     {
       q: "¿Hay software de clínica gratuito?",
-      a: `Sí, aunque es la excepción: ${conPlanGratis.map((h) => h.herramienta).join(" y ")} declaran plan gratuito según su web oficial verificada el ${FECHA_VERIFICACION}. El resto ofrece pruebas gratuitas de entre 7 y 30 días en la mayoría de los casos. Los planes gratuitos suelen tener límites (por ejemplo, número de reservas al mes), así que comprueba si encajan con tu volumen.`,
+      a: `Sí, aunque es la excepción: ${conPlanGratis.map((h) => h.herramienta).join(" y ")} declaran plan gratuito según su web oficial verificada el ${FECHA_VERIFICACION_TEXTO}. El resto ofrece pruebas gratuitas de entre 7 y 30 días en la mayoría de los casos. Los planes gratuitos suelen tener límites (por ejemplo, número de reservas al mes), así que comprueba si encajan con tu volumen.`,
     },
     {
       q: "¿Merece la pena pagar el plan anual?",
@@ -75,12 +75,13 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
     <article className="mx-auto max-w-3xl">
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
       <JsonLd datos={jsonLdFaq(faq)} />
+      <JsonLd datos={jsonLdArticulo("¿Cuánto cuesta un software para una clínica en España? Precios reales 2026", "/guias/cuanto-cuesta-software-clinica", "2026-12-12")} />
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         ¿Cuánto cuesta un software para una clínica en España?
       </h1>
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
-        Precios verificados en webs oficiales el {FECHA_VERIFICACION} · {herramientas.length} programas
+        Precios verificados en webs oficiales el {FECHA_VERIFICACION_TEXTO} · {herramientas.length} programas
         analizados
       </p>
       <figure className="mt-5">
@@ -293,7 +294,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
         </div>
 
         <p className="pt-4 text-xs leading-relaxed text-neutral-500">
-          {AVISO_PRECIOS} Datos verificados en la web oficial de cada fabricante el {FECHA_VERIFICACION}.
+          {AVISO_PRECIOS} Datos verificados en la web oficial de cada fabricante el {FECHA_VERIFICACION_TEXTO}.
           Somos un comparador independiente: ningún fabricante paga por su posición en esta guía.
         </p>
       </div>

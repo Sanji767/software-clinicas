@@ -23,7 +23,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!h) return {};
   return {
     title: `${h.herramienta}: precio y funciones verificadas para clínicas en España`,
-    description: `Ficha independiente de ${h.herramienta}: ${h.precio_texto}. VeriFactu: ${h.verifactu}. WhatsApp: ${h.whatsapp}.`,
+    // Sin cifra de precio en la meta: caducaría en el buscador entre
+    // re-verificaciones. La cifra vive en la ficha, con fecha y fuente.
+    description:
+      h.precio_desde !== null
+        ? `Ficha independiente de ${h.herramienta} (${h.sector_principal}): precio de entrada y coste por equipo verificados en su web oficial, VeriFactu declarado, WhatsApp y cita online.`
+        : `Ficha independiente de ${h.herramienta} (${h.sector_principal}): no publica su precio (pedir presupuesto). VeriFactu declarado, WhatsApp y cita online, verificados en su web oficial.`,
     alternates: { canonical: `/herramienta/${h.slug}` },
   };
 }

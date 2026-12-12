@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, costeEquipo, esSi, porSector, porSlug, precioFmt } from "@/lib/herramientas";
-import { FECHA_VERIFICACION, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
+import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO, costeEquipo, esSi, porSector, porSlug, precioFmt } from "@/lib/herramientas";
+import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Cómo elegir software de fisioterapia en España (2026): guía independiente",
@@ -35,7 +35,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
   const faq = [
     {
       q: "¿Cuánto cuesta un software de fisioterapia en España?",
-      a: `Entre los ${fisio.length} programas de fisioterapia que comparamos con precio público verificado el ${FECHA_VERIFICACION}, el precio de entrada va de ${precioFmt(precioMin)} a ${precioFmt(precioMax)}. El coste real depende del modelo de cobro y del tamaño de tu equipo: puedes estimarlo en nuestra calculadora de coste por equipo.`,
+      a: `Entre los ${fisio.length} programas de fisioterapia que comparamos con precio público verificado el ${FECHA_VERIFICACION_TEXTO}, el precio de entrada va de ${precioFmt(precioMin)} a ${precioFmt(precioMax)}. El coste real depende del modelo de cobro y del tamaño de tu equipo: puedes estimarlo en nuestra calculadora de coste por equipo.`,
     },
     {
       q: "¿Qué funciones son imprescindibles en un programa de fisioterapia?",
@@ -59,12 +59,13 @@ export default function GuiaElegirSoftwareFisioterapia() {
     <article className="mx-auto max-w-3xl">
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
       <JsonLd datos={jsonLdFaq(faq)} />
+      <JsonLd datos={jsonLdArticulo("Cómo elegir software de fisioterapia en España (2026): guía independiente", "/guias/como-elegir-software-fisioterapia", "2026-12-12")} />
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         Cómo elegir software de fisioterapia en España (2026)
       </h1>
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
-        Guía independiente · Precios verificados el {FECHA_VERIFICACION}
+        Guía independiente · Precios verificados el {FECHA_VERIFICACION_TEXTO}
       </p>
       <figure className="mt-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -272,7 +273,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
 
         <p className="pt-4 text-xs leading-relaxed text-neutral-500">
           {AVISO_PRECIOS} Datos de esta guía verificados en la web oficial de cada fabricante el{" "}
-          {FECHA_VERIFICACION}. Somos un comparador independiente: ningún fabricante paga por su posición
+          {FECHA_VERIFICACION_TEXTO}. Somos un comparador independiente: ningún fabricante paga por su posición
           en esta guía.
         </p>
       </div>

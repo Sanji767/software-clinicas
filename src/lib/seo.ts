@@ -92,6 +92,39 @@ export function jsonLdBreadcrumb(migas: { nombre: string; ruta: string }[]) {
   };
 }
 
+// Calculadora gratuita y sin registro: WebApplication veraz (precio 0,
+// sin puerta de email). Sin ratings: no recogemos opiniones todavía.
+export function jsonLdCalculadora() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Calculadora de coste real por tamaño de equipo",
+    url: `${SITE_URL}/calculadora-precio`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Coste mensual estimado de cada programa según el tamaño de equipo (1, 3, 5 o 10 profesionales) y la especialidad, por tramo de plan publicado en la web oficial de cada fabricante.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
+// Artículo de guía: autoría de la organización (sin persona inventada),
+// fecha de modificación real de la última edición de contenido.
+export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: titulo,
+    url: `${SITE_URL}${ruta}`,
+    inLanguage: "es-ES",
+    dateModified: fechaModificacion,
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 export function jsonLdFicha(h: Herramienta) {
   return {
     "@context": "https://schema.org",

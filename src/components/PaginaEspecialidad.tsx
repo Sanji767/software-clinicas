@@ -35,19 +35,41 @@ function faqsDe(sector: string, lista: Herramienta[]) {
   return faqs;
 }
 
+export interface SustanciaEspecialidad {
+  titulo: string;
+  parrafos: string[];
+  puntos: string[];
+}
+
+// Parámetro de especialidad de la calculadora según la ruta del hub, para
+// que «calcula tu coste» llegue ya filtrado (URL compartible, Fase 3).
+const PARAM_CALCULADORA: Record<string, string> = {
+  "/software-fisioterapia": "fisioterapia",
+  "/software-clinicas": "clinicas",
+  "/software-psicologia": "psicologia",
+  "/software-nutricion": "nutricion",
+  "/software-podologia": "podologia",
+};
+
 export default function PaginaEspecialidad({
   titulo,
   intro,
   lista,
   ruta,
   sector,
+  sustancia,
 }: {
   titulo: string;
   intro: string;
   lista: Herramienta[];
   ruta: string;
   sector: string;
+  sustancia?: SustanciaEspecialidad;
 }) {
+  const paramCalculadora = PARAM_CALCULADORA[ruta];
+  const rutaCalculadora = paramCalculadora
+    ? `/calculadora-precio?equipo=3&especialidad=${paramCalculadora}`
+    : "/calculadora-precio";
   const faqs = faqsDe(sector, lista);
   const migas = [
     { nombre: "Inicio", ruta: "/" },
@@ -68,6 +90,7 @@ export default function PaginaEspecialidad({
         {[
           { href: "#respuesta-corta", texto: "Respuesta corta" },
           { href: "#comparativa", texto: "Comparativa completa" },
+          ...(sustancia ? [{ href: "#en-esta-especialidad", texto: "En esta especialidad" }] : []),
           { href: "#como-elegir", texto: "Cómo elegir" },
           { href: "#faq", texto: "Preguntas frecuentes" },
         ].map((x) => (
@@ -88,6 +111,28 @@ export default function PaginaEspecialidad({
           <ListaComparativa lista={lista} />
         </div>
       </div>
+      {sustancia && (
+        <section id="en-esta-especialidad" className="mt-10 scroll-mt-28 rounded-3xl bg-white p-6 ring-1 ring-neutral-100">
+          <h2 className="text-xl font-bold text-primary">{sustancia.titulo}</h2>
+          <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-neutral-700">
+            {sustancia.parrafos.map((p) => (
+              <p key={p.slice(0, 40)}>{p}</p>
+            ))}
+            <ul className="list-disc space-y-1.5 pl-5">
+              {sustancia.puntos.map((p) => (
+                <li key={p.slice(0, 40)}>{p}</li>
+              ))}
+            </ul>
+            <p>
+              Con tu equipo en mente, pasa estos {lista.length} programas por la{" "}
+              <Link href={rutaCalculadora} className="font-semibold text-primary-text underline">
+                calculadora ya filtrada por {sector.toLowerCase()}
+              </Link>{" "}
+              y comparte el enlace con quien decida contigo: la URL guarda equipo y especialidad.
+            </p>
+          </div>
+        </section>
+      )}
       <section id="como-elegir" className="mt-10 scroll-mt-28 rounded-3xl bg-fondo-suave p-6 ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Cómo elegir software para {sector.toLowerCase()}</h2>
         <div className="mt-3 grid gap-4 text-sm leading-relaxed text-neutral-700 md:grid-cols-3">
@@ -96,7 +141,7 @@ export default function PaginaEspecialidad({
             Casi ningún fabricante cobra «precio de entrada × profesionales»: venden tramos (p. ej. un plan
             Clínica que cubre de 2 a 4 profesionales) o base más suplemento. Compara tu coste real con 1, 3, 5
             o 10 profesionales en la{" "}
-            <Link href="/calculadora-precio" className="font-semibold text-primary-text underline">
+            <Link href={rutaCalculadora} className="font-semibold text-primary-text underline">
               calculadora de coste por equipo
             </Link>
             .

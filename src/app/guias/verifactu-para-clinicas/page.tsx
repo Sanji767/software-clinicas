@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
-import { AVISO_PRECIOS, esSi, herramientas } from "@/lib/herramientas";
-import { FECHA_VERIFICACION, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
+import { AVISO_PRECIOS, esSi, FECHA_VERIFICACION_TEXTO, herramientas } from "@/lib/herramientas";
+import { jsonLdArticulo, jsonLdBreadcrumb, jsonLdFaq } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software",
@@ -22,6 +22,7 @@ const SECCIONES = [
   { id: "que-es-verifactu", texto: "Qué es VeriFactu (y qué no es)" },
   { id: "fechas", texto: "Fechas en vigor: 6 de octubre de 2028" },
   { id: "modalidades", texto: "Las dos modalidades: VERI*FACTU y NO VERI*FACTU" },
+  { id: "app-gratuita-aeat", texto: "La aplicación gratuita de la Agencia Tributaria" },
   { id: "declaracion-responsable", texto: "La declaración responsable: cómo comprobarla" },
   { id: "ticketbai", texto: "TicketBAI si estás en el País Vasco" },
   { id: "que-declaran-los-programas", texto: "Qué declaran los programas que comparamos" },
@@ -46,6 +47,10 @@ export default function GuiaVerifactuParaClinicas() {
       a: "No existe software «homologado» por la Agencia Tributaria. Lo que acredita el cumplimiento es la declaración responsable del fabricante, que debe estar accesible en el propio programa y en su web. Si un fabricante dice «cumple VeriFactu» pero no encuentras su declaración responsable, pídesela por escrito antes de contratar.",
     },
     {
+      q: "¿Puedo cumplir con la aplicación gratuita de la Agencia Tributaria?",
+      a: "La Agencia Tributaria ofrece desde octubre de 2025 una aplicación gratuita de facturación en su sede electrónica, pensada según la propia Agencia para autónomos, profesionales y empresas con un volumen reducido de facturas: genera las facturas y envía los registros directamente (modalidad VERI*FACTU). Es facturación básica, no un programa de gestión de clínica: no lleva tu agenda ni tu historia clínica. Si emites pocas facturas y no necesitas gestión, puede bastar; si facturas desde tu programa de clínica, ese programa es el que debe cumplir.",
+    },
+    {
       q: "¿Y si mi clínica está en el País Vasco?",
       a: "En Álava, Gipuzkoa y Bizkaia manda TicketBAI, que ya es obligatorio y no se ve afectado por el aplazamiento de VeriFactu. Tu programa debe cumplir TicketBAI allí; algunos programas declaran ambas cosas en su web oficial.",
     },
@@ -59,12 +64,19 @@ export default function GuiaVerifactuParaClinicas() {
     <article className="mx-auto max-w-3xl">
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
       <JsonLd datos={jsonLdFaq(faq)} />
+      <JsonLd
+        datos={jsonLdArticulo(
+          "VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software",
+          "/guias/verifactu-para-clinicas",
+          "2026-12-12"
+        )}
+      />
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">
         VeriFactu para clínicas: fechas, declaración responsable y qué exigir a tu software
       </h1>
       <p className="mt-2 text-xs font-medium uppercase tracking-wide text-neutral-500">
-        Guía independiente · Datos de programas verificados el {FECHA_VERIFICACION}
+        Guía independiente · Datos de programas verificados el {FECHA_VERIFICACION_TEXTO}
       </p>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
         <p>
@@ -99,7 +111,7 @@ export default function GuiaVerifactuParaClinicas() {
         <h2 id="fechas" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">Fechas en vigor: 6 de octubre de 2028</h2>
         <p>
           El <strong>Real Decreto-ley 43/2026</strong>, publicado en el BOE el 25 de noviembre de 2026 y en
-          vigor desde el 26, aplaza la obligación para los usuarios hasta el{" "}
+          vigor desde el 26, aplaza la obligación para los usuarios, que deberán cumplir antes del{" "}
           <strong>6 de octubre de 2028</strong>, la misma fecha para sociedades y autónomos. Las fechas
           anteriores (1 de enero de 2027 para sociedades y 1 de julio de 2027 para el resto) quedaron sin
           efecto. Es el tercer aplazamiento desde 2023 y, como todo real decreto-ley, está pendiente de
@@ -122,6 +134,30 @@ export default function GuiaVerifactuParaClinicas() {
           modalidad <strong>NO VERI*FACTU</strong>, los registros se quedan en tu sistema, que debe cumplir
           medidas adicionales de seguridad, integridad y conservación. Lo obligatorio en ambos casos es que
           el programa cumpla los requisitos: enviar no es obligatorio, cumplir sí.
+        </p>
+
+        <h2 id="app-gratuita-aeat" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">La aplicación gratuita de la Agencia Tributaria</h2>
+        <p>
+          La Agencia Tributaria puso en marcha en octubre de 2025 una{" "}
+          <a
+            href="https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2025/octubre/13/aplicacion-gratuita-facturacion-verifactu.html"
+            target="_blank"
+            rel="noopener"
+            className="font-medium text-primary underline"
+          >
+            aplicación gratuita de facturación
+          </a>{" "}
+          en su sede electrónica. Según la propia Agencia, es un formulario para autónomos, profesionales
+          y empresas <strong>con un volumen reducido de facturas</strong>: genera las facturas de forma
+          electrónica y envía los registros de facturación directamente a la Agencia Tributaria, en
+          modalidad VERI*FACTU.
+        </p>
+        <p>
+          Sus límites son los de su diseño: es facturación básica, no un programa de gestión de clínica.
+          No lleva agenda, historia clínica, bonos ni recordatorios, y está pensada para pocas facturas,
+          no para facturar cada sesión desde recepción. Si emites muy pocas facturas y no necesitas
+          gestión, puede ser tu vía de cumplimiento sin pagar software. Si facturas desde tu programa de
+          clínica, es ese programa el que debe cumplir, y la aplicación gratuita no lo sustituye.
         </p>
 
         <h2 id="declaracion-responsable" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">La declaración responsable: cómo comprobarla</h2>
@@ -158,7 +194,7 @@ export default function GuiaVerifactuParaClinicas() {
 
         <h2 id="que-declaran-los-programas" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">Qué declaran los programas que comparamos</h2>
         <p>
-          Según sus webs oficiales verificadas el {FECHA_VERIFICACION}, {declaran.length} de los{" "}
+          Según sus webs oficiales verificadas el {FECHA_VERIFICACION_TEXTO}, {declaran.length} de los{" "}
           {herramientas.length} programas comparados declaran compatibilidad con VeriFactu. Puedes ver la
           lista completa, con el texto exacto de cada ficha, en nuestra página de{" "}
           <Link href="/verifactu-clinicas" className="font-medium text-primary underline">
@@ -176,6 +212,7 @@ export default function GuiaVerifactuParaClinicas() {
           <li>Si estás en el País Vasco, exige <strong>TicketBAI</strong> operativo hoy, no «en camino».</li>
           <li>Confirma qué <strong>modalidad</strong> usarás (envío a la Agencia Tributaria o no) y si puedes cambiarla.</li>
           <li>Guarda la <strong>fecha y la fuente</strong> de lo que te prometan: las fechas ya han cambiado tres veces.</li>
+          <li>Si emites muy pocas facturas, valora la <strong>aplicación gratuita de la Agencia Tributaria</strong> antes de pagar un programa solo por VeriFactu.</li>
         </ul>
         <p>
           Y si quieres ver el coste completo antes de decidir, pasa tus finalistas por la{" "}
@@ -204,7 +241,7 @@ export default function GuiaVerifactuParaClinicas() {
         </div>
 
         <p className="text-xs leading-relaxed text-neutral-500">
-          Fuentes: Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026), Real Decreto 1007/2023,
+          Fuentes: Real Decreto-ley 43/2026 (BOE del 25 de noviembre de 2026, pendiente de convalidación parlamentaria), Real Decreto 1007/2023,
           Orden HAC/1028/2026 y Agencia Tributaria. Información orientativa, no asesoramiento fiscal:
           confirma tu caso con tu asesor. {AVISO_PRECIOS}
         </p>

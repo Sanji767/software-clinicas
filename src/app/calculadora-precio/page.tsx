@@ -4,7 +4,7 @@ import Calculadora from "@/components/Calculadora";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import { AVISO_PRECIOS, FECHA_VERIFICACION_TEXTO } from "@/lib/herramientas";
-import { jsonLdBreadcrumb } from "@/lib/seo";
+import { jsonLdBreadcrumb, jsonLdCalculadora } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Calculadora de coste real por equipo: 1, 3, 5 o 10 profesionales",
@@ -22,6 +22,7 @@ export default function CalculadoraPrecio() {
   return (
     <div>
       <JsonLd datos={jsonLdBreadcrumb(MIGAS)} />
+      <JsonLd datos={jsonLdCalculadora()} />
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-neutral-900">
         Calculadora de coste real por tamaño de equipo
@@ -33,8 +34,17 @@ export default function CalculadoraPrecio() {
         adicional. Elige el tamaño de tu equipo y compara el coste estimado según el tramo publicado
         que necesitarías en cada programa. Tramos verificados en la web oficial de cada fabricante el{" "}
         {FECHA_VERIFICACION_TEXTO}; si un programa no publica tramo para tu equipo, verás «pedir
-        presupuesto» en vez de una cifra inventada.
+        presupuesto» en vez de una cifra inventada. Filtra por especialidad y comparte el resultado:
+        la URL guarda tu equipo y especialidad (por ejemplo, ?equipo=5&amp;especialidad=psicologia) y
+        quien la abra verá esta misma tabla, sin registrarse ni dejar su correo.
       </p>
+      <noscript>
+        <p className="mt-3 max-w-3xl rounded-2xl bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
+          Sin JavaScript ves la tabla completa para un equipo de 3 profesionales y todas las
+          especialidades. Activa JavaScript para cambiar el equipo o la especialidad; el contenido es
+          el mismo, solo cambia el filtro.
+        </p>
+      </noscript>
       <div className="mt-6">
         <Calculadora />
       </div>
