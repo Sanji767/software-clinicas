@@ -3,6 +3,7 @@ import Link from "next/link";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdBreadcrumb } from "@/lib/seo";
+import { EMAIL_CONTACTO } from "@/lib/contacto";
 
 export const metadata: Metadata = {
   title: "Aviso legal",
@@ -33,10 +34,10 @@ export default function AvisoLegal() {
         <p>
           Este sitio web es un proyecto editorial independiente de comparación de software para clínicas y
           fisioterapia en España. La identificación completa del titular se publicará en esta página en
-          cuanto esté cerrada. La página de{" "}
-          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link> explica el
-          estado actual de nuestro canal de correo; no publiques ni uses ninguna dirección de correo de
-          este dominio que no aparezca allí, porque podría no estar activa.
+          cuanto esté cerrada. Puedes contactar con el titular en{" "}
+          <a href={`mailto:${EMAIL_CONTACTO}`} className="font-medium text-primary underline">{EMAIL_CONTACTO}</a>{" "}
+          o desde la página de{" "}
+          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link>.
         </p>
         <h2 className="pt-2 text-xl font-bold text-primary">Objeto y carácter independiente</h2>
         <p>

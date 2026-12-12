@@ -1,16 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { EMAIL_CONTACTO } from "@/lib/contacto";
 
 /**
  * Captación de clientes de servicios web.
- * El envío se activa definiendo NEXT_PUBLIC_CONTACTO_EMAIL en el entorno
- * (Cloudflare) cuando hola@clinicasoftware.es esté confirmado funcionando:
- * entonces el botón abre el correo del visitante con la solicitud ya redactada.
- * Mientras tanto el formulario valida y deja la solicitud lista para copiar,
- * sin publicar ninguna dirección que pueda rebotar.
+ * El botón abre el correo del visitante con la solicitud ya redactada
+ * hacia EMAIL_CONTACTO (hola@clinicasoftware.es, confirmado funcionando).
  */
-const EMAIL = process.env.NEXT_PUBLIC_CONTACTO_EMAIL;
+const EMAIL = EMAIL_CONTACTO;
 
 const ESPECIALIDADES = [
   "Fisioterapia",
@@ -128,21 +126,13 @@ export default function FormularioPresupuesto() {
           Pedir propuesta cerrada
         </button>
         <p className="mt-2 text-xs leading-relaxed text-neutral-500">
-          {EMAIL
-            ? "Sin compromiso: te respondemos con paquete, precio cerrado y plazo por escrito antes de que decidas nada."
-            : "Sin compromiso. Estamos activando el canal de correo: al enviar, tu solicitud quedará redactada y lista para copiar, sin que ningún dato salga de tu navegador."}
+          Sin compromiso: al enviar se abrirá tu correo con la solicitud redactada hacia {EMAIL}.
+          Te respondemos con paquete, precio cerrado y plazo por escrito antes de que decidas nada.
         </p>
       </div>
       {listo && (
         <div aria-live="polite" className="rounded-xl bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-800 sm:col-span-2">
-          {EMAIL ? (
-            <p>{listo}</p>
-          ) : (
-            <>
-              <p className="font-semibold">Tu solicitud está lista. Estamos activando el canal de correo; cópiala y guárdala, o vuelve en unos días y podrás enviarla desde aquí.</p>
-              <pre className="mt-2 whitespace-pre-wrap rounded-lg bg-white p-3 text-xs">{listo}</pre>
-            </>
-          )}
+          <p>{listo}</p>
         </div>
       )}
     </form>

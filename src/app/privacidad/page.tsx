@@ -3,6 +3,7 @@ import Link from "next/link";
 import Migas from "@/components/Migas";
 import JsonLd from "@/components/JsonLd";
 import { jsonLdBreadcrumb } from "@/lib/seo";
+import { EMAIL_CONTACTO } from "@/lib/contacto";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -39,9 +40,8 @@ export default function Privacidad() {
           ClinicaSoftware.es es un proyecto editorial independiente de comparación de software para
           clínicas y fisioterapia en España. La identificación completa del titular se publicará en el{" "}
           <Link href="/aviso-legal" className="font-medium text-primary underline">aviso legal</Link> en
-          cuanto esté cerrada; mientras tanto, la página de{" "}
-          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link> explica
-          el estado actual de nuestro canal de correo.
+          cuanto esté cerrada; mientras tanto puedes contactarnos en{" "}
+          <a href={`mailto:${EMAIL_CONTACTO}`} className="font-medium text-primary underline">{EMAIL_CONTACTO}</a>.
         </p>
 
         <h2 className="pt-2 text-xl font-bold text-primary">Qué datos tratamos hoy</h2>
@@ -56,9 +56,9 @@ export default function Privacidad() {
               /webs-para-clinicas
             </Link>
             ): los datos que escribes (centro, especialidad, contacto y mensaje) se quedan en tu
-            navegador. Hoy el formulario no envía nada a ningún servidor nuestro: prepara el texto de
-            tu solicitud para que lo copies o, cuando el canal de correo esté activo, lo envíes tú
-            desde tu propio programa de correo. Solo recibiremos esos datos si tú nos los haces llegar,
+            navegador. El formulario no envía nada a ningún servidor nuestro: abre tu propio programa
+            de correo con la solicitud redactada hacia {EMAIL_CONTACTO}, y solo recibiremos esos datos
+            si tú pulsas enviar,
             y los usaremos únicamente para responder a tu solicitud, con tu consentimiento expreso en
             la casilla del formulario. Sin listas de correo ni cesión a terceros.
           </li>
@@ -94,9 +94,9 @@ export default function Privacidad() {
         <p>
           Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación del tratamiento,
           portabilidad y oposición, así como retirar tu consentimiento cuando esa sea la base jurídica.
-          El canal para hacerlo es el correo de contacto indicado en la página de{" "}
-          <Link href="/contacto" className="font-medium text-primary underline">contacto</Link> cuando
-          esté activo; responderemos en el plazo máximo de un mes que marca el RGPD. Si consideras que
+          El canal para hacerlo es{" "}
+          <a href={`mailto:${EMAIL_CONTACTO}`} className="font-medium text-primary underline">{EMAIL_CONTACTO}</a>;
+          responderemos en el plazo máximo de un mes que marca el RGPD. Si consideras que
           no hemos atendido correctamente tu solicitud, puedes reclamar ante la Agencia Española de
           Protección de Datos (
           <a href="https://www.aepd.es" target="_blank" rel="noopener" className="font-medium text-primary underline">

@@ -1,3 +1,4 @@
+import { EMAIL_CONTACTO } from "@/lib/contacto";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Space_Grotesk } from "next/font/google";
@@ -54,6 +55,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </svg>
                   </span>
                   ClinicaSoftware.es
+                </p>
+                <p className="mt-3">
+                  Contacto:{" "}
+                  <a href={`mailto:${EMAIL_CONTACTO}`} className="inline-flex min-h-11 items-center font-semibold text-white underline">{EMAIL_CONTACTO}</a>
                 </p>
                 <p className="mt-3 max-w-md">
                   Comparador independiente de software para clínicas y fisioterapia en España. No vendemos
