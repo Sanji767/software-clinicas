@@ -1,6 +1,7 @@
 import { z } from "zod";
 import data from "@/data/herramientas.json";
 import historialData from "@/data/historial-precios.json";
+import declaracionesData from "@/data/declaraciones-verifactu.json";
 import { costeEquipo as costeEquipoPuro, detalleCoste as detalleCostePuro, type PlanesCoste } from "@/lib/coste";
 import {
   coincideSector,
@@ -213,6 +214,57 @@ for (const h of herramientas) {
 export function historialDe(slug: string): EntradaHistorial[] {
   return [...(historialPrecios[slug] ?? [])].sort((a, b) => b.fecha.localeCompare(a.fecha));
 }
+
+// Declaración responsable VeriFactu (Fase 4B, comprobada programa a programa
+// en la web oficial de cada fabricante el 2026-12-14): «publicada» exige URL
+// oficial; «no_localizada» = declara compatibilidad pero su declaración no
+// aparece publicada en su web; «no_declara» = ni declara compatibilidad.
+const DeclaracionSchema = z
+  .object({
+    estado: z.enum(["publicada", "no_localizada", "no_declara"]),
+    url: z.string().regex(/^(https:\/\/\S+)?$/),
+    version: z.string(),
+    fecha_declaracion: FechaSchema.nullable(),
+    fecha_comprobacion: FechaSchema,
+    nota: z.string().min(1),
+  })
+  .strict()
+  .superRefine((d, ctx) => {
+    if (d.estado === "publicada" && !d.url) {
+      ctx.addIssue({ code: "custom", message: "Declaración publicada sin URL oficial" });
+    }
+    if (d.estado !== "publicada" && d.url) {
+      ctx.addIssue({ code: "custom", message: "Solo una declaración publicada lleva URL" });
+    }
+  });
+
+export type DeclaracionVerifactu = z.infer<typeof DeclaracionSchema>;
+
+const declaraciones: Record<string, DeclaracionVerifactu> = z
+  .record(z.string(), DeclaracionSchema)
+  .parse(declaracionesData);
+
+for (const h of herramientas) {
+  const d = declaraciones[h.slug];
+  if (!d) throw new Error(`Falta comprobación de declaración responsable para ${h.slug}`);
+  // Coherencia con el campo verifactu: quien declara compatibilidad no
+  // puede figurar como «no_declara», y al revés.
+  if (esSi(h.verifactu) === (d.estado === "no_declara")) {
+    throw new Error(`Declaración incoherente con verifactu en ${h.slug}`);
+  }
+}
+
+export function declaracionDe(slug: string): DeclaracionVerifactu {
+  return declaraciones[slug];
+}
+
+export const DECLARACIONES_PUBLICADAS = herramientas.filter(
+  (h) => declaraciones[h.slug].estado === "publicada",
+).length;
+export const DECLARAN_VERIFACTU = herramientas.filter((h) => esSi(h.verifactu)).length;
+export const FECHA_DECLARACIONES_TEXTO = fechaFmt(
+  herramientas.reduce((max, h) => (declaraciones[h.slug].fecha_comprobacion > max ? declaraciones[h.slug].fecha_comprobacion : max), ""),
+);
 
 export function fechaFmt(iso: string): string {
   return new Date(`${iso}T00:00:00`).toLocaleDateString("es-ES", {

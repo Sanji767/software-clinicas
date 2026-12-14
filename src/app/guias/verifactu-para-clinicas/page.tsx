@@ -202,7 +202,9 @@ export default function GuiaVerifactuParaClinicas() {
           </Link>
           . Ojo con los matices: algunos lo incluyen en todos los planes, otros lo reservan al plan
           superior y otros lo venden como módulo aparte. La ficha de cada programa recoge lo que declara
-          su web; la declaración responsable, como decíamos, hay que pedírsela al fabricante.
+          su web, y desde el 14 de diciembre de 2026 también si su declaración responsable está publicada
+          en ella: la publican 7 de los 22 programas que declaran compatibilidad. En los demás, pídela
+          por escrito antes de contratar.
         </p>
 
         <h2 id="checklist" className="scroll-mt-28 pt-2 text-xl font-bold text-primary">Checklist antes de contratar</h2>

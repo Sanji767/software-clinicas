@@ -59,9 +59,10 @@ export default function Metodologia() {
       </div>
       <p className="mt-4 leading-relaxed text-neutral-700">
         No vendemos software. Este es, paso a paso, el proceso con el que verificamos cada dato que ves
-        en la web, y también lo que todavía no comprobamos: la declaración responsable de VeriFactu de
-        cada fabricante está pendiente de revisión programa a programa, así que en las fichas solo
-        afirmamos lo que cada web oficial declara, con su fecha.
+        en la web. La declaración responsable de VeriFactu la comprobamos programa a programa en la web
+        oficial de cada fabricante (primera revisión completa: 14 de diciembre de 2026): en cada ficha
+        consta si está publicada, con enlace y fecha, o si no la localizamos. Lo que no hacemos es
+        certificar el cumplimiento: eso lo acredita la declaración del fabricante, no nosotros.
       </p>
 
       <div className="mt-6 space-y-3">

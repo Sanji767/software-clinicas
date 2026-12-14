@@ -168,8 +168,8 @@ export default function PaginaEspecialidad({
             <strong className="text-neutral-900">2. Exige VeriFactu por escrito.</strong> Si facturas con el
             programa, tendrá que generar registros verificables antes del 6 de octubre de 2028 (Real
             Decreto-ley 43/2026). En cada ficha recogemos lo que declara el fabricante en su web oficial,
-            con fecha; la declaración responsable aún no está comprobada programa a programa, así que
-            pídela antes de contratar. La lista está en{" "}
+            con fecha, y en cada ficha si su declaración responsable VeriFactu está publicada en su web
+            oficial (comprobado el 14 de diciembre de 2026). La lista está en{" "}
             <Link href="/verifactu-clinicas" className="font-semibold text-primary-text underline">
               software que declara VeriFactu
             </Link>

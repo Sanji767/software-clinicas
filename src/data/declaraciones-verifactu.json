@@ -1,0 +1,226 @@
+{
+  "serenna": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "tufisio": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "profisio": {
+    "estado": "publicada",
+    "url": "https://www.profisio.es/verifactu/declaracion-responsable",
+    "version": "1.0.0",
+    "fecha_declaracion": "2026-09-15",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declaración del sistema «Psicogest» (misma empresa, Psicogest Solutions SL), modalidad VERI*FACTU exclusiva."
+  },
+  "tactivo": {
+    "estado": "publicada",
+    "url": "https://tactivo.es/declaracion-responsable-software",
+    "version": "1.3",
+    "fecha_declaracion": "2026-11-02",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Con historial de versiones publicado (1.0 en junio de 2026)."
+  },
+  "ifisia": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "fibbel": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "docfav": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "reasoning-physios": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "clinic-cloud": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "nubimed": {
+    "estado": "publicada",
+    "url": "https://www.nubimed.com/wp-content/uploads/declaracion-responsable-nubimed-verifactu.pdf",
+    "version": "0.0.1",
+    "fecha_declaracion": "2025-08-01",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "PDF oficial de Blue Lemon Developers SL; cita la orden ministerial sin nombrarla."
+  },
+  "dricloud": {
+    "estado": "publicada",
+    "url": "https://dricloud.com/legal/Certificacion-Facturacion-Electronica-DriCloud.pdf",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Publicada pero incompleta: no indica versión ni fecha de suscripción y cita la Orden HAC/318/2023 en lugar de la HAC/1177/2024."
+  },
+  "qclinicas-cloud": {
+    "estado": "publicada",
+    "url": "https://qclinicascloud.com/verifactu/descargar/declaracion-responsable-verifactu-20261111-20.16.41-1.3.2.pdf",
+    "version": "20.16.41",
+    "fecha_declaracion": "2026-11-11",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declaración completa con anexo e histórico de versiones en su web."
+  },
+  "archivex": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "clinni": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "byclinics": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "proclinica": {
+    "estado": "publicada",
+    "url": "https://proclinica.es/declaracion-responsable-verifactu",
+    "version": "1.0.0",
+    "fecha_declaracion": "2025-11-28",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Modalidad VERI*FACTU exclusiva; también en PDF enlazado desde esa página."
+  },
+  "psicogest": {
+    "estado": "publicada",
+    "url": "https://www.psicogest.es/verifactu/declaracion-responsable",
+    "version": "1.0.0",
+    "fecha_declaracion": "2026-09-15",
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declaración de Psicogest Solutions SL, modalidad VERI*FACTU exclusiva."
+  },
+  "sammy": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "proodoos": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "ai-fisio": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "zeeclip": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "timp": {
+    "estado": "no_localizada",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Declara compatibilidad VeriFactu en su web oficial, pero no localizamos su declaración responsable publicada en ella."
+  },
+  "flowww": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  },
+  "gesden": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  },
+  "dentasys": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  },
+  "doctoralia-pro": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  },
+  "agendapro": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  },
+  "mn-program": {
+    "estado": "no_declara",
+    "url": "",
+    "version": "",
+    "fecha_declaracion": null,
+    "fecha_comprobacion": "2026-12-14",
+    "nota": "Su web oficial no declara compatibilidad VeriFactu en las páginas verificadas."
+  }
+}

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
 import SelloVerificacion from "@/components/SelloVerificacion";
-import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, historialDe, idealPara, insignias, mejorPara, porSlug, precioFmt, tieneFuncion } from "@/lib/herramientas";
+import { AVISO_PRECIOS, colorSector, costeEquipo, detalleCoste, detalleSi, esSi, fechaFmt, herramientas, declaracionDe, historialDe, idealPara, insignias, mejorPara, porSlug, precioFmt, tieneFuncion } from "@/lib/herramientas";
 import analisisPares from "@/data/analisis-pares.json";
 import { jsonLdBreadcrumb, jsonLdFaq, jsonLdFicha } from "@/lib/seo";
 
@@ -99,7 +99,9 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
     {
       q: `¿${h.herramienta} cumple VeriFactu?`,
       a: esSi(h.verifactu)
-        ? `Su web oficial declara compatibilidad con VeriFactu (verificado el ${h.fecha_fuente}). Recuerda que lo que acredita el cumplimiento es la declaración responsable del fabricante: pídela antes de contratar. La obligación para los usuarios llega antes del 6 de octubre de 2028.`
+        ? declaracionDe(h.slug).estado === "publicada"
+          ? `Su web oficial declara compatibilidad con VeriFactu y publica su declaración responsable (comprobado el ${declaracionDe(h.slug).fecha_comprobacion}${declaracionDe(h.slug).version ? `, versión ${declaracionDe(h.slug).version}` : ""}): es el documento que acredita el cumplimiento, enlazado en esta ficha. La obligación para los usuarios llega antes del 6 de octubre de 2028.`
+          : `Su web oficial declara compatibilidad con VeriFactu (verificado el ${h.fecha_fuente}), pero no localizamos su declaración responsable publicada en ella (comprobado el ${declaracionDe(h.slug).fecha_comprobacion}). Es el documento que acredita el cumplimiento: pídela por escrito antes de contratar. La obligación para los usuarios llega antes del 6 de octubre de 2028.`
         : `Según su web oficial verificada el ${h.fecha_fuente}: ${h.verifactu || "no consta"}. Si facturas con el programa, pregúntalo por escrito antes de contratar; la obligación para los usuarios llega antes del 6 de octubre de 2028.`,
     },
     {
@@ -169,8 +171,8 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           Visitar la web oficial de {h.herramienta}
         </a>
         <p className="mt-2 text-xs text-neutral-500">
-          Enlace directo a la web oficial, sin afiliación. Datos verificados el {h.fecha_fuente}; VeriFactu es lo
-          que declara el fabricante: pide su declaración responsable antes de contratar.
+          Enlace directo a la web oficial, sin afiliación. Datos verificados el {h.fecha_fuente}; en la
+          sección VeriFactu de esta ficha consta si su declaración responsable está publicada.
         </p>
       </section>
       <div className="mt-6 overflow-hidden rounded-2xl border border-borde bg-white shadow-sm">
@@ -238,6 +240,53 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <Fila etiqueta="Multicentro" valor={h.multicentro} />
         <Fila etiqueta="IA" valor={h.ia} />
       </div>
+      <section className="mt-8 rounded-3xl bg-white px-6 py-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+        <h2 className="text-xl font-bold text-primary">VeriFactu: declaración responsable</h2>
+        {(() => {
+          const d = declaracionDe(h.slug);
+          if (d.estado === "publicada") {
+            return (
+              <>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+                  <strong className="text-neutral-900">Publicada en su web oficial</strong> (comprobado el{" "}
+                  {fechaFmt(d.fecha_comprobacion)}
+                  {d.version ? `, versión ${d.version}` : ""}
+                  {d.fecha_declaracion ? `, suscrita el ${fechaFmt(d.fecha_declaracion)}` : ""}). Es el documento
+                  que acredita el cumplimiento del Reglamento VeriFactu (Real Decreto 1007/2023); no existe
+                  «homologación» de la Agencia Tributaria.
+                </p>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-600">{d.nota}</p>
+                <a
+                  href={d.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-3 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-mid"
+                >
+                  Leer su declaración responsable oficial
+                </a>
+              </>
+            );
+          }
+          if (d.estado === "no_localizada") {
+            return (
+              <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+                <strong className="text-neutral-900">No localizada en su web oficial</strong> (comprobado el{" "}
+                {fechaFmt(d.fecha_comprobacion)}). {h.herramienta} declara compatibilidad con VeriFactu, pero no
+                encontramos publicada la declaración responsable que acredita el cumplimiento del Reglamento
+                (Real Decreto 1007/2023). Puede existir dentro del programa o facilitarla a petición: pídela por
+                escrito antes de contratar.
+              </p>
+            );
+          }
+          return (
+            <p className="mt-3 text-sm leading-relaxed text-neutral-700">
+              Su web oficial no declara compatibilidad con VeriFactu en las páginas verificadas (comprobado el{" "}
+              {fechaFmt(d.fecha_comprobacion)}), así que no hay declaración responsable que localizar. Si
+              facturas con el programa, pregúntalo por escrito antes de contratar.
+            </p>
+          );
+        })()}
+      </section>
       <section className="mt-8 rounded-3xl bg-white px-6 py-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Empresa e historial de precio</h2>
         <p className="mt-3 text-sm text-neutral-500">Empresa titular</p>
