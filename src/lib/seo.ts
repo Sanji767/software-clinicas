@@ -12,6 +12,7 @@ export function jsonLdWebsite() {
     inLanguage: "es-ES",
     description:
       "Comparador independiente de software de gestión para clínicas y fisioterapia en España, con precios verificados en la web oficial de cada fabricante.",
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
 }
 

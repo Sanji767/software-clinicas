@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: "es_ES",
     siteName: "ClinicaSoftware.es",
   },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

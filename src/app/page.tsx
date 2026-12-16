@@ -8,15 +8,15 @@ import SelloVerificacion from "@/components/SelloVerificacion";
 import Podio from "@/components/Podio";
 import Posicionamiento from "@/components/Posicionamiento";
 import { AVISO_PRECIOS, colorSector, compararPrecioEntrada, esSi, FECHA_VERIFICACION_TEXTO, herramientas, porSector, precioEntradaSinIva, precioFmt } from "@/lib/herramientas";
-import { jsonLdFaq, jsonLdWebsite } from "@/lib/seo";
+import { jsonLdFaq, jsonLdItemList, jsonLdWebsite } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: {
     absolute:
-      "ClinicaSoftware.es: comparador independiente de software para clínicas en España",
+      "Software para clínicas en España: comparador independiente con precios verificados",
   },
   description:
-    "28 programas comparados con precios verificados en la web oficial de cada fabricante, coste por tamaño de equipo y orden sin posiciones pagadas. VeriFactu: lo que declara cada fabricante.",
+    "Compara 28 programas para clínicas y fisioterapia en España: precios verificados en la web oficial de cada fabricante, calculadora de coste por equipo y VeriFactu declarado. Sin posiciones pagadas.",
   alternates: { canonical: "/" },
 };
 
@@ -123,7 +123,8 @@ export default function Home() {
     <div>
       <JsonLd datos={jsonLdWebsite()} />
       <JsonLd datos={jsonLdFaq(FAQ)} />
-      <section id="buscador" className="relative mb-10 rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-5 py-10 text-white shadow-lg sm:px-8 sm:py-12">
+      <JsonLd datos={jsonLdItemList("Programas de software para clínicas comparados", herramientas, "/")} />
+      <section id="buscador" className="relative mb-12 rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-5 py-8 text-white shadow-lg sm:px-8 sm:py-12">
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden>
         <div
           className="absolute inset-0 opacity-[0.12]"
@@ -143,7 +144,7 @@ export default function Home() {
             <p className="mb-4 inline-block rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary-light">
               Independiente · Sin posiciones pagadas
             </p>
-            <h1 className="max-w-2xl text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            <h1 className="max-w-2xl text-[2rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">
               Encuentra el software de tu clínica sin pagar de más
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/90">
@@ -292,13 +293,13 @@ export default function Home() {
             Ver todas las guías →
           </Link>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Link
             href="/guias/como-elegir-software-fisioterapia"
             className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna" className="h-44 w-full object-cover" loading="lazy" />
+            <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna" width={960} height={640} className="h-44 w-full object-cover" loading="lazy" decoding="async" />
             <span className="block p-6">
               <span className="font-display text-lg font-bold leading-snug text-neutral-900 group-hover:text-primary">
                 Cómo elegir software de fisioterapia en España (2026)
@@ -313,7 +314,7 @@ export default function Home() {
             className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="h-44 w-full object-cover" loading="lazy" />
+            <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" width={960} height={640} className="h-44 w-full object-cover" loading="lazy" decoding="async" />
             <span className="block p-6">
               <span className="font-display text-lg font-bold leading-snug text-neutral-900 group-hover:text-primary">
                 ¿Cuánto cuesta un software para una clínica en España?
@@ -321,6 +322,21 @@ export default function Home() {
               <span className="mt-2 block text-sm leading-relaxed text-neutral-600">
                 Rangos por especialidad y coste real para equipos de 1, 3, 5 y 10 profesionales.
               </span>
+            </span>
+          </Link>
+          <Link
+            href="/guias/verifactu-para-clinicas"
+            className="group overflow-hidden rounded-3xl bg-primary shadow-[0_2px_16px_rgba(22,51,0,0.15)] transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.2)] sm:col-span-2 lg:col-span-1"
+          >
+            <span className="block p-6">
+              <span className="text-xs font-semibold uppercase tracking-widest text-primary-light">Facturación verificable</span>
+              <span className="mt-2 block font-display text-lg font-bold leading-snug text-white">
+                VeriFactu para clínicas: fechas y declaración responsable
+              </span>
+              <span className="mt-2 block text-sm leading-relaxed text-primary-light">
+                Obligación antes del 6 de octubre de 2028 y qué exigir a tu software, con la declaración comprobada programa a programa.
+              </span>
+              <span className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-white">Leer la guía →</span>
             </span>
           </Link>
         </div>

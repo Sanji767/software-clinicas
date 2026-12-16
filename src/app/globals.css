@@ -39,6 +39,12 @@ h2,
 h3 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
 }
 
 :focus-visible {

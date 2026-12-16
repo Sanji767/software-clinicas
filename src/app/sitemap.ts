@@ -66,6 +66,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(path === "/insignia-precio-verificado"
       ? { lastModified: new Date("2026-12-16") }
       : {}),
+    // Home retocada el 17 dic 2026 (SEO/diseño: título, schema, guías).
+    ...(path === "" ? { lastModified: new Date("2026-12-17") } : {}),
   }));
   for (const h of herramientas) {
     entradas.push({
