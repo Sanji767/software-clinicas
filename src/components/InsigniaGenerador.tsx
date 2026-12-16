@@ -81,7 +81,11 @@ export default function InsigniaGenerador({
 }: {
   programas: ProgramaInsignia[];
 }) {
-  const [slug, setSlug] = useState(programas[0]?.slug ?? "");
+  // Por defecto, el primer programa con precio publicado: la vista previa
+  // inicial muestra la insignia tal como la usaría la mayoría.
+  const [slug, setSlug] = useState(
+    programas.find((p) => p.conPrecio)?.slug ?? programas[0]?.slug ?? "",
+  );
   const programa = programas.find((p) => p.slug === slug) ?? programas[0];
   if (!programa) return null;
   const textoVista = programa.conPrecio
