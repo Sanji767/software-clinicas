@@ -56,11 +56,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/webs-para-clinicas",
     "/quienes-somos",
     "/contacto",
+    "/insignia-precio-verificado",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     // La home con barra final, igual que su canonical ("/").
     url: path === "" ? `${SITE_URL}/` : `${SITE_URL}${path}`,
     ...(EDITADAS_2026_12_12.has(path) ? { lastModified: new Date("2026-12-12") } : {}),
+    // Página de insignia/inserción creada el 16 dic 2026 (activo J23).
+    ...(path === "/insignia-precio-verificado"
+      ? { lastModified: new Date("2026-12-16") }
+      : {}),
   }));
   for (const h of herramientas) {
     entradas.push({

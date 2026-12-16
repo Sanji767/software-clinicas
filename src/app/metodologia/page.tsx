@@ -107,7 +107,12 @@ export default function Metodologia() {
           página de contacto
         </Link>{" "}
         indicando la página y la fuente oficial del dato correcto. Corregir hechos es gratis y no requiere ningún
-        acuerdo comercial; las correcciones se aplican con nueva fecha de verificación.
+        acuerdo comercial; las correcciones se aplican con nueva fecha de verificación. Si eres fabricante y quieres
+        enlazar tu ficha desde tu web, tienes la{" "}
+        <Link href="/insignia-precio-verificado" className="font-semibold text-primary underline">
+          insignia de precio verificado
+        </Link>
+        : gratuita, igual para todos y sin efecto en el orden del comparador.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-primary">Fuentes consultadas</h2>
