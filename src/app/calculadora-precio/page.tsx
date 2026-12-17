@@ -51,7 +51,11 @@ export default function CalculadoraPrecio() {
       <section aria-label="Sigue comparando" className="mt-8 max-w-3xl space-y-3 leading-relaxed text-neutral-700">
         <h2 className="text-xl font-bold text-primary">Sigue comparando</h2>
         <p>
-          ¿Quieres el contexto de precios antes de calcular? Lee la guía{" "}
+          ¿No sabes por dónde empezar? Responde el{" "}
+          <Link href="/recomendador" className="font-semibold text-primary-text underline">
+            recomendador en 5 preguntas
+          </Link>{" "}
+          y quédate con los programas que cumplen lo que pides. ¿Quieres el contexto de precios antes de calcular? Lee la guía{" "}
           <Link href="/guias/cuanto-cuesta-software-clinica" className="font-semibold text-primary-text underline">
             cuánto cuesta un software para una clínica en España
           </Link>

@@ -113,6 +113,24 @@ export function jsonLdCalculadora() {
   };
 }
 
+// Recomendador guiado gratuito y sin registro (J30): WebApplication
+// veraz, sin ratings ni promesas de «el mejor».
+export function jsonLdRecomendador() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Recomendador de software para clínicas en 5 preguntas",
+    url: `${SITE_URL}/recomendador`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Responde especialidad, tamaño de equipo, presupuesto, VeriFactu y WhatsApp, y ve qué programas cumplen tus cinco respuestas, ordenados por coste estimado de tu equipo con precios verificados en la web oficial de cada fabricante.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 // Artículo de guía: autoría de la organización (sin persona inventada),
 // fecha de modificación real de la última edición de contenido.
 export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {

@@ -53,6 +53,13 @@ const GUIAS = [
     alt: "",
   },
   {
+    ruta: "/recomendador",
+    titulo: "Encuentra tu software de clínica en 5 preguntas",
+    desc: "Especialidad, equipo, presupuesto, VeriFactu y WhatsApp: solo los programas que cumplen tus cinco respuestas, ordenados por el coste de tu equipo. Sin registro.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/calculadora-precio",
     titulo: "Calculadora de coste real por tamaño de equipo",
     desc: "El precio de entrada engaña: calcula lo que pagarías con 1, 3, 5 o 10 profesionales según el modelo de cobro de cada programa.",

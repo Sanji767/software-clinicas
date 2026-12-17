@@ -57,6 +57,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/quienes-somos",
     "/contacto",
     "/insignia-precio-verificado",
+    "/recomendador",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     // La home con barra final, igual que su canonical ("/").
@@ -66,6 +67,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(path === "/insignia-precio-verificado"
       ? { lastModified: new Date("2026-12-16") }
       : {}),
+    // Recomendador guiado creado el 17 dic 2026 (J30).
+    ...(path === "/recomendador" ? { lastModified: new Date("2026-12-17") } : {}),
     // Home retocada el 17 dic 2026 (SEO/diseño: título, schema, guías).
     ...(path === "" ? { lastModified: new Date("2026-12-17") } : {}),
   }));

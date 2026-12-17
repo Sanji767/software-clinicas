@@ -106,6 +106,7 @@ export default function Home() {
     ...ESPECIALIDADES.map((e) => ({ nombre: e.nombre, detalle: "Especialidad", href: e.href })),
     { nombre: "VeriFactu", detalle: "Facturación verificable", href: "/verifactu-clinicas" },
     { nombre: "Calculadora de coste real", detalle: "Por tamaño de equipo", href: "/calculadora-precio" },
+    { nombre: "Recomendador en 5 preguntas", detalle: "Encuentra tu software", href: "/recomendador" },
   ];
   // Panel = top 3 de fisioterapia por precio de entrada sin IVA, derivado
   // de los datos (con «Fisio» ya dentro, Qclinicas encabeza); la nota es
