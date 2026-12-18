@@ -66,6 +66,13 @@ const GUIAS = [
     foto: null,
     alt: "",
   },
+  {
+    ruta: "/calculadora-ausencias",
+    titulo: "Calculadora de ausencias: cuánto te cuestan los huecos de agenda",
+    desc: "Con tus propios números: ingreso que pierdes al mes por pacientes que no vienen y cuántas sesiones tendrías que recuperar para que los recordatorios se paguen solos.",
+    foto: null,
+    alt: "",
+  },
 ];
 
 export default function Guias() {

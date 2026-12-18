@@ -58,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contacto",
     "/insignia-precio-verificado",
     "/recomendador",
+    "/calculadora-ausencias",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     // La home con barra final, igual que su canonical ("/").
@@ -69,6 +70,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       : {}),
     // Recomendador guiado creado el 17 dic 2026 (J30).
     ...(path === "/recomendador" ? { lastModified: new Date("2026-12-17") } : {}),
+    // Calculadora de ausencias creada el 18 dic 2026 (J32); /guias
+    // enlaza la nueva herramienta desde ese día.
+    ...(path === "/calculadora-ausencias" || path === "/guias"
+      ? { lastModified: new Date("2026-12-18") }
+      : {}),
     // Home retocada el 17 dic 2026 (SEO/diseño: título, schema, guías).
     ...(path === "" ? { lastModified: new Date("2026-12-17") } : {}),
   }));

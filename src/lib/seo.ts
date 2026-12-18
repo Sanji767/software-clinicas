@@ -131,6 +131,25 @@ export function jsonLdRecomendador() {
   };
 }
 
+// Calculadora de ausencias gratuita y sin registro (J32): WebApplication
+// veraz; el cálculo parte de los números del usuario, sin medias del
+// sector ni promesas de recuperación.
+export function jsonLdCalculadoraAusencias() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Calculadora de ausencias y huecos de agenda para clínicas",
+    url: `${SITE_URL}/calculadora-ausencias`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Calcula con tus propios números el ingreso mensual que pierdes por citas a las que el paciente no viene y cuántas sesiones tendrías que recuperar para que los recordatorios se paguen solos.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 // Artículo de guía: autoría de la organización (sin persona inventada),
 // fecha de modificación real de la última edición de contenido.
 export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {
