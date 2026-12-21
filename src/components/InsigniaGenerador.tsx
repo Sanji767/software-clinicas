@@ -60,7 +60,7 @@ function BloqueCodigo({
         rows={4}
         value={codigo}
         onFocus={(e) => e.currentTarget.select()}
-        className="mt-2 w-full rounded-xl border border-borde bg-white p-3 font-mono text-xs leading-relaxed text-neutral-700"
+        className="mt-2 w-full rounded-control border border-borde bg-white p-3 font-mono text-xs leading-relaxed text-neutral-700"
       />
       <button
         type="button"
@@ -95,7 +95,7 @@ export default function InsigniaGenerador({
     <div>
       <section
         aria-labelledby="insignia-fabricantes"
-        className="rounded-2xl border border-borde bg-white p-5"
+        className="rounded-bloque border border-borde bg-white p-5"
       >
         <h2 id="insignia-fabricantes" className="font-display text-lg font-bold text-primary">
           Para fabricantes: insignia de tu ficha
@@ -112,7 +112,7 @@ export default function InsigniaGenerador({
           id="insignia-programa"
           value={slug}
           onChange={(e) => setSlug(e.target.value)}
-          className="mt-2 min-h-11 w-full rounded-xl border border-borde bg-white px-3 text-base text-neutral-800 sm:max-w-sm"
+          className="mt-2 min-h-11 w-full rounded-control border border-borde bg-white px-3 text-base text-neutral-800 sm:max-w-sm"
         >
           {programas.map((p) => (
             <option key={p.slug} value={p.slug}>
@@ -139,7 +139,7 @@ export default function InsigniaGenerador({
 
       <section
         aria-labelledby="insignia-calculadora"
-        className="mt-6 rounded-2xl border border-borde bg-white p-5"
+        className="mt-6 rounded-bloque border border-borde bg-white p-5"
       >
         <h2 id="insignia-calculadora" className="font-display text-lg font-bold text-primary">
           Para blogs y colegios: tarjeta de la calculadora
@@ -152,7 +152,7 @@ export default function InsigniaGenerador({
         <p className="mt-4 text-sm font-semibold text-primary">Vista previa</p>
         <a
           href="/calculadora-precio"
-          className="mt-2 block max-w-[420px] rounded-2xl border border-borde bg-fondo-suave p-4 leading-relaxed text-primary no-underline"
+          className="mt-2 block max-w-[420px] rounded-bloque border border-borde bg-fondo-suave p-4 leading-relaxed text-primary no-underline"
         >
           <strong>Calculadora de coste real de software para clínicas</strong>
           <br />

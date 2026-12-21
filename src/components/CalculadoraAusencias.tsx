@@ -103,7 +103,7 @@ export default function CalculadoraAusencias() {
           step={paso}
           value={valores[clave]}
           onChange={(e) => actualizar(clave, e.target.valueAsNumber)}
-          className="min-h-11 w-32 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-900 focus:border-primary focus:outline-none"
+          className="min-h-11 w-32 rounded-control border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-900 focus:border-primary focus:outline-none"
         />
         <span className="text-sm text-neutral-600">{sufijo}</span>
       </div>
@@ -143,7 +143,7 @@ export default function CalculadoraAusencias() {
             onChange={(e) =>
               actualizar(clave, Math.min(100, Math.max(0, e.target.valueAsNumber || 0)))
             }
-            className="min-h-11 w-20 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-900 focus:border-primary focus:outline-none"
+            className="min-h-11 w-20 rounded-control border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-900 focus:border-primary focus:outline-none"
           />
           <span className="text-sm text-neutral-600">%</span>
         </span>
@@ -154,7 +154,7 @@ export default function CalculadoraAusencias() {
 
   return (
     <div>
-      <div className="space-y-6 rounded-3xl bg-fondo-suave p-5 ring-1 ring-neutral-100 sm:p-6">
+      <div className="space-y-6 rounded-tarjeta bg-fondo-suave p-5 ring-1 ring-neutral-100 sm:p-6">
         <p className="text-sm leading-relaxed text-neutral-700">
           Los valores de partida son un <strong>ejemplo editable</strong>, no una media del sector:
           pon los números de tu centro. Si no conoces tu % de ausencias, cuéntalo durante 4 semanas
@@ -204,7 +204,7 @@ export default function CalculadoraAusencias() {
         </p>
 
         <div className="mt-5 grid gap-4 md:grid-cols-3">
-          <article className="rounded-3xl bg-white p-5 ring-1 ring-neutral-100 shadow-[0_2px_16px_rgba(22,51,0,0.07)]">
+          <article className="rounded-tarjeta bg-white p-5 ring-1 ring-neutral-100 shadow-tarjeta">
             <h3 className="font-display font-bold text-neutral-900">Si recuperaras el {numero(valores.pctRecuperable)} % (tu supuesto)</h3>
             <p className="mt-2 font-display text-2xl font-bold text-primary">{euros(r.recuperableMes)}/mes</p>
             <p className="mt-1 text-sm leading-relaxed text-neutral-600">
@@ -212,7 +212,7 @@ export default function CalculadoraAusencias() {
               evitadas. Hipótesis tuya, no una promesa de ningún fabricante ni nuestra.
             </p>
           </article>
-          <article className="rounded-3xl bg-white p-5 ring-1 ring-neutral-100 shadow-[0_2px_16px_rgba(22,51,0,0.07)]">
+          <article className="rounded-tarjeta bg-white p-5 ring-1 ring-neutral-100 shadow-tarjeta">
             <h3 className="font-display font-bold text-neutral-900">Neto tras el coste extra</h3>
             <p className={`mt-2 font-display text-2xl font-bold ${r.netoMes >= 0 ? "text-primary" : "text-red-700"}`}>
               {r.netoMes >= 0 ? "+" : "−"}{euros(Math.abs(r.netoMes))}/mes
@@ -223,7 +223,7 @@ export default function CalculadoraAusencias() {
               {numero(valores.pctRecuperable)} %.
             </p>
           </article>
-          <article className="rounded-3xl bg-white p-5 ring-1 ring-neutral-100 shadow-[0_2px_16px_rgba(22,51,0,0.07)]">
+          <article className="rounded-tarjeta bg-white p-5 ring-1 ring-neutral-100 shadow-tarjeta">
             <h3 className="font-display font-bold text-neutral-900">Para cubrir el coste basta…</h3>
             {r.sesionesParaCubrirCoste !== null && r.pctHuecosParaCubrirCoste !== null ? (
               <>

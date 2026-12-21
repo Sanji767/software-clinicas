@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { clasesChip } from "@/lib/ui-clases";
 import Link from "next/link";
 import TarjetaHerramienta from "@/components/TarjetaHerramienta";
 import { compararPrecioEntrada, esSi, FECHA_VERIFICACION_TEXTO, normalizarTexto, numFunciones, precioEntradaSinIva, precioFmt, type Herramienta } from "@/lib/herramientas";
@@ -84,11 +85,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
               type="button"
               aria-pressed={filtro === f.id}
               onClick={() => setFiltro(f.id)}
-              className={
-                filtro === f.id
-                  ? "min-h-11 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white"
-                  : "min-h-11 rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-primary"
-              }
+              className={clasesChip(filtro === f.id)}
             >
               {f.etiqueta} · {n}
             </button>
@@ -137,7 +134,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
         ))}
       </div>
       {visibles.length === 0 && (
-        <div className="rounded-xl border border-borde bg-white p-6 text-center text-neutral-600">
+        <div className="rounded-control border border-borde bg-white p-6 text-center text-neutral-600">
           <p>
             Ningún programa coincide
             {busqueda.trim() ? <> con «{busqueda.trim()}»</> : null}
@@ -157,7 +154,7 @@ export default function ListaComparativa({ lista }: { lista: Herramienta[] }) {
       )}
 
       {conPrecio.length > 1 && (
-        <section className="mt-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+        <section className="mt-10 rounded-tarjeta bg-white p-6 shadow-tarjeta ring-1 ring-neutral-100">
           <h2 className="text-xl font-bold text-primary">Coste anual de entrada, de un vistazo</h2>
           <p className="mt-1 text-sm text-neutral-500">
             Orden y barras comparados sin IVA; el importe anual es el precio oficial de entrada × 12 meses (sin IVA salvo indicación en la ficha). Verificado el {FECHA_VERIFICACION_TEXTO}.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BotonEnlace } from "@/components/Ui";
 import { notFound } from "next/navigation";
 import analisisPares from "@/data/analisis-pares.json";
 import ComparativaVs from "@/components/ComparativaVs";
@@ -53,15 +53,15 @@ export async function generateMetadata({ params }: { params: Promise<{ pair: str
 
 function Cabecera({ h }: { h: Herramienta }) {
   return (
-    <div className="rounded-2xl border border-borde bg-white p-4 text-center shadow-sm sm:p-5">
+    <div className="rounded-bloque border border-borde bg-white p-4 text-center shadow-sm sm:p-5">
       <h2 className="font-display text-base font-bold text-primary sm:text-xl">{h.herramienta}</h2>
       <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-neutral-500 sm:text-xs">{h.sector_principal}</p>
       <p className="mt-3 font-display text-lg font-bold text-neutral-900 sm:text-2xl">{precioFmt(h.precio_desde)}</p>
       <p className="text-[11px] text-neutral-500 sm:text-xs">{h.modelo_cobro}</p>
       <div className="mt-4 flex flex-wrap justify-center gap-2">
-        <Link href={`/herramienta/${h.slug}`} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid sm:px-5">
+        <BotonEnlace href={`/herramienta/${h.slug}`} variante="primarioCompacto" className="sm:px-5">
           Ver ficha
-        </Link>
+        </BotonEnlace>
         <a href={`/go/${h.slug}`} target="_blank" rel="noopener" aria-label={`Visitar la web oficial de ${h.herramienta} (enlace directo, sin afiliación)`} className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary sm:px-5">
           Web oficial ↗
         </a>
@@ -104,7 +104,7 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
         {FECHA_VERIFICACION_TEXTO}. Ningún fabricante paga por salir mejor en esta página.
       </p>
       {analisis && (
-        <p className="mt-5 rounded-2xl bg-primary px-5 py-4 font-medium leading-relaxed text-white">
+        <p className="mt-5 rounded-bloque bg-primary px-5 py-4 font-medium leading-relaxed text-white">
           <span className="font-display font-bold">Veredicto: </span>
           {analisis.veredicto}
         </p>
@@ -117,15 +117,15 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
         </div>
       </div>
       {analisis && (
-        <section className="mt-6 rounded-3xl bg-fondo-suave p-6" aria-label="Nuestro análisis">
+        <section className="mt-6 rounded-tarjeta bg-fondo-suave p-6" aria-label="Nuestro análisis">
           <h2 className="font-display text-lg font-bold text-primary">Nuestro análisis</h2>
           <p className="mt-2 leading-relaxed text-neutral-700">{analisis.resumen}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl bg-white p-4 ring-1 ring-neutral-100">
+            <div className="rounded-bloque bg-white p-4 ring-1 ring-neutral-100">
               <p className="font-display font-bold text-neutral-900">Cuándo gana {a.herramienta}</p>
               <p className="mt-1 text-sm leading-relaxed text-neutral-600">{analisis.ganaA}</p>
             </div>
-            <div className="rounded-2xl bg-white p-4 ring-1 ring-neutral-100">
+            <div className="rounded-bloque bg-white p-4 ring-1 ring-neutral-100">
               <p className="font-display font-bold text-neutral-900">Cuándo gana {b.herramienta}</p>
               <p className="mt-1 text-sm leading-relaxed text-neutral-600">{analisis.ganaB}</p>
             </div>
@@ -150,9 +150,9 @@ export default async function Comparar({ params }: { params: Promise<{ pair: str
                   ? `${a.slug}-vs-${o.slug}`
                   : `${o.slug}-vs-${a.slug}`;
               return (
-                <Link key={o.slug} href={`/comparar/${ordered}`} className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary">
+                <BotonEnlace key={o.slug} href={`/comparar/${ordered}`} variante="secundario">
                   {a.herramienta} vs {o.herramienta}
-                </Link>
+                </BotonEnlace>
               );
             })}
           </div>

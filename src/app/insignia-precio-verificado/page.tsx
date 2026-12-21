@@ -105,7 +105,7 @@ export default function InsigniaPrecioVerificado() {
       <h2 className="mt-8 text-xl font-bold text-primary">Preguntas frecuentes</h2>
       <div className="mt-3 space-y-3">
         {FAQ.map((f) => (
-          <section key={f.q} className="rounded-2xl border border-borde bg-white p-5">
+          <section key={f.q} className="rounded-bloque border border-borde bg-white p-5">
             <h3 className="font-display font-bold text-primary">{f.q}</h3>
             <p className="mt-2 leading-relaxed text-neutral-700">{f.a}</p>
           </section>

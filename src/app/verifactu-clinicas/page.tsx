@@ -68,7 +68,7 @@ export default function VerifactuClinicas() {
         <h2 className="text-xl font-bold text-primary">
           Quién publica su declaración responsable ({DECLARACIONES_PUBLICADAS} de {lista.length})
         </h2>
-        <ul className="mt-3 divide-y divide-neutral-100 rounded-3xl bg-white px-6 py-2 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+        <ul className="mt-3 divide-y divide-neutral-100 rounded-tarjeta bg-white px-6 py-2 shadow-tarjeta ring-1 ring-neutral-100">
           {lista
             .filter((h) => declaracionDe(h.slug).estado === "publicada")
             .map((h) => {

@@ -91,7 +91,7 @@ export default function Guias() {
           <Link
             key={g.ruta}
             href={g.ruta}
-            className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+            className="group flex flex-col overflow-hidden rounded-tarjeta bg-white shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-tarjeta-hover"
           >
             {g.foto && (
               // eslint-disable-next-line @next/next/no-img-element

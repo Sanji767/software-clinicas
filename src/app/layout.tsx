@@ -42,10 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Analitica />
         <Header />
-        <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-10 pb-24 focus:outline-none md:pb-10">{children}</main>
+        <main id="contenido" tabIndex={-1} className="mx-auto max-w-contenido px-4 py-10 pb-24 focus:outline-none md:pb-10">{children}</main>
         <BarraMovil />
         <footer className="bg-primary">
-          <div className="mx-auto max-w-6xl px-4 pt-10 pb-24 text-sm leading-relaxed text-primary-light md:pb-10">
+          <div className="mx-auto max-w-contenido px-4 pt-10 pb-24 text-sm leading-relaxed text-primary-light md:pb-10">
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
               <div className="sm:col-span-2">
                 <p className="flex items-center gap-2.5 font-display text-base font-bold text-white">

@@ -1,15 +1,51 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño de ClinicaSoftware.es (J35, 21 dic 2026).
+ * Documentación completa en docs/SISTEMA-DISENO.md.
+ * Regla: ningún color, radio, sombra o ancho de contenedor nuevo se
+ * escribe suelto en una plantilla; primero se crea el token aquí.
+ * Los valores reproducen exactamente el diseño ya verificado en vivo:
+ * formalizar el sistema no cambia ni un píxel.
+ */
 @theme {
+  /* Color — marca */
   --color-primary: #163300;
+  --color-primary-gradiente: #1e4d00;
   --color-primary-mid: #2e7d32;
   --color-primary-text: #1b5e20;
   --color-primary-light: #a5d6a7;
-  --color-borde: #dce8dc;
+  --color-primary-suave: #e8f5e9;
+
+  /* Color — superficie y texto */
+  --color-superficie: #ffffff;
   --color-fondo-suave: #f4f7f2;
+  --color-borde: #dce8dc;
+  --color-texto: #14201a;
+
+  /* Color — acento (avisos y destacados; texto oscuro encima, nunca blanco) */
   --color-acento: #f59e0b;
   --color-acento-suave: #fef3c7;
+
+  /* Tipografía: titulares Space Grotesk (next/font en layout),
+     cuerpo pila del sistema. Escala en docs/SISTEMA-DISENO.md. */
   --font-display: "Space Grotesk", ui-sans-system, system-ui, sans-serif;
+  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radios: tarjeta = bloques grandes, bloque = paneles/FAQ,
+     control = campos y celdas. Botones e insignias: rounded-full. */
+  --radius-tarjeta: 1.5rem;
+  --radius-bloque: 1rem;
+  --radius-control: 0.75rem;
+
+  /* Sombras de tarjeta (verde de marca muy diluido, nunca gris duro) */
+  --shadow-tarjeta: 0 2px 16px rgba(22, 51, 0, 0.07);
+  --shadow-tarjeta-hover: 0 10px 28px rgba(22, 51, 0, 0.12);
+  --shadow-tarjeta-oscura: 0 2px 16px rgba(22, 51, 0, 0.15);
+  --shadow-tarjeta-oscura-hover: 0 10px 28px rgba(22, 51, 0, 0.2);
+
+  /* Ancho único de contenido (cabecera, main y pie) */
+  --container-contenido: 72rem;
 }
 
 html {
@@ -28,9 +64,9 @@ img {
 }
 
 body {
-  background: #ffffff;
-  color: #14201a;
-  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
   overflow-x: clip;
 }
 

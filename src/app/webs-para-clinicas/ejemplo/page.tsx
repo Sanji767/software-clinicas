@@ -40,7 +40,7 @@ const FAQ = [
 export default function Ejemplo() {
   return (
     <article className="mx-auto max-w-5xl">
-      <p className="rounded-2xl bg-amber-100 px-4 py-3 text-center text-sm font-medium text-amber-800">
+      <p className="rounded-bloque bg-amber-100 px-4 py-3 text-center text-sm font-medium text-amber-800">
         Web de demostración de ClinicaSoftware.es: clínica, personas, precios y datos ficticios.{" "}
         <Link href="/webs-para-clinicas" className="underline">Volver a los paquetes</Link>
       </p>
@@ -53,7 +53,7 @@ export default function Ejemplo() {
         ))}
       </nav>
 
-      <section className="mt-4 rounded-3xl bg-primary p-8 text-white sm:p-12">
+      <section className="mt-4 rounded-tarjeta bg-primary p-8 text-white sm:p-12">
         <p className="text-sm font-medium uppercase tracking-wide text-white/80">Clínica de fisioterapia · Tu ciudad</p>
         <h1 className="mt-2 font-display text-3xl font-bold sm:text-5xl">Clínica Fisio Ejemplo</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed">
@@ -79,7 +79,7 @@ export default function Ejemplo() {
           width={1200}
           height={675}
           decoding="async"
-          className="w-full rounded-3xl object-cover"
+          className="w-full rounded-tarjeta object-cover"
         />
         <figcaption className="mt-2 text-xs text-neutral-500">Foto: StockSnap (CC0) — en tu web irían fotos reales de tu centro.</figcaption>
       </figure>
@@ -87,7 +87,7 @@ export default function Ejemplo() {
       <h2 id="servicios" className="mt-10 scroll-mt-24 font-display text-2xl font-bold text-primary">Servicios</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICIOS.map((s) => (
-          <section key={s.nombre} className="flex flex-col rounded-3xl border border-borde bg-white p-6">
+          <section key={s.nombre} className="flex flex-col rounded-tarjeta border border-borde bg-white p-6">
             <h3 className="font-display text-lg font-bold text-neutral-900">{s.nombre}</h3>
             <p className="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">{s.texto}</p>
             <p className="mt-3 text-sm font-semibold text-primary">{s.precio}</p>
@@ -100,7 +100,7 @@ export default function Ejemplo() {
       <p className="mt-3 text-xs text-neutral-500">Precios ficticios de ejemplo: en tu web irían tus tarifas reales, o «consultar» si prefieres no publicarlas.</p>
 
       <h2 id="precios" className="mt-10 scroll-mt-24 font-display text-2xl font-bold text-primary">Precios claros, sin sorpresas</h2>
-      <div className="mt-4 overflow-x-auto rounded-3xl border border-borde bg-white">
+      <div className="mt-4 overflow-x-auto rounded-tarjeta border border-borde bg-white">
         <table className="w-full min-w-[320px] text-left text-sm">
           <caption className="px-5 pt-4 text-left font-semibold text-neutral-900">Tarifas de ejemplo (ficticias)</caption>
           <thead>
@@ -130,7 +130,7 @@ export default function Ejemplo() {
       <h2 id="equipo" className="mt-10 scroll-mt-24 font-display text-2xl font-bold text-primary">Nuestro equipo</h2>
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
         {EQUIPO.map((p) => (
-          <section key={p.nombre} className="rounded-3xl bg-fondo-suave p-6">
+          <section key={p.nombre} className="rounded-tarjeta bg-fondo-suave p-6">
             <p aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-display text-lg font-bold text-white">
               {p.nombre.split(" ").map((n) => n[0]).join("")}
             </p>
@@ -145,7 +145,7 @@ export default function Ejemplo() {
       <h2 id="cómo-funciona" className="mt-10 scroll-mt-24 font-display text-2xl font-bold text-primary">Cómo funciona</h2>
       <ol className="mt-4 grid gap-4 sm:grid-cols-3">
         {PASOS.map((p, i) => (
-          <li key={p.t} className="rounded-3xl border border-borde bg-white p-6">
+          <li key={p.t} className="rounded-tarjeta border border-borde bg-white p-6">
             <p className="font-display text-2xl font-bold text-primary">{i + 1}</p>
             <h3 className="mt-1 font-display font-bold text-neutral-900">{p.t}</h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.x}</p>
@@ -156,14 +156,14 @@ export default function Ejemplo() {
       <h2 id="preguntas" className="mt-10 scroll-mt-24 font-display text-2xl font-bold text-primary">Preguntas frecuentes</h2>
       <div className="mt-4 space-y-4">
         {FAQ.map((f) => (
-          <section key={f.q} className="rounded-2xl border border-borde bg-white p-5">
+          <section key={f.q} className="rounded-bloque border border-borde bg-white p-5">
             <h3 className="font-display font-bold text-neutral-900">{f.q}</h3>
             <p className="mt-1 text-sm leading-relaxed text-neutral-600">{f.a}</p>
           </section>
         ))}
       </div>
 
-      <section id="contacto" className="mt-10 scroll-mt-24 grid gap-4 rounded-3xl border border-borde bg-white p-6 sm:grid-cols-3">
+      <section id="contacto" className="mt-10 scroll-mt-24 grid gap-4 rounded-tarjeta border border-borde bg-white p-6 sm:grid-cols-3">
         <div>
           <h3 className="font-display font-bold text-neutral-900">Horario</h3>
           <p className="mt-1 text-sm leading-relaxed text-neutral-600">Lunes a viernes, 9:00–20:00<br />Sábados, 10:00–14:00</p>
@@ -171,7 +171,7 @@ export default function Ejemplo() {
         <div>
           <h3 className="font-display font-bold text-neutral-900">Dónde estamos</h3>
           <p className="mt-1 text-sm leading-relaxed text-neutral-600">Calle Ejemplo 12<br />Tu ciudad<br />Metro y bus a 2 minutos</p>
-          <p className="mt-2 flex min-h-24 items-center justify-center rounded-2xl bg-fondo-suave px-4 text-center text-sm font-medium text-neutral-500">
+          <p className="mt-2 flex min-h-24 items-center justify-center rounded-bloque bg-fondo-suave px-4 text-center text-sm font-medium text-neutral-500">
             Aquí iría el mapa de tu centro
           </p>
         </div>
@@ -188,7 +188,7 @@ export default function Ejemplo() {
       </section>
       <p className="mt-3 text-xs text-neutral-500">Horario, dirección y contacto ficticios de ejemplo. Sin reseñas inventadas: en tu web enlazaríamos tus reseñas reales de Google.</p>
 
-      <section className="mt-10 rounded-3xl bg-fondo-suave p-6 text-center">
+      <section className="mt-10 rounded-tarjeta bg-fondo-suave p-6 text-center">
         <h2 className="font-display text-xl font-bold text-primary">Así quedaría la web de tu centro</h2>
         <p className="mx-auto mt-2 max-w-2xl leading-relaxed text-neutral-700">
           Esto es lo que recibirías con el paquete Web + Cita Online (desde 890 € sin IVA), con tus

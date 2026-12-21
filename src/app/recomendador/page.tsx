@@ -81,7 +81,7 @@ export default function RecomendadorPage() {
         sin correo y sin posiciones pagadas.
       </p>
       <noscript>
-        <p className="mt-3 max-w-3xl rounded-2xl bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
+        <p className="mt-3 max-w-3xl rounded-bloque bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
           Sin JavaScript ves el resultado por defecto (fisioterapia, equipo de 3 profesionales, sin
           límite de presupuesto). Activa JavaScript para cambiar las respuestas; el contenido es el
           mismo, solo cambia el filtro.

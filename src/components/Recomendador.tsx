@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { clasesChip } from "@/lib/ui-clases";
 import Link from "next/link";
 import {
   recomendar,
@@ -114,8 +115,8 @@ function Tarjeta({
   const exacta = resultado.fallos.length === 0;
   return (
     <article
-      className={`flex flex-col rounded-3xl bg-white p-5 ring-1 ${
-        exacta ? "ring-neutral-100 shadow-[0_2px_16px_rgba(22,51,0,0.07)]" : "ring-amber-200"
+      className={`flex flex-col rounded-tarjeta bg-white p-5 ring-1 ${
+        exacta ? "ring-neutral-100 shadow-tarjeta" : "ring-amber-200"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -137,7 +138,7 @@ function Tarjeta({
         </p>
       </div>
       {!exacta && (
-        <p className="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900">
+        <p className="mt-2 rounded-control bg-amber-50 px-3 py-2 text-sm leading-relaxed text-amber-900">
           No cumple todo: {resultado.fallos.join("; ")}.
         </p>
       )}
@@ -238,16 +239,13 @@ export default function Recomendador({ programas }: { programas: ProgramaRecomen
     [programas, sector, respuestas.equipo, presupuestoValor, respuestas.verifactu, respuestas.whatsapp]
   );
 
-  const boton = (activo: boolean) =>
-    activo
-      ? "min-h-11 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white"
-      : "min-h-11 rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm font-medium text-neutral-700 hover:border-primary-mid";
+  const boton = (activo: boolean) => clasesChip(activo);
 
   const pregunta = "font-display text-base font-bold text-primary";
 
   return (
     <div>
-      <div className="space-y-6 rounded-3xl bg-fondo-suave p-5 ring-1 ring-neutral-100 sm:p-6">
+      <div className="space-y-6 rounded-tarjeta bg-fondo-suave p-5 ring-1 ring-neutral-100 sm:p-6">
         <fieldset>
           <legend className={pregunta}>1. ¿Qué especialidad es tu centro?</legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -402,7 +400,7 @@ export default function Recomendador({ programas }: { programas: ProgramaRecomen
             <h3 className="mt-8 font-display text-lg font-bold text-primary">
               También cumplen ({exactas.length - 3} más, por coste de tu equipo)
             </h3>
-            <ul className="mt-3 divide-y divide-neutral-100 rounded-3xl bg-white px-5 ring-1 ring-neutral-100">
+            <ul className="mt-3 divide-y divide-neutral-100 rounded-tarjeta bg-white px-5 ring-1 ring-neutral-100">
               {exactas.slice(3).map((r) => (
                 <li key={r.programa.slug} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <Link

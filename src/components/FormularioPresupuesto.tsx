@@ -33,7 +33,7 @@ function contactoValido(valor: string): boolean {
 }
 
 const inputCls =
-  "mt-1 min-h-11 w-full rounded-xl border border-borde bg-white px-3 py-2 text-neutral-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40";
+  "mt-1 min-h-11 w-full rounded-control border border-borde bg-white px-3 py-2 text-neutral-900 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/40";
 const labelCls = "block text-sm font-semibold text-neutral-800";
 
 export default function FormularioPresupuesto() {
@@ -160,7 +160,7 @@ export default function FormularioPresupuesto() {
         <span>Acepto que ClinicaSoftware.es use estos datos solo para responder a mi solicitud de presupuesto. Sin listas de correo ni cesión a terceros.</span>
       </label>
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800 sm:col-span-2">
+        <p role="alert" className="rounded-control bg-red-50 px-4 py-3 text-sm font-medium text-red-800 sm:col-span-2">
           {error}
         </p>
       )}
@@ -178,7 +178,7 @@ export default function FormularioPresupuesto() {
         </p>
       </div>
       {solicitud && (
-        <div aria-live="polite" className="rounded-xl bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-800 sm:col-span-2">
+        <div aria-live="polite" className="rounded-control bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-800 sm:col-span-2">
           <p>
             Hemos intentado abrir tu correo con la solicitud redactada: si se abrió, solo tienes que
             pulsar enviar allí. <strong>La solicitud aún no se ha enviado.</strong> Si no se abrió tu
@@ -191,7 +191,7 @@ export default function FormularioPresupuesto() {
             rows={6}
             value={solicitud}
             onFocus={(e) => e.target.select()}
-            className="mt-3 w-full rounded-xl border border-borde bg-white px-3 py-2 text-sm text-neutral-800"
+            className="mt-3 w-full rounded-control border border-borde bg-white px-3 py-2 text-sm text-neutral-800"
           />
           <button
             type="button"

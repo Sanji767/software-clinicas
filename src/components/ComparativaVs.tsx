@@ -79,7 +79,7 @@ export default function ComparativaVs({ a, b }: { a: Herramienta; b: Herramienta
         />
         Mostrar solo diferencias
       </label>
-      <div className="overflow-x-auto rounded-3xl bg-white p-2 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+      <div className="overflow-x-auto rounded-tarjeta bg-white p-2 shadow-tarjeta ring-1 ring-neutral-100">
         <table className="w-full min-w-[480px] text-left text-sm">
           <caption className="sr-only">
             Comparación entre {a.herramienta} y {b.herramienta}

@@ -87,7 +87,7 @@ export default function GuiaVerifactuParaClinicas() {
           {herramientas.length} programas que comparamos.
         </p>
 
-        <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+        <nav aria-label="Índice de la guía" className="rounded-tarjeta bg-fondo-suave px-5 py-4">
           <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
             {SECCIONES.map((s) => (
@@ -235,7 +235,7 @@ export default function GuiaVerifactuParaClinicas() {
         <h2 className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-2">
           {faq.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+            <details key={f.q} className="rounded-bloque border border-borde bg-white px-5 py-4 shadow-sm">
               <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>

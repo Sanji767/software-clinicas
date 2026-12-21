@@ -25,7 +25,7 @@ export default function Contacto() {
       <Migas migas={MIGAS} />
       <h1 className="text-3xl font-bold tracking-tight text-primary">Contacto</h1>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
-        <p className="rounded-2xl bg-fondo-suave px-4 py-3 leading-relaxed ring-1 ring-borde">
+        <p className="rounded-bloque bg-fondo-suave px-4 py-3 leading-relaxed ring-1 ring-borde">
           Escríbenos a{" "}
           <a href={`mailto:${EMAIL_CONTACTO}`} className="font-bold text-primary underline">{EMAIL_CONTACTO}</a>
           . Es el canal para clínicas, fabricantes y derechos sobre tus datos.

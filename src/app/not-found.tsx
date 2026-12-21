@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BotonEnlace } from "@/components/Ui";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -31,17 +32,9 @@ export default function NotFound() {
       </p>
       <nav aria-label="Rutas principales" className="mt-6 flex flex-wrap justify-center gap-2">
         {RUTAS.map((r) => (
-          <Link
-            key={r.href}
-            href={r.href}
-            className={
-              r.principal
-                ? "inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-mid"
-                : "inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-5 py-2.5 text-sm font-medium text-primary hover:border-primary"
-            }
-          >
+          <BotonEnlace key={r.href} href={r.href} variante={r.principal ? "primario" : "secundario"}>
             {r.texto}
-          </Link>
+          </BotonEnlace>
         ))}
       </nav>
       <p className="mt-6 text-sm leading-relaxed text-neutral-600">

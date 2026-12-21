@@ -9,7 +9,7 @@ function Marca({ valor }: { valor: string }) {
 export default function TablaComparativa({ lista }: { lista: Herramienta[] }) {
   const ordenada = [...lista].sort(compararPrecioEntrada);
   return (
-    <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+    <div className="overflow-x-auto rounded-control border border-borde bg-white shadow-sm">
       <table className="w-full min-w-[760px] text-left text-sm">
         <caption className="sr-only">Tabla comparativa de programas, ordenada por precio de entrada</caption>
         <thead className="bg-neutral-50 text-neutral-600">

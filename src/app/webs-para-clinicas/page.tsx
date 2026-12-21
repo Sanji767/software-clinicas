@@ -1,6 +1,6 @@
 import { EMAIL_CONTACTO } from "@/lib/contacto";
+import { BotonEnlace } from "@/components/Ui";
 import type { Metadata } from "next";
-import Link from "next/link";
 import Migas from "@/components/Migas";
 import FormularioPresupuesto from "@/components/FormularioPresupuesto";
 import JsonLd from "@/components/JsonLd";
@@ -140,12 +140,12 @@ export default function WebsParaClinicas() {
         ))}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <a href="#presupuesto" className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 font-semibold text-white hover:bg-primary-mid">
+        <BotonEnlace href="#presupuesto" variante="primarioGrande">
           Pedir propuesta cerrada
-        </a>
-        <Link href="/webs-para-clinicas/ejemplo" className="inline-flex min-h-11 items-center rounded-full border border-primary/40 bg-white px-6 py-2.5 font-semibold text-primary">
+        </BotonEnlace>
+        <BotonEnlace href="/webs-para-clinicas/ejemplo" variante="secundarioGrande">
           Ver la web de ejemplo
-        </Link>
+        </BotonEnlace>
       </div>
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-neutral-700" aria-label="Garantías">
         <li>✓ Precio cerrado por escrito</li>
@@ -161,23 +161,20 @@ export default function WebsParaClinicas() {
           width={1200}
           height={675}
           decoding="async"
-          className="w-full rounded-3xl object-cover"
+          className="w-full rounded-tarjeta object-cover"
         />
         <figcaption className="mt-2 text-xs text-neutral-500">Foto: StockSnap (CC0)</figcaption>
       </figure>
 
-      <div className="mt-6 rounded-3xl bg-fondo-suave p-6">
+      <div className="mt-6 rounded-tarjeta bg-fondo-suave p-6">
         <h2 className="font-display text-lg font-bold text-primary">Mira primero el ejemplo</h2>
         <p className="mt-2 leading-relaxed text-neutral-700">
           Hemos construido una web completa de una clínica ficticia para que veas exactamente qué
           recibes: servicios, equipo, cita online y contacto.
         </p>
-        <Link
-          href="/webs-para-clinicas/ejemplo"
-          className="mt-4 inline-block rounded-full bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary-mid"
-        >
+        <BotonEnlace href="/webs-para-clinicas/ejemplo" variante="primarioGrande" className="mt-4">
           Ver la web de ejemplo
-        </Link>
+        </BotonEnlace>
       </div>
 
       <h2 className="mt-10 font-display text-2xl font-bold text-primary">Paquetes cerrados</h2>
@@ -185,7 +182,7 @@ export default function WebsParaClinicas() {
         {PAQUETES.map((p) => (
           <section
             key={p.nombre}
-            className={`rounded-3xl border p-6 ${p.destacado ? "border-primary bg-white shadow-md" : "border-borde bg-white"}`}
+            className={`rounded-tarjeta border p-6 ${p.destacado ? "border-primary bg-white shadow-md" : "border-borde bg-white"}`}
           >
             <h3 className="font-display text-lg font-bold text-neutral-900">{p.nombre}</h3>
             <p className="mt-2 font-display text-2xl font-bold text-primary">{p.precio}</p>
@@ -210,7 +207,7 @@ export default function WebsParaClinicas() {
         Precios sin IVA (total con IVA en cada paquete). El presupuesto cerrado se firma antes de
         empezar: si tu caso necesita algo fuera del paquete, te lo decimos por escrito y decides tú.
       </p>
-      <div className="mt-4 rounded-2xl border border-borde bg-white p-5">
+      <div className="mt-4 rounded-bloque border border-borde bg-white p-5">
         <h3 className="font-display font-bold text-neutral-900">Qué no incluye ningún paquete</h3>
         <ul className="mt-2 grid gap-1 text-sm leading-relaxed text-neutral-600 sm:grid-cols-2">
           <li>· Publicidad pagada (Google Ads, redes sociales)</li>
@@ -248,7 +245,7 @@ export default function WebsParaClinicas() {
             x: "Dominio a tu nombre, web tuya y mantenimiento cancelable mes a mes. Si te vas, te llevas todo.",
           },
         ].map((g) => (
-          <section key={g.t} className="rounded-2xl border border-borde bg-fondo-suave p-5">
+          <section key={g.t} className="rounded-bloque border border-borde bg-fondo-suave p-5">
             <h3 className="font-display font-bold text-primary">{g.t}</h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-600">{g.x}</p>
           </section>
@@ -294,14 +291,14 @@ export default function WebsParaClinicas() {
       <h2 className="mt-10 font-display text-2xl font-bold text-primary">Preguntas frecuentes</h2>
       <div className="mt-4 space-y-4">
         {FAQ.map((f) => (
-          <section key={f.q} className="rounded-2xl border border-borde bg-white p-5">
+          <section key={f.q} className="rounded-bloque border border-borde bg-white p-5">
             <h3 className="font-display font-bold text-neutral-900">{f.q}</h3>
             <p className="mt-1 text-sm leading-relaxed text-neutral-600">{f.a}</p>
           </section>
         ))}
       </div>
 
-      <section id="presupuesto" className="mt-10 scroll-mt-24 rounded-3xl border border-borde bg-white p-6">
+      <section id="presupuesto" className="mt-10 scroll-mt-24 rounded-tarjeta border border-borde bg-white p-6">
         <h2 className="font-display text-2xl font-bold text-primary">Pide tu propuesta cerrada</h2>
         <p className="mt-2 leading-relaxed text-neutral-700">
           Cuéntanos tu centro y tu especialidad.{" "}

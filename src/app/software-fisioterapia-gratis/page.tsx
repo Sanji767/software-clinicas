@@ -80,7 +80,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
           en la web oficial de cada fabricante.
         </p>
 
-        <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+        <nav aria-label="Índice de la guía" className="rounded-tarjeta bg-fondo-suave px-5 py-4">
           <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
             {SECCIONES.map((s) => (
@@ -101,7 +101,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
             <Link
               key={h.slug}
               href={`/herramienta/${h.slug}`}
-              className="group rounded-3xl bg-white p-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group rounded-tarjeta bg-white p-5 shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <span className="font-display text-lg font-bold text-neutral-900 group-hover:text-primary">{h.herramienta}</span>
               <span className="mt-1 block text-sm text-neutral-600">Plan gratis: {detalleSi(h.plan_gratis) || "permanente"}</span>
@@ -125,7 +125,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
         </p>
         <ul className="space-y-2">
           {conPrueba.map((h) => (
-            <li key={h.slug} className="flex flex-wrap items-baseline gap-x-2 rounded-2xl bg-white px-4 py-3 ring-1 ring-neutral-100">
+            <li key={h.slug} className="flex flex-wrap items-baseline gap-x-2 rounded-bloque bg-white px-4 py-3 ring-1 ring-neutral-100">
               <Link href={`/herramienta/${h.slug}`} className="font-semibold text-neutral-900 hover:text-primary hover:underline">
                 {h.herramienta}
               </Link>
@@ -171,7 +171,7 @@ export default function GuiaSoftwareFisioterapiaGratis() {
         <h2 className="pt-2 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-2">
           {faq.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+            <details key={f.q} className="rounded-bloque border border-borde bg-white px-5 py-4 shadow-sm">
               <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>

@@ -130,7 +130,7 @@ export default function PaginaEspecialidad({
         </div>
       </div>
       {sustancia && (
-        <section id="en-esta-especialidad" className="mt-10 scroll-mt-28 rounded-3xl bg-white p-6 ring-1 ring-neutral-100">
+        <section id="en-esta-especialidad" className="mt-10 scroll-mt-28 rounded-tarjeta bg-white p-6 ring-1 ring-neutral-100">
           <h2 className="text-xl font-bold text-primary">{sustancia.titulo}</h2>
           <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-neutral-700">
             {sustancia.parrafos.map((p) => (
@@ -151,7 +151,7 @@ export default function PaginaEspecialidad({
           </div>
         </section>
       )}
-      <section id="como-elegir" className="mt-10 scroll-mt-28 rounded-3xl bg-fondo-suave p-6 ring-1 ring-neutral-100">
+      <section id="como-elegir" className="mt-10 scroll-mt-28 rounded-tarjeta bg-fondo-suave p-6 ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Cómo elegir software para {sector.toLowerCase()}</h2>
         <div className="mt-3 grid gap-4 text-sm leading-relaxed text-neutral-700 md:grid-cols-3">
           <p>
@@ -185,10 +185,10 @@ export default function PaginaEspecialidad({
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <Link
             href="/guias/como-elegir-software-fisioterapia"
-            className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group flex items-center gap-4 rounded-bloque bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fotos/consulta-clinica.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
+            <img src="/fotos/consulta-clinica.jpg" alt="" className="h-14 w-20 shrink-0 rounded-control object-cover" loading="lazy" />
             <span>
               <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-500">Guía</span>
               <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
@@ -198,10 +198,10 @@ export default function PaginaEspecialidad({
           </Link>
           <Link
             href="/guias/cuanto-cuesta-software-clinica"
-            className="group flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
+            className="group flex items-center gap-4 rounded-bloque bg-white p-4 shadow-sm ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-md"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/fotos/clinica-moderna.jpg" alt="" className="h-14 w-20 shrink-0 rounded-xl object-cover" loading="lazy" />
+            <img src="/fotos/clinica-moderna.jpg" alt="" className="h-14 w-20 shrink-0 rounded-control object-cover" loading="lazy" />
             <span>
               <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-500">Guía</span>
               <span className="block font-display font-bold leading-snug text-neutral-900 group-hover:text-primary">
@@ -215,14 +215,14 @@ export default function PaginaEspecialidad({
         <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-2">
           {faqs.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+            <details key={f.q} className="rounded-bloque border border-borde bg-white px-5 py-4 shadow-sm">
               <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
-      <section aria-label="Cómo comparamos" className="mt-8 rounded-3xl bg-fondo-suave p-6 ring-1 ring-neutral-100">
+      <section aria-label="Cómo comparamos" className="mt-8 rounded-tarjeta bg-fondo-suave p-6 ring-1 ring-neutral-100">
         <h2 className="mb-2 text-xl font-bold text-primary">Cómo comparamos esta lista</h2>
         <p className="mb-3 max-w-3xl text-sm leading-relaxed text-neutral-700">
           El orden por defecto es el precio de entrada verificado, no una nota de calidad: «mejor» aquí

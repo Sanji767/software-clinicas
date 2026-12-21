@@ -91,7 +91,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
       </p>
       <figure className="mt-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="w-full rounded-3xl object-cover" loading="lazy" />
+        <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" className="w-full rounded-tarjeta object-cover" loading="lazy" />
         <figcaption className="mt-2 text-xs text-neutral-500">El coste del software depende del tamaño de tu equipo, no solo del precio de entrada. Foto: StockSnap (CC0).</figcaption>
       </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
@@ -104,7 +104,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           los datos reales de nuestro comparador.
         </p>
 
-                <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+                <nav aria-label="Índice de la guía" className="rounded-tarjeta bg-fondo-suave px-5 py-4">
           <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
             <li><a href="#rangos-de-precio-de-entrada-por-especialidad" className="hover:text-primary hover:underline">Rangos de precio de entrada por especialidad</a></li>
@@ -122,7 +122,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           Ten en cuenta que el número de programas por sector es pequeño y que el precio de entrada no
           incluye extras ni IVA salvo indicación en la ficha:
         </p>
-        <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-control border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[420px] text-left text-sm">
             <thead className="bg-fondo-suave text-neutral-600">
               <tr>
@@ -150,7 +150,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           Aquí está la diferencia que importa. Tres ejemplos reales, uno por modelo de cobro, con la
           estimación de coste mensual según el tamaño del equipo:
         </p>
-        <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-control border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[520px] text-left text-sm">
             <thead className="bg-fondo-suave text-neutral-600">
               <tr>
@@ -219,7 +219,7 @@ export default function GuiaCuantoCuestaSoftwareClinica() {
           precio de entrada comparado sin IVA (la cifra es la oficial de cada fabricante), con la
           estimación para un equipo de 3 profesionales:
         </p>
-        <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-control border border-borde bg-white shadow-sm">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead className="bg-fondo-suave text-neutral-600">
               <tr>

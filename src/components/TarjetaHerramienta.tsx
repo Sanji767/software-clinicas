@@ -50,15 +50,15 @@ export default function TarjetaHerramienta({
 }) {
   const color = colorSector(h.sector_principal);
   return (
-    <article className="flex min-w-0 max-w-full flex-col rounded-3xl bg-white p-5 sm:p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]">
+    <article className="flex min-w-0 max-w-full flex-col rounded-tarjeta bg-white p-5 sm:p-6 shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-tarjeta-hover">
       <div className="flex items-start gap-3.5">
         {LOGOS[h.slug] ? (
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white ring-1 ring-neutral-100">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-bloque bg-white ring-1 ring-neutral-100">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={LOGOS[h.slug]} alt={`Logo de ${h.herramienta}`} width={40} height={40} className="h-10 w-10 object-contain" loading="lazy" decoding="async" />
           </span>
         ) : (
-          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
+          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-bloque font-display text-base font-bold text-white ${color.avatar}`} aria-hidden>
             {iniciales(h.herramienta)}
           </span>
         )}
@@ -98,7 +98,7 @@ export default function TarjetaHerramienta({
         <Fila etiqueta="Prueba" valor={h.prueba_gratis} />
       </ul>
 
-      <p className="mt-3 rounded-2xl bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-700">
+      <p className="mt-3 rounded-bloque bg-fondo-suave px-4 py-3 text-sm leading-relaxed text-neutral-700">
         <strong className="text-primary-text">Ideal para:</strong> {idealPara(h)}.
       </p>
       <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-neutral-500">{h.precio_texto}</p>

@@ -39,7 +39,7 @@ export default function CalculadoraPrecio() {
         quien la abra verá esta misma tabla, sin registrarse ni dejar su correo.
       </p>
       <noscript>
-        <p className="mt-3 max-w-3xl rounded-2xl bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
+        <p className="mt-3 max-w-3xl rounded-bloque bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
           Sin JavaScript ves la tabla completa para un equipo de 3 profesionales y todas las
           especialidades. Activa JavaScript para cambiar el equipo o la especialidad; el contenido es
           el mismo, solo cambia el filtro.

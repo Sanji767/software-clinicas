@@ -85,7 +85,7 @@ export default function BuscadorHero({ entradas }: { entradas: EntradaBuscador[]
       </form>
       {abierto && texto.trim() && (
         <ul
-          className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-3xl bg-white text-left shadow-xl ring-1 ring-neutral-100"
+          className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-tarjeta bg-white text-left shadow-xl ring-1 ring-neutral-100"
           aria-label="Resultados de búsqueda"
         >
           {resultados.length === 0 ? (

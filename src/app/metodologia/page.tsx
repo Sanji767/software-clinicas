@@ -67,7 +67,7 @@ export default function Metodologia() {
 
       <div className="mt-6 space-y-3">
         {PASOS.map((p) => (
-          <section key={p.titulo} className="rounded-2xl border border-borde bg-white p-5">
+          <section key={p.titulo} className="rounded-bloque border border-borde bg-white p-5">
             <h2 className="font-display text-lg font-bold text-primary">{p.titulo}</h2>
             <p className="mt-2 leading-relaxed text-neutral-700">{p.texto}</p>
           </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { clasesChip } from "@/lib/ui-clases";
 import Link from "next/link";
 import { compararCosteSinIva, detalleCoste, FECHA_VERIFICACION_TEXTO, porSector, herramientas, precioFmt } from "@/lib/herramientas";
 
@@ -86,16 +87,13 @@ export default function Calculadora() {
     ESPECIALIDADES.find((e) => e.id === especialidad)?.etiqueta ?? "Todas";
   const sinPrecio = filas.filter((f) => f.detalle === null).length;
 
-  const boton = (activo: boolean) =>
-    activo
-      ? "min-h-11 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-white"
-      : "min-h-11 rounded-full border border-neutral-300 bg-white px-5 py-2 text-sm font-medium text-neutral-700 hover:border-primary-mid";
+  const boton = (activo: boolean) => clasesChip(activo, "px-5");
 
   return (
     <div>
       <section
         aria-label="Supuestos de la calculadora"
-        className="mb-6 rounded-3xl bg-fondo-suave p-5 text-sm leading-relaxed text-neutral-700 ring-1 ring-neutral-100"
+        className="mb-6 rounded-tarjeta bg-fondo-suave p-5 text-sm leading-relaxed text-neutral-700 ring-1 ring-neutral-100"
       >
         <h2 className="font-display text-base font-bold text-primary">Cómo leer esta tabla (supuestos)</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
@@ -183,7 +181,7 @@ export default function Calculadora() {
           ` · ${sinPrecio} sin tramo publicado para este equipo (pedir presupuesto)`}
       </p>
 
-      <div className="overflow-x-auto rounded-xl border border-borde bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-control border border-borde bg-white shadow-sm">
         <table className="w-full min-w-[560px] text-left text-sm">
           <caption className="sr-only">
             Coste estimado por programa para {profesionales}{" "}

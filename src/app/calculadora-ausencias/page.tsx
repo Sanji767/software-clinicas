@@ -53,7 +53,7 @@ export default function CalculadoraAusenciasPage() {
         unos recordatorios por WhatsApp o SMS se paguen solos. Sin registro y sin correo.
       </p>
       <noscript>
-        <p className="mt-3 max-w-3xl rounded-2xl bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
+        <p className="mt-3 max-w-3xl rounded-bloque bg-fondo-suave p-4 text-sm leading-relaxed text-neutral-700">
           Sin JavaScript ves el cálculo del ejemplo (60 citas/semana, 10 % de ausencias, 40 € por
           cita). Activa JavaScript para poner los números de tu centro.
         </p>

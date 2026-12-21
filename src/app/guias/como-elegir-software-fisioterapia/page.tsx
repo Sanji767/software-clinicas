@@ -69,7 +69,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
       </p>
       <figure className="mt-5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna con el profesional trabajando en el ordenador" className="w-full rounded-3xl object-cover" loading="lazy" />
+        <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna con el profesional trabajando en el ordenador" className="w-full rounded-tarjeta object-cover" loading="lazy" />
         <figcaption className="mt-2 text-xs text-neutral-500">Una clínica moderna: agenda, historia clínica y facturación en el mismo programa. Foto: StockSnap (CC0).</figcaption>
       </figure>
       <div className="mt-4 space-y-4 leading-relaxed text-neutral-700">
@@ -82,7 +82,7 @@ export default function GuiaElegirSoftwareFisioterapia() {
           de cada fabricante.
         </p>
 
-                <nav aria-label="Índice de la guía" className="rounded-3xl bg-fondo-suave px-5 py-4">
+                <nav aria-label="Índice de la guía" className="rounded-tarjeta bg-fondo-suave px-5 py-4">
           <p className="font-display text-sm font-bold uppercase tracking-wide text-primary-text">En esta guía</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-neutral-700">
             <li><a href="#1-las-funciones-que-de-verdad-importan" className="hover:text-primary hover:underline">1. Las funciones que de verdad importan</a></li>

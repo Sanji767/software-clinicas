@@ -125,7 +125,7 @@ export default function Home() {
       <JsonLd datos={jsonLdWebsite()} />
       <JsonLd datos={jsonLdFaq(FAQ)} />
       <JsonLd datos={jsonLdItemList("Programas de software para clínicas comparados", herramientas, "/")} />
-      <section id="buscador" className="relative mb-12 rounded-[2rem] bg-gradient-to-br from-primary via-[#1e4d00] to-primary-mid px-5 py-8 text-white shadow-lg sm:px-8 sm:py-12">
+      <section id="buscador" className="relative mb-12 rounded-[2rem] bg-gradient-to-br from-primary via-primary-gradiente to-primary-mid px-5 py-8 text-white shadow-lg sm:px-8 sm:py-12">
         <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden>
         <div
           className="absolute inset-0 opacity-[0.12]"
@@ -168,21 +168,21 @@ export default function Home() {
               ))}
             </div>
             <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl bg-white/10 px-2 py-3">
+              <div className="rounded-bloque bg-white/10 px-2 py-3">
                 <p className="font-display text-2xl font-bold">{herramientas.length}</p>
                 <p className="text-[11px] uppercase tracking-wide text-primary-light">programas comparados</p>
               </div>
-              <div className="rounded-2xl bg-white/10 px-2 py-3">
+              <div className="rounded-bloque bg-white/10 px-2 py-3">
                 <p className="font-display text-2xl font-bold">{conPrecio}</p>
                 <p className="text-[11px] uppercase tracking-wide text-primary-light">precios públicos verificados</p>
               </div>
-              <div className="rounded-2xl bg-white/10 px-2 py-3">
+              <div className="rounded-bloque bg-white/10 px-2 py-3">
                 <p className="font-display text-2xl font-bold">{conVerifactu}</p>
                 <p className="text-[11px] uppercase tracking-wide text-primary-light">declaran VeriFactu</p>
               </div>
             </div>
           </div>
-          <div className="min-w-0 rounded-3xl bg-white p-5 text-neutral-900 shadow-xl sm:p-6">
+          <div className="min-w-0 rounded-tarjeta bg-white p-5 text-neutral-900 shadow-xl sm:p-6">
             <h2 className="font-display text-lg font-bold text-primary">Precio de entrada verificado</h2>
             <p className="mt-0.5 text-sm text-neutral-500">Fisioterapia · sin IVA salvo indicación</p>
             <ul className="mt-3 divide-y divide-neutral-100">
@@ -203,7 +203,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 rounded-2xl bg-fondo-suave p-4">
+            <div className="mt-4 rounded-bloque bg-fondo-suave p-4">
               <SelloVerificacion fecha={panelPrecios[0].h.fecha_fuente} variante="destacado" />
               <p className="mt-2 text-sm leading-relaxed text-neutral-700">
                 Cada precio se comprueba en la web oficial del fabricante, con fecha. El coste de tu equipo
@@ -250,7 +250,7 @@ export default function Home() {
                 : porSector(e.sector).length;
             const color = colorSector(e.sector);
             return (
-              <Link key={e.href} href={e.href} className="group overflow-hidden rounded-2xl border border-borde bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+              <Link key={e.href} href={e.href} className="group overflow-hidden rounded-bloque border border-borde bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                 <div className={`h-1.5 ${color.barra}`} />
                 <div className="p-5">
                   <p className="font-display text-lg font-bold text-neutral-900 group-hover:text-primary">{e.nombre}</p>
@@ -276,7 +276,7 @@ export default function Home() {
             <Link
               key={p.ruta}
               href={`/comparar/${p.ruta}`}
-              className="group flex items-center justify-between gap-3 rounded-3xl bg-white px-5 py-4 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+              className="group flex items-center justify-between gap-3 rounded-tarjeta bg-white px-5 py-4 shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-0.5 hover:shadow-tarjeta-hover"
             >
               <span className="font-display font-bold text-neutral-900 group-hover:text-primary">
                 {p.a.herramienta} <span className="text-neutral-500">vs</span> {p.b.herramienta}
@@ -297,7 +297,7 @@ export default function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <Link
             href="/guias/como-elegir-software-fisioterapia"
-            className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+            className="group overflow-hidden rounded-tarjeta bg-white shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-tarjeta-hover"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/fotos/consulta-clinica.jpg" alt="Consulta en una clínica moderna" width={960} height={640} className="h-44 w-full object-cover" loading="lazy" decoding="async" />
@@ -312,7 +312,7 @@ export default function Home() {
           </Link>
           <Link
             href="/guias/cuanto-cuesta-software-clinica"
-            className="group overflow-hidden rounded-3xl bg-white shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.12)]"
+            className="group overflow-hidden rounded-tarjeta bg-white shadow-tarjeta ring-1 ring-neutral-100 transition hover:-translate-y-1 hover:shadow-tarjeta-hover"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/fotos/clinica-moderna.jpg" alt="Recepción y consulta de una clínica moderna" width={960} height={640} className="h-44 w-full object-cover" loading="lazy" decoding="async" />
@@ -327,7 +327,7 @@ export default function Home() {
           </Link>
           <Link
             href="/guias/verifactu-para-clinicas"
-            className="group overflow-hidden rounded-3xl bg-primary shadow-[0_2px_16px_rgba(22,51,0,0.15)] transition hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(22,51,0,0.2)] sm:col-span-2 lg:col-span-1"
+            className="group overflow-hidden rounded-tarjeta bg-primary shadow-tarjeta-oscura transition hover:-translate-y-1 hover:shadow-tarjeta-oscura-hover sm:col-span-2 lg:col-span-1"
           >
             <span className="block p-6">
               <span className="text-xs font-semibold uppercase tracking-widest text-primary-light">Facturación verificable</span>
@@ -343,7 +343,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mb-10 rounded-3xl bg-white p-6 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+      <section className="mb-10 rounded-tarjeta bg-white p-6 shadow-tarjeta ring-1 ring-neutral-100">
         <h2 className="text-xl font-bold text-primary">Escalera de precios: coste anual de entrada</h2>
         <p className="mt-1 text-sm text-neutral-500">Orden y barras comparados sin IVA; el importe anual es el precio oficial de entrada × 12 meses (sin IVA salvo indicación). Verificado el {FECHA_VERIFICACION_TEXTO}.</p>
         <div className="mt-4 space-y-2">
@@ -373,7 +373,7 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-bold text-primary">Cómo elegir sin pagar de más</h2>
         <div className="grid gap-3 md:grid-cols-3">
           {PASOS.map((p) => (
-            <div key={p.titulo} className="rounded-2xl border border-borde bg-fondo-suave p-5">
+            <div key={p.titulo} className="rounded-bloque border border-borde bg-fondo-suave p-5">
               <p className="font-display text-base font-bold text-primary">{p.titulo}</p>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{p.texto}</p>
             </div>
@@ -385,7 +385,7 @@ export default function Home() {
         <h2 className="mb-4 text-2xl font-bold text-primary">Preguntas frecuentes</h2>
         <div className="space-y-2">
           {FAQ.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+            <details key={f.q} className="rounded-bloque border border-borde bg-white px-5 py-4 shadow-sm">
               <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
@@ -393,7 +393,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-3xl border border-primary/20 bg-fondo-suave p-6">
+      <section className="mt-10 rounded-tarjeta border border-primary/20 bg-fondo-suave p-6">
         <h2 className="text-2xl font-bold text-primary">¿Tu clínica aún no tiene web, o la tiene abandonada?</h2>
         <p className="mt-2 max-w-3xl leading-relaxed text-neutral-700">
           También hacemos webs para clínicas y centros de salud — fisioterapia, psicología, nutrición,
@@ -411,7 +411,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mt-10 rounded-2xl bg-gradient-to-br from-primary to-primary-mid p-6 text-primary-light">
+      <section className="mt-10 rounded-bloque bg-gradient-to-br from-primary to-primary-mid p-6 text-primary-light">
         <h2 className="mb-2 text-xl font-bold text-white">Cómo comparamos</h2>
         <div>
           <Posicionamiento oscuro />

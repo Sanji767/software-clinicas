@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BotonEnlace, Insignia } from "@/components/Ui";
+import { clasesTarjeta } from "@/lib/ui-clases";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import Migas from "@/components/Migas";
@@ -125,10 +126,10 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
       <div className="mt-3 flex flex-wrap gap-1.5">
         <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${color.chip}`}>Mejor para: {mejorPara(h)}</span>
         {insignias(h, herramientas).map((b) => (
-          <span key={b} className="rounded-full border border-primary/25 bg-white px-2.5 py-0.5 text-xs font-medium text-primary-text">{b}</span>
+          <Insignia key={b}>{b}</Insignia>
         ))}
       </div>
-      <section className="mt-5 rounded-3xl bg-fondo-suave p-5 sm:p-6" aria-label="Veredicto rápido">
+      <section className="mt-5 rounded-tarjeta bg-fondo-suave p-5 sm:p-6" aria-label="Veredicto rápido">
         <h2 className="font-display text-lg font-bold text-primary">Veredicto rápido</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <p className="text-sm leading-relaxed text-neutral-700">
@@ -141,41 +142,36 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           </p>
         </div>
         <dl className="mt-4 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+          <div className="rounded-control bg-white px-3 py-2.5 ring-1 ring-neutral-100">
             <dt className="text-xs uppercase tracking-wide text-neutral-500">Entrada</dt>
             <dd className="font-display font-bold text-primary">{precioFmt(h.precio_desde)}</dd>
           </div>
-          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+          <div className="rounded-control bg-white px-3 py-2.5 ring-1 ring-neutral-100">
             <dt className="text-xs uppercase tracking-wide text-neutral-500">Con 3 profesionales</dt>
             <dd className="font-display font-bold text-primary">
               {detalle3 ? `${precioFmt(detalle3.coste)} · ${detalle3.plan}` : "Pedir presupuesto"}
             </dd>
           </div>
-          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+          <div className="rounded-control bg-white px-3 py-2.5 ring-1 ring-neutral-100">
             <dt className="text-xs uppercase tracking-wide text-neutral-500">VeriFactu declarado</dt>
             <dd className="font-medium text-neutral-800">{h.verifactu || "No publicado"}</dd>
           </div>
-          <div className="rounded-xl bg-white px-3 py-2.5 ring-1 ring-neutral-100">
+          <div className="rounded-control bg-white px-3 py-2.5 ring-1 ring-neutral-100">
             <dt className="text-xs uppercase tracking-wide text-neutral-500">Gratis / prueba</dt>
             <dd className="font-medium text-neutral-800">
               {esSi(h.plan_gratis) ? h.plan_gratis : h.prueba_gratis || "No publicado"}
             </dd>
           </div>
         </dl>
-        <a
-          href={`/go/${h.slug}`}
-          target="_blank"
-          rel="noopener"
-          className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-mid"
-        >
+        <BotonEnlace href={`/go/${h.slug}`} className="mt-4">
           Visitar la web oficial de {h.herramienta}
-        </a>
+        </BotonEnlace>
         <p className="mt-2 text-xs text-neutral-500">
           Enlace directo a la web oficial, sin afiliación. Datos verificados el {h.fecha_fuente}; en la
           sección VeriFactu de esta ficha consta si su declaración responsable está publicada.
         </p>
       </section>
-      <div className="mt-6 overflow-hidden rounded-2xl border border-borde bg-white shadow-sm">
+      <div className="mt-6 overflow-hidden rounded-bloque border border-borde bg-white shadow-sm">
         <div className="bg-gradient-to-br from-primary to-primary-mid p-6 text-white">
           <p className="text-sm font-medium text-primary-light">Precio de entrada</p>
           <p className="mt-1 font-display text-4xl font-bold">{precioFmt(h.precio_desde)}</p>
@@ -184,7 +180,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         </div>
         <div className="grid grid-cols-2 gap-2 p-6 text-sm text-neutral-700 sm:grid-cols-4">
           {[1, 3, 5, 10].map((n) => (
-            <div key={n} className="rounded-xl bg-fondo-suave px-4 py-3 text-center">
+            <div key={n} className="rounded-control bg-fondo-suave px-4 py-3 text-center">
               <p className="text-xs uppercase tracking-wide text-neutral-500">{n} {n === 1 ? "profesional" : "profesionales"}</p>
               <p className="font-display text-lg font-bold text-primary">{costeEquipo(h, n) !== null ? precioFmt(costeEquipo(h, n)) : "Pedir presupuesto"}</p>
               {detalleCoste(h, n) && <p className="text-xs text-neutral-500">Plan {detalleCoste(h, n)?.plan}</p>}
@@ -211,7 +207,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         </div>
       </div>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+        <div className="rounded-bloque border border-emerald-200 bg-emerald-50/60 p-5">
           <h2 className="font-display font-bold text-emerald-800">A favor, según su web oficial</h2>
           <ul className="mt-2 space-y-1.5 text-sm text-neutral-700">
             {aFavor.map((x) => (
@@ -219,7 +215,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
             ))}
           </ul>
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+        <div className="rounded-bloque border border-amber-200 bg-amber-50/60 p-5">
           <h2 className="font-display font-bold text-amber-800">A vigilar</h2>
           <ul className="mt-2 space-y-1.5 text-sm text-neutral-700">
             {aVigilar.length ? aVigilar.map((x) => (
@@ -228,7 +224,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           </ul>
         </div>
       </div>
-      <div className="mt-6 rounded-3xl bg-white px-6 py-3 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+      <div className={clasesTarjeta("mt-6 px-6 py-3")}>
         <Fila etiqueta="Plan gratis" valor={h.plan_gratis} />
         <Fila etiqueta="Prueba gratuita" valor={h.prueba_gratis} />
         <Fila etiqueta="VeriFactu" valor={h.verifactu} />
@@ -240,7 +236,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <Fila etiqueta="Multicentro" valor={h.multicentro} />
         <Fila etiqueta="IA" valor={h.ia} />
       </div>
-      <section className="mt-8 rounded-3xl bg-white px-6 py-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+      <section className={clasesTarjeta("mt-8 px-6 py-5")}>
         <h2 className="text-xl font-bold text-primary">VeriFactu: declaración responsable</h2>
         {(() => {
           const d = declaracionDe(h.slug);
@@ -256,14 +252,9 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
                   «homologación» de la Agencia Tributaria.
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-neutral-600">{d.nota}</p>
-                <a
-                  href={d.url}
-                  target="_blank"
-                  rel="noopener"
-                  className="mt-3 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-mid"
-                >
+                <BotonEnlace href={d.url} className="mt-3">
                   Leer su declaración responsable oficial
-                </a>
+                </BotonEnlace>
               </>
             );
           }
@@ -287,7 +278,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
           );
         })()}
       </section>
-      <section className="mt-8 rounded-3xl bg-white px-6 py-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100">
+      <section className={clasesTarjeta("mt-8 px-6 py-5")}>
         <h2 className="text-xl font-bold text-primary">Empresa e historial de precio</h2>
         <p className="mt-3 text-sm text-neutral-500">Empresa titular</p>
         <p className="font-display text-lg font-bold text-neutral-900">
@@ -328,7 +319,7 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
         <h2 className="mb-3 text-xl font-bold text-primary">Preguntas frecuentes sobre {h.herramienta}</h2>
         <div className="space-y-2">
           {faqs.map((f) => (
-            <details key={f.q} className="rounded-2xl border border-borde bg-white px-5 py-4 shadow-sm">
+            <details key={f.q} className="rounded-bloque border border-borde bg-white px-5 py-4 shadow-sm">
               <summary className="-my-2.5 cursor-pointer py-2.5 font-display font-bold text-neutral-900">{f.q}</summary>
               <p className="mt-2 text-sm leading-relaxed text-neutral-600">{f.a}</p>
             </details>
@@ -354,49 +345,46 @@ export default async function FichaHerramienta({ params }: { params: Promise<{ s
                   ? `${h.slug}-vs-${o.slug}`
                   : `${o.slug}-vs-${h.slug}`;
               return (
-                <Link
+                <BotonEnlace
                   key={o.slug}
                   href={`/comparar/${ordered}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+                  variante="secundario"
                 >
                   vs {o.herramienta}
-                </Link>
+                </BotonEnlace>
               );
             })}
-          <Link
-            href={`/alternativas/${h.slug}`}
-            className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-mid"
-          >
+          <BotonEnlace href={`/alternativas/${h.slug}`} variante="primarioCompacto">
             Ver alternativas
-          </Link>
+          </BotonEnlace>
         </div>
         <nav aria-label="Sigue comparando" className="mt-4 flex flex-wrap gap-2">
           {rutaSector && (
-            <Link
+            <BotonEnlace
               href={rutaSector}
-              className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+              variante="secundario"
             >
               Comparativa de {h.sector_principal.toLowerCase()}
-            </Link>
+            </BotonEnlace>
           )}
-          <Link
+          <BotonEnlace
             href="/calculadora-precio"
-            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+            variante="secundario"
           >
             Coste con tu equipo en la calculadora
-          </Link>
-          <Link
+          </BotonEnlace>
+          <BotonEnlace
             href="/verifactu-clinicas"
-            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+            variante="secundario"
           >
             Programas que declaran VeriFactu
-          </Link>
-          <Link
+          </BotonEnlace>
+          <BotonEnlace
             href="/metodologia"
-            className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary transition hover:border-primary"
+            variante="secundario"
           >
             Cómo verificamos estos datos
-          </Link>
+          </BotonEnlace>
         </nav>
       </div>
       {h.notas && <p className="mt-6 text-sm leading-relaxed text-neutral-600">{h.notas}</p>}

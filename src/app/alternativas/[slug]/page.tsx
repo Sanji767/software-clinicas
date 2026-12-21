@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { BotonEnlace } from "@/components/Ui";
 import { notFound } from "next/navigation";
 import alternativasData from "@/data/alternativas.json";
 import JsonLd from "@/components/JsonLd";
@@ -60,7 +60,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
         <Migas migas={migas} />
         <h1 className="text-3xl font-bold tracking-tight text-primary">Alternativas a {h.herramienta}</h1>
         <p className="mt-3 max-w-3xl leading-relaxed text-neutral-600">{analisis.motivo}</p>
-        <p className="mt-5 rounded-2xl bg-primary px-5 py-4 font-medium leading-relaxed text-white">
+        <p className="mt-5 rounded-bloque bg-primary px-5 py-4 font-medium leading-relaxed text-white">
           <span className="font-display font-bold">Veredicto: </span>
           {analisis.veredicto}
         </p>
@@ -80,7 +80,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
                 ? `${h.slug}-vs-${o.slug}`
                 : `${o.slug}-vs-${h.slug}`;
             return (
-              <section key={o.slug} className="rounded-3xl bg-white p-5 shadow-[0_2px_16px_rgba(22,51,0,0.07)] ring-1 ring-neutral-100 sm:p-6">
+              <section key={o.slug} className="rounded-tarjeta bg-white p-5 shadow-tarjeta ring-1 ring-neutral-100 sm:p-6">
                 <h2 className="font-display text-lg font-bold text-primary">
                   {i + 1}. {o.herramienta}
                 </h2>
@@ -100,12 +100,12 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
                   TicketBAI: {o.ticketbai}.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <Link href={`/herramienta/${o.slug}`} className="inline-flex min-h-11 items-center rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-mid">
+                  <BotonEnlace href={`/herramienta/${o.slug}`} variante="primarioCompacto">
                     Ver ficha de {o.herramienta}
-                  </Link>
-                  <Link href={`/comparar/${ordered}`} className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary">
+                  </BotonEnlace>
+                  <BotonEnlace href={`/comparar/${ordered}`} variante="secundario">
                     {h.herramienta} vs {o.herramienta}
-                  </Link>
+                  </BotonEnlace>
                   <a href={`/go/${o.slug}`} target="_blank" rel="noopener" aria-label={`Visitar la web oficial de ${o.herramienta} (enlace directo, sin afiliación)`} className="inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium text-primary ring-1 ring-neutral-200 transition hover:ring-primary">
                     Web oficial ↗
                   </a>
@@ -114,7 +114,7 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
             );
           })}
         </div>
-        <section className="mt-8 rounded-3xl bg-fondo-suave p-6" aria-label="Checklist de migración">
+        <section className="mt-8 rounded-tarjeta bg-fondo-suave p-6" aria-label="Checklist de migración">
           <h2 className="font-display text-lg font-bold text-primary">Checklist de migración desde {h.herramienta}</h2>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-neutral-700">
             {analisis.checklist.map((item) => (
@@ -163,13 +163,13 @@ export default async function Alternativas({ params }: { params: Promise<{ slug:
             ? `${h.slug}-vs-${o.slug}`
             : `${o.slug}-vs-${h.slug}`;
           return (
-            <Link
+            <BotonEnlace
               key={o.slug}
               href={`/comparar/${ordered}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 py-2 text-sm font-medium text-primary hover:border-primary"
+              variante="secundario"
             >
               {h.herramienta} vs {o.herramienta}
-            </Link>
+            </BotonEnlace>
           );
         })}
       </div>
