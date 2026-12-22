@@ -150,6 +150,24 @@ export function jsonLdCalculadoraAusencias() {
   };
 }
 
+// Comparador libre gratuito y sin registro (J33): WebApplication veraz,
+// sin ratings ni «ganador»: solo datos verificados lado a lado.
+export function jsonLdComparador() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Comparador libre de software para clínicas",
+    url: `${SITE_URL}/comparador`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Elige de 2 a 4 programas de software para clínicas y compáralos lado a lado: coste estimado para tu equipo, VeriFactu y su declaración responsable, WhatsApp, plan gratis y prueba, con precios verificados en la web oficial de cada fabricante.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 // Artículo de guía: autoría de la organización (sin persona inventada),
 // fecha de modificación real de la última edición de contenido.
 export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {

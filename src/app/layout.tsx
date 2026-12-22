@@ -94,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <li><Link href="/recomendador" className="inline-flex min-h-11 items-center py-1 hover:text-white">Recomendador en 5 preguntas</Link></li>
                   <li><Link href="/calculadora-precio" className="inline-flex min-h-11 items-center py-1 hover:text-white">Calculadora de coste real</Link></li>
                   <li><Link href="/calculadora-ausencias" className="inline-flex min-h-11 items-center py-1 hover:text-white">Calculadora de ausencias</Link></li>
+                  <li><Link href="/comparador" className="inline-flex min-h-11 items-center py-1 hover:text-white">Comparador libre</Link></li>
                   <li><Link href="/webs-para-clinicas" className="inline-flex min-h-11 items-center py-1 hover:text-white">Webs para clínicas</Link></li>
                   <li><Link href="/comparar/serenna-vs-tufisio" className="inline-flex min-h-11 items-center py-1 hover:text-white">Serenna vs TUFISIO</Link></li>
                   <li><Link href="/metodologia" className="inline-flex min-h-11 items-center py-1 hover:text-white">Cómo comparamos</Link></li>

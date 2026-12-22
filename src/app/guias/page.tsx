@@ -67,6 +67,13 @@ const GUIAS = [
     alt: "",
   },
   {
+    ruta: "/comparador",
+    titulo: "Comparador libre: elige 2–4 programas y míralos lado a lado",
+    desc: "Coste estimado para tu equipo, VeriFactu y su declaración responsable, WhatsApp, plan gratis y prueba, frente a frente con datos verificados. Sin registro.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/calculadora-ausencias",
     titulo: "Calculadora de ausencias: cuánto te cuestan los huecos de agenda",
     desc: "Con tus propios números: ingreso que pierdes al mes por pacientes que no vienen y cuántas sesiones tendrías que recuperar para que los recordatorios se paguen solos.",

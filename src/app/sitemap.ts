@@ -59,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/insignia-precio-verificado",
     "/recomendador",
     "/calculadora-ausencias",
+    "/comparador",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     // La home con barra final, igual que su canonical ("/").
@@ -74,6 +75,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // enlaza la nueva herramienta desde ese día.
     ...(path === "/calculadora-ausencias" || path === "/guias"
       ? { lastModified: new Date("2026-12-18") }
+      : {}),
+    // Comparador libre creado el 22 dic 2026 (J33); /guias enlaza la
+    // nueva herramienta desde ese día.
+    ...(path === "/comparador" || path === "/guias"
+      ? { lastModified: new Date("2026-12-22") }
       : {}),
     // Home retocada el 17 dic 2026 (SEO/diseño: título, schema, guías).
     ...(path === "" ? { lastModified: new Date("2026-12-17") } : {}),
