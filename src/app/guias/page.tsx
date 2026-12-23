@@ -74,6 +74,13 @@ const GUIAS = [
     alt: "",
   },
   {
+    ruta: "/checklist-migracion",
+    titulo: "Cambiar de software de clínica sin perder pacientes: la checklist",
+    desc: "29 puntos en 6 fases: qué pedir por escrito antes de firmar, inventario de datos, prueba de exportación, periodo en paralelo y baja del programa viejo. Interactiva, sin registro.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/calculadora-ausencias",
     titulo: "Calculadora de ausencias: cuánto te cuestan los huecos de agenda",
     desc: "Con tus propios números: ingreso que pierdes al mes por pacientes que no vienen y cuántas sesiones tendrías que recuperar para que los recordatorios se paguen solos.",

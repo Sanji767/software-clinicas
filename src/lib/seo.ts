@@ -168,6 +168,24 @@ export function jsonLdComparador() {
   };
 }
 
+// Checklist de migración gratuita y sin registro (J33): WebApplication
+// veraz; el progreso vive en la URL, sin guardar datos del usuario.
+export function jsonLdChecklistMigracion() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Checklist para cambiar de software de clínica sin perder pacientes",
+    url: `${SITE_URL}/checklist-migracion`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Checklist interactiva en 6 fases para migrar de software de gestión de clínica: qué pedir por escrito antes de firmar, inventario de pacientes, agenda e historias, prueba de exportación, periodo en paralelo y cierre del programa anterior.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 // Artículo de guía: autoría de la organización (sin persona inventada),
 // fecha de modificación real de la última edición de contenido.
 export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {

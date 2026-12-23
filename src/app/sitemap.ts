@@ -60,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/recomendador",
     "/calculadora-ausencias",
     "/comparador",
+    "/checklist-migracion",
   ];
   const entradas: MetadataRoute.Sitemap = staticPages.map((path) => ({
     // La home con barra final, igual que su canonical ("/").
@@ -80,6 +81,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // nueva herramienta desde ese día.
     ...(path === "/comparador" || path === "/guias"
       ? { lastModified: new Date("2026-12-22") }
+      : {}),
+    // Checklist de migración creada el 23 dic 2026 (J33); /guias enlaza
+    // la nueva herramienta desde ese día.
+    ...(path === "/checklist-migracion" || path === "/guias"
+      ? { lastModified: new Date("2026-12-23") }
       : {}),
     // Home retocada el 17 dic 2026 (SEO/diseño: título, schema, guías).
     ...(path === "" ? { lastModified: new Date("2026-12-17") } : {}),
