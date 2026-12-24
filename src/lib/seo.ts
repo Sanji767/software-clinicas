@@ -186,6 +186,25 @@ export function jsonLdChecklistMigracion() {
   };
 }
 
+// Plantillas descargables gratuitas y sin registro (J33): WebApplication
+// veraz; solo documentos operativos internos, sin consentimientos
+// clínicos ni recogida de datos.
+export function jsonLdPlantillas() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Plantillas para elegir y cambiar de software de clínica",
+    url: `${SITE_URL}/plantillas`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    inLanguage: "es-ES",
+    description:
+      "Tres plantillas en texto para descargar sin registro: preguntas para pedir presupuesto a un fabricante de software de clínica, hoja de valoración de una demo y registro de migración e incidencias.",
+    offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" },
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+  };
+}
+
 // Artículo de guía: autoría de la organización (sin persona inventada),
 // fecha de modificación real de la última edición de contenido.
 export function jsonLdArticulo(titulo: string, ruta: string, fechaModificacion: string) {

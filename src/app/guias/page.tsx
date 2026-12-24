@@ -81,6 +81,13 @@ const GUIAS = [
     alt: "",
   },
   {
+    ruta: "/plantillas",
+    titulo: "Plantillas para elegir y cambiar de software de clínica",
+    desc: "Tres documentos en texto para descargar sin registro: preguntas para pedir presupuesto a un fabricante, hoja de valoración de una demo y registro de migración e incidencias.",
+    foto: null,
+    alt: "",
+  },
+  {
     ruta: "/calculadora-ausencias",
     titulo: "Calculadora de ausencias: cuánto te cuestan los huecos de agenda",
     desc: "Con tus propios números: ingreso que pierdes al mes por pacientes que no vienen y cuántas sesiones tendrías que recuperar para que los recordatorios se paguen solos.",
