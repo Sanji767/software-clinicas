@@ -103,9 +103,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
   // Solo alternativas reconstruidas con análisis propio (Fase 2 Prompt 2);
-  // el resto sigue noindex y fuera del sitemap.
+  // el resto sigue noindex y fuera del sitemap. lastmod = fecha real en
+  // que se reconstruyó cada una (primera tanda 12 dic 2026; segunda tanda
+  // —Clinni, Proodoos, Profisio y Fibbel— 25 dic 2026).
+  const FECHA_ALTERNATIVAS: Record<string, string> = {
+    clinni: "2026-12-25",
+    fibbel: "2026-12-25",
+    profisio: "2026-12-25",
+    proodoos: "2026-12-25",
+  };
   for (const slug of Object.keys(alternativasData as Record<string, unknown>)) {
-    entradas.push({ url: `${SITE_URL}/alternativas/${slug}`, lastModified: new Date("2026-12-12") });
+    entradas.push({
+      url: `${SITE_URL}/alternativas/${slug}`,
+      lastModified: new Date(FECHA_ALTERNATIVAS[slug] ?? "2026-12-12"),
+    });
   }
   // Solo comparativas con análisis editorial propio (política J38);
   // el resto no se indexa y no entra en el sitemap.
