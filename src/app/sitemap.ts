@@ -105,12 +105,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Solo alternativas reconstruidas con análisis propio (Fase 2 Prompt 2);
   // el resto sigue noindex y fuera del sitemap. lastmod = fecha real en
   // que se reconstruyó cada una (primera tanda 12 dic 2026; segunda tanda
-  // —Clinni, Proodoos, Profisio y Fibbel— 25 dic 2026).
+  // —Clinni, Proodoos, Profisio y Fibbel— 25 dic 2026; tercera tanda
+  // multi-especialidad —Nubimed, Clinic Cloud, byclinics y Docfav— 28 dic 2026).
   const FECHA_ALTERNATIVAS: Record<string, string> = {
     clinni: "2026-12-25",
     fibbel: "2026-12-25",
     profisio: "2026-12-25",
     proodoos: "2026-12-25",
+    nubimed: "2026-12-28",
+    "clinic-cloud": "2026-12-28",
+    byclinics: "2026-12-28",
+    docfav: "2026-12-28",
   };
   for (const slug of Object.keys(alternativasData as Record<string, unknown>)) {
     entradas.push({
