@@ -106,7 +106,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // el resto sigue noindex y fuera del sitemap. lastmod = fecha real en
   // que se reconstruyó cada una (primera tanda 12 dic 2026; segunda tanda
   // —Clinni, Proodoos, Profisio y Fibbel— 25 dic 2026; tercera tanda
-  // multi-especialidad —Nubimed, Clinic Cloud, byclinics y Docfav— 28 dic 2026).
+  // multi-especialidad —Nubimed, Clinic Cloud, byclinics y Docfav— 28 dic 2026;
+  // cuarta tanda de fisioterapia —Tactivo, AI.FISIO, ZeeClip y TIMP— 29 dic 2026).
   const FECHA_ALTERNATIVAS: Record<string, string> = {
     clinni: "2026-12-25",
     fibbel: "2026-12-25",
@@ -116,6 +117,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "clinic-cloud": "2026-12-28",
     byclinics: "2026-12-28",
     docfav: "2026-12-28",
+    tactivo: "2026-12-29",
+    "ai-fisio": "2026-12-29",
+    zeeclip: "2026-12-29",
+    timp: "2026-12-29",
   };
   for (const slug of Object.keys(alternativasData as Record<string, unknown>)) {
     entradas.push({
