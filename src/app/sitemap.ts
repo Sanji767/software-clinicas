@@ -134,15 +134,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
   // Solo comparativas con análisis editorial propio (política J38);
-  // el resto no se indexa y no entra en el sitemap.
+  // el resto no se indexa y no entra en el sitemap. lastmod = fecha de
+  // verificación de datos, salvo los pares cuyo análisis se redactó
+  // después (31 dic 2026: Serenna–Fibbel, Profisio–Tactivo,
+  // AI.FISIO–ZeeClip, Nubimed–byclinics y DriCloud–Archivex).
+  const FECHA_ANALISIS: Record<string, string> = {
+    "serenna-vs-fibbel": "2026-12-31",
+    "profisio-vs-tactivo": "2026-12-31",
+    "ai-fisio-vs-zeeclip": "2026-12-31",
+    "nubimed-vs-byclinics": "2026-12-31",
+    "dricloud-vs-archivex": "2026-12-31",
+  };
   for (let i = 0; i < herramientas.length; i++) {
     for (let j = i + 1; j < herramientas.length; j++) {
       const a = herramientas[i];
       const b = herramientas[j];
-      if (!analisisMap[`${a.slug}-vs-${b.slug}`] && !analisisMap[`${b.slug}-vs-${a.slug}`]) continue;
+      const par = `${a.slug}-vs-${b.slug}`;
+      if (!analisisMap[par] && !analisisMap[`${b.slug}-vs-${a.slug}`]) continue;
       entradas.push({
-        url: `${SITE_URL}/comparar/${a.slug}-vs-${b.slug}`,
-        lastModified: new Date(a.fecha_fuente > b.fecha_fuente ? a.fecha_fuente : b.fecha_fuente),
+        url: `${SITE_URL}/comparar/${par}`,
+        lastModified: new Date(
+          FECHA_ANALISIS[par] ??
+            (a.fecha_fuente > b.fecha_fuente ? a.fecha_fuente : b.fecha_fuente),
+        ),
       });
     }
   }
