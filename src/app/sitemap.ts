@@ -137,13 +137,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // el resto no se indexa y no entra en el sitemap. lastmod = fecha de
   // verificación de datos, salvo los pares cuyo análisis se redactó
   // después (31 dic 2026: Serenna–Fibbel, Profisio–Tactivo,
-  // AI.FISIO–ZeeClip, Nubimed–byclinics y DriCloud–Archivex).
+  // AI.FISIO–ZeeClip, Nubimed–byclinics y DriCloud–Archivex;
+  // 1 ene 2027: Docfav–Clinic Cloud, Docfav–Nubimed,
+  // Clinic Cloud–byclinics, Qclinicas Cloud–byclinics y
+  // Clinni–byclinics).
   const FECHA_ANALISIS: Record<string, string> = {
     "serenna-vs-fibbel": "2026-12-31",
     "profisio-vs-tactivo": "2026-12-31",
     "ai-fisio-vs-zeeclip": "2026-12-31",
     "nubimed-vs-byclinics": "2026-12-31",
     "dricloud-vs-archivex": "2026-12-31",
+    "docfav-vs-clinic-cloud": "2027-01-01",
+    "docfav-vs-nubimed": "2027-01-01",
+    "clinic-cloud-vs-byclinics": "2027-01-01",
+    "qclinicas-cloud-vs-byclinics": "2027-01-01",
+    "clinni-vs-byclinics": "2027-01-01",
   };
   for (let i = 0; i < herramientas.length; i++) {
     for (let j = i + 1; j < herramientas.length; j++) {
